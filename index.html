@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAKAUT 7th Sem B.Tech IT — Study Hub</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --shadow-hover: 0 10px 28px rgba(15, 23, 42, 0.12);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a;
+        --surface: #1e293b;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --border: #334155;
+        --shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+        --shadow-hover: 0 10px 28px rgba(0, 0, 0, 0.45);
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      padding: 24px 16px 48px;
+    }
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 32px;
+      padding-top: 8px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.14);
+      color: #3b82f6;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-size: clamp(1.6rem, 4.5vw, 2.3rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+    header p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      max-width: 540px;
+      margin: 0 auto;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+    }
+    .card-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .icon.cloud { background: linear-gradient(135deg, #0ea5e9, #2563eb); }
+    .icon.cyber { background: linear-gradient(135deg, #10b981, #047857); }
+    .icon.or    { background: linear-gradient(135deg, #f59e0b, #d97706); }
+    .icon.pm    { background: linear-gradient(135deg, #8b5cf6, #6d28d9); }
+    .card h2 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+    .code {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+      flex: 1;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: 10px;
+      transition: opacity 0.15s ease;
+      flex: 1;
+      min-width: 120px;
+    }
+    .btn:active { opacity: 0.85; }
+    .btn-primary {
+      background: #2563eb;
+      color: #fff;
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      flex: 0 0 auto;
+    }
+    footer {
+      text-align: center;
+      margin-top: 36px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="badge">MAKAUT · B.Tech IT · 7th Semester</span>
+      <h1>7th Sem Exam Study Hub</h1>
+      <p>Complete notes, solved PYQs, formulas, and revision guides — optimized for mobile reading.</p>
+    </header>
+
+    <main class="grid">
+      <article class="card">
+        <div class="card-head">
+          <div class="icon cloud">CC</div>
+          <div>
+            <h2>Cloud Computing</h2>
+            <div class="code">Units 1–4 · PYQs · Glossary</div>
+          </div>
+        </div>
+        <p class="desc">Full unit-wise notes, service & deployment comparisons, solved previous-year questions, and quick revision edition.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="./cloud/">Open Notes →</a>
+          <a class="btn btn-secondary" href="./cloud/Cloud_Computing_Revision_Edition.pdf" target="_blank" rel="noopener">PDF</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div class="icon cyber">CS</div>
+          <div>
+            <h2>Cyber Security</h2>
+            <div class="code">PEC-CS702E / PEC-IT702F</div>
+          </div>
+        </div>
+        <p class="desc">Interactive study hub with unit notes, solved papers, question bank, diagrams, flashcards, and bookmarks.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="./cyber/">Open Notes →</a>
+          <a class="btn btn-secondary" href="./cyber/pdf/Cyber_Security_Revision_Edition.pdf" target="_blank" rel="noopener">PDF</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div class="icon or">OR</div>
+          <div>
+            <h2>Operations Research</h2>
+            <div class="code">Units 1–4 · Formulas · Practice</div>
+          </div>
+        </div>
+        <p class="desc">Unit notes, complete formula sheet, PYQ analysis & solutions, and practice problems for quick exam prep.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="./or/">Open Notes →</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div class="icon pm">PM</div>
+          <div>
+            <h2>Project Management &amp; Entrepreneurship</h2>
+            <div class="code">HSMC 701 · Numericals · PYQs</div>
+          </div>
+        </div>
+        <p class="desc">Part A &amp; B complete topics, step-by-step CPM/PERT numericals, solved PYQ papers, and diagrams gallery.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="./pm/">Open Notes →</a>
+          <a class="btn btn-secondary" href="./pm/HSMC701_Revision_Edition.pdf" target="_blank" rel="noopener">PDF</a>
+        </div>
+      </article>
+    </main>
+
+    <footer>
+      7th Semester Exam Portal · Hosted on GitHub Pages
+    </footer>
+  </div>
+</body>
+</html>

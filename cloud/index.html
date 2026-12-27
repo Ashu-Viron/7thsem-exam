@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — MAKAUT Cloud Computing (PEC-IT701C)</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page-title="Dashboard">
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main-wrap">
+    <header class="topbar" id="topbar"></header>
+    <main class="content">
+      <div class="page-header">
+        <div class="eyebrow">MAKAUT B.Tech Information Technology • 7th Semester</div>
+        <h1>Cloud Computing (PEC-IT701C)</h1>
+        <p class="lead">Complete interactive university textbook, architecture diagrams, comparison tables, and 100% solved Previous Year Questions (2014–2026).</p>
+        <div class="meta-pills">
+          <span class="pill pill-blue">End Sem: 70 Marks</span>
+          <span class="pill pill-teal">4 Prescribed Units (36 Hrs)</span>
+          <span class="pill pill-warn">9 Exam Papers Solved (2014–2026)</span>
+          <span class="pill">Credits: 3 • 100% Offline Ready</span>
+        </div>
+      </div>
+
+      <!-- Progress Stats -->
+      <div class="grid-4">
+        <div class="stat-card">
+          <div class="stat-val" id="dashProgressPct">0%</div>
+          <div class="stat-label">Overall Syllabus Progress</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" id="dashDoneCount">0 / 36</div>
+          <div class="stat-label">Topics Completed</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">4 Units</div>
+          <div class="stat-label">9h + 12h + 7h + 8h = 36h</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">2014–2026</div>
+          <div class="stat-label">Solved MAKAUT PYQs</div>
+        </div>
+      </div>
+
+      <!-- Unit Cards -->
+      <h2 style="font-family:var(--font-serif);margin-top:28px;">Course Units (Official Syllabus Sequence)</h2>
+      <div class="grid-2">
+        <div class="unit-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="pill pill-blue">UNIT 1 • 9 Hours</span>
+            <span style="font-size:0.78rem;color:var(--text-light);" id="unit1ProgressLbl">0/12 topics</span>
+          </div>
+          <h3>Definition of Cloud Computing &amp; Its Basics</h3>
+          <p>NIST Model, 5 Essential Characteristics, Cloud Cube Model, Deployment Models (Public/Private/Hybrid/Community), IaaS/PaaS/SaaS, Cloud Reference Model, Pods/Silos, Open SaaS, IDaaS &amp; CaaS.</p>
+          <div class="mini-progress-track"><div class="mini-progress-fill" id="unit1ProgressBar"></div></div>
+          <div style="margin-top:6px;"><a class="btn btn-primary btn-sm" href="unit-1.html">Study Unit 1 →</a></div>
+        </div>
+
+        <div class="unit-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="pill pill-blue">UNIT 2 • 12 Hours (Largest)</span>
+            <span style="font-size:0.78rem;color:var(--text-light);" id="unit2ProgressLbl">0/10 topics</span>
+          </div>
+          <h3>Use of Platforms in Cloud Computing</h3>
+          <p>Abstraction &amp; Virtualization (Access/App/CPU/Storage), Mobility Patterns (P2V..D2D), Load Balancing (ADC/ADN), Hypervisors &amp; VMware vSphere/OVF, Simple Cloud API &amp; AppZero, Force.com, Google Portfolio &amp; Windows Azure.</p>
+          <div class="mini-progress-track"><div class="mini-progress-fill" id="unit2ProgressBar"></div></div>
+          <div style="margin-top:6px;"><a class="btn btn-primary btn-sm" href="unit-2.html">Study Unit 2 →</a></div>
+        </div>
+
+        <div class="unit-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="pill pill-blue">UNIT 3 • 7 Hours</span>
+            <span style="font-size:0.78rem;color:var(--text-light);" id="unit3ProgressLbl">0/6 topics</span>
+          </div>
+          <h3>Cloud Infrastructure</h3>
+          <p>Network Management Systems (NMS), Full-Stack Cloud Monitoring, 6-Stage Cloud Service Lifecycle, CSA Security Boundaries &amp; Security Mapping, Brokered Storage, Encryption/Auditing/Compliance, Identity Management (SAML/OAuth/SSO).</p>
+          <div class="mini-progress-track"><div class="mini-progress-fill" id="unit3ProgressBar"></div></div>
+          <div style="margin-top:6px;"><a class="btn btn-primary btn-sm" href="unit-3.html">Study Unit 3 →</a></div>
+        </div>
+
+        <div class="unit-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="pill pill-blue">UNIT 4 • 8 Hours</span>
+            <span style="font-size:0.78rem;color:var(--text-light);" id="unit4ProgressLbl">0/8 topics</span>
+          </div>
+          <h3>Concepts of Services and Applications</h3>
+          <p>Service Oriented Architecture (SOA), SOA Protocol Stack, Event-Driven SOA, Enterprise Service Bus (ESB), Service Catalogs, Cloud Bursting, Cloud Storage (Manned/Unmanned — Managed/Unmanaged), Webmail &amp; Syndication (RSS).</p>
+          <div class="mini-progress-track"><div class="mini-progress-fill" id="unit4ProgressBar"></div></div>
+          <div style="margin-top:6px;"><a class="btn btn-primary btn-sm" href="unit-4.html">Study Unit 4 →</a></div>
+        </div>
+      </div>
+
+      <!-- Exam Strategy & Quick Tools -->
+      <div class="grid-2" style="margin-top:24px;">
+        <div class="topic-section" style="margin-bottom:0;">
+          <h2 style="margin-top:0;font-size:1.15rem;font-family:var(--font-serif);">🎯 MAKAUT Exam Pattern (70 Marks)</h2>
+          <table>
+            <thead>
+              <tr><th>Group</th><th>Question Type</th><th>Attempt</th><th>Marks</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Group A</strong></td><td>Very Short / MCQs</td><td>Any 10 of 12</td><td>1 × 10 = 10</td></tr>
+              <tr><td><strong>Group B</strong></td><td>Short Answer</td><td>Any 3 of 5</td><td>5 × 3 = 15</td></tr>
+              <tr><td><strong>Group C</strong></td><td>Long Answer</td><td>Any 3 of 5</td><td>15 × 3 = 45</td></tr>
+            </tbody>
+          </table>
+          <p style="font-size:0.86rem;color:var(--text-muted);margin:10px 0 0;">Internal Assessment: Mid-Sem (15) + Assignment/Quiz (10) + Attendance (5) = 30 Marks.</p>
+        </div>
+
+        <div class="topic-section" style="margin-bottom:0;">
+          <h2 style="margin-top:0;font-size:1.15rem;font-family:var(--font-serif);">★ Your Bookmarks</h2>
+          <div id="dashboardBookmarks"></div>
+          <hr style="border:none;border-top:1px solid var(--border);margin:16px 0;">
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <a class="btn btn-sm" href="pyq.html">📝 Solved PYQ Bank</a>
+            <a class="btn btn-sm" href="comparison.html">⚖️ Comparison Tables</a>
+            <a class="btn btn-sm" href="revision.html">⚡ Last-Minute Revision</a>
+            <a class="btn btn-sm" href="glossary.html">📖 Glossary &amp; Formulas</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Evidence-Based High Priority Topics -->
+      <div class="topic-section" style="margin-top:24px;">
+        <h2 style="margin-top:0;font-size:1.2rem;font-family:var(--font-serif);">🔥 Top Repeated Exam Topics (2014–2026 PYQ Evidence)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Topic</th><th>Unit</th><th>Exam Years Appeared</th><th>Priority</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><a href="unit-1.html#u1-service-models">IaaS, PaaS, SaaS &amp; Comparisons</a></td><td>Unit 1</td><td>2014, 2015, 2016, 2017, 2018/19, 2024–25, 2025–26</td><td><span class="pill pill-warn">Critical</span></td></tr>
+              <tr><td><a href="unit-1.html#u1-deployment">Deployment Models (Public, Private, Hybrid, Community)</a></td><td>Unit 1</td><td>2014, 2015, 2017, 2018/19, 2023–24, 2024–25, 2025–26</td><td><span class="pill pill-warn">Critical</span></td></tr>
+              <tr><td><a href="unit-2.html#u2-hypervisors">Hypervisors (Type 1 vs Type 2) &amp; Virtualization Types</a></td><td>Unit 2</td><td>2014, 2015, 2016, 2017, 2018/19, 2024–25, 2025–26</td><td><span class="pill pill-warn">Critical</span></td></tr>
+              <tr><td><a href="unit-1.html#u1-nist">NIST Cloud Model &amp; 5 Essential Characteristics</a></td><td>Unit 1</td><td>2014, 2015, 2017, 2018/19, 2024–25, 2025–26</td><td><span class="pill pill-warn">Critical</span></td></tr>
+              <tr><td><a href="unit-3.html#u3-security">Cloud Security, CSA Model &amp; Security Boundaries</a></td><td>Unit 3</td><td>2014, 2015, 2016, 2023–24, 2024–25</td><td><span class="pill pill-warn">Critical</span></td></tr>
+              <tr><td><a href="unit-4.html#u4-soa">SOA, SOA Protocol Stack &amp; Enterprise Service Bus (ESB)</a></td><td>Unit 4</td><td>2014, 2016, 2024–25, 2025–26</td><td><span class="pill pill-blue">High</span></td></tr>
+              <tr><td><a href="unit-2.html#u2-azure">Windows Azure Architecture, AppFabric &amp; SQL Azure</a></td><td>Unit 2</td><td>2014, 2015, 2017, 2018/19, 2023–24, 2024–25</td><td><span class="pill pill-blue">High</span></td></tr>
+              <tr><td><a href="unit-3.html#u3-lifecycle">6 Stages of Cloud Service Lifecycle Management</a></td><td>Unit 3</td><td>2014, 2018/19, 2025–26</td><td><span class="pill pill-blue">High</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="page-nav-footer">
+        <span></span>
+        <a class="btn btn-primary" href="syllabus.html">Next: Official Syllabus →</a>
+      </div>
+    </main>
+  </div>
+</div>
+<script src="js/search-index.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

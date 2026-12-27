@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Practice Questions — OR Study Hub</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<script defer src="assets/js/search-index.js"></script>
+<script defer src="assets/js/app.js"></script>
+</head>
+<body>
+<main><div class="content">
+<h1>Topic-Wise Practice Set</h1>
+<p class="lead">Every problem below is a <b>newly created practice question</b> (NOT a PYQ — actual university questions are in <a href="pyq.html">Solved PYQs</a>). Try each problem on paper before revealing the hint and verified answer.</p>
+
+<div class="filters">
+  <select id="pUnit"><option value="">All Units</option><option value="1">Unit 1 · LPP</option><option value="2">Unit 2 · Network &amp; Inventory</option><option value="3">Unit 3 · Game Theory</option><option value="4">Unit 4 · Queuing</option></select>
+  <select id="pDiff"><option value="">All Difficulties</option><option value="Easy">Easy</option><option value="Medium">Medium</option><option value="Exam-Level">Exam-Level</option></select>
+</div>
+
+<!-- Unit 1 -->
+<article class="pq" data-u="1" data-d="Easy">
+  <div class="meta"><span class="tag supp">New Practice</span><span class="tag med">Unit 1 · Graphical LPP</span><span class="tag low">Easy</span></div>
+  <div class="qtext">1. Solve graphically: Maximize $Z = 5x_1 + 4x_2$ subject to $x_1 + x_2 \le 6$, $2x_1 + x_2 \le 10$, $x_1, x_2 \ge 0$.</div>
+  <details class="hintd"><summary>Hint</summary><p>Find the intersection of $x_1+x_2=6$ and $2x_1+x_2=10$ by subtracting the first from the second.</p></details>
+  <details class="ans"><summary>Reveal Verified Solution</summary><p>Corner points: $(0,0)\to 0$, $(5,0)\to 25$, $(4,2)\to 5(4)+4(2)=28$, $(0,6)\to 24$.<br><b>Answer:</b> $x_1=4,\ x_2=2,\ Z_{\max}=28$.</p></details>
+</article>
+
+<article class="pq" data-u="1" data-d="Medium">
+  <div class="meta"><span class="tag supp">New Practice</span><span class="tag med">Unit 1 · Simplex</span><span class="tag med">Medium</span></div>
+  <div class="qtext">2. Solve by Simplex method: Maximize $Z = 3x_1 + 5x_2$ subject to $x_1 \le 4$, $2x_2 \le 12$, $3x_1 + 2x_2 \le 18$, $x_1, x_2 \ge 0$.</div>
+  <details class="hintd"><summary>Hint</summary><p>Add 3 slacks $s_1,s_2,s_3$. $x_2$ enters first ($C_2-Z_2=5$), leaving $s_2$ (ratio $12/2=6$). Next $x_1$ enters.</p></details>
+  <details class="ans"><summary>Reveal Verified Solution</summary><p>Iter 1: $x_2=6, s_1=4, s_3=6$ ($Z=30$). Iter 2: $x_1$ enters, $s_3$ leaves (ratio $6/3=2$) ⇒ $x_1=2, x_2=6, s_1=2$. All $C_j-Z_j \le 0$.<br><b>Answer:</b> $x_1=2,\ x_2=6,\ Z_{\max} = 3(2)+5(6) = 36$.</p></details>
+</article>
+
+<article class="pq" data-u="1" data-d="Exam-Level">
+  <div class="meta"><span class="tag supp">New Practice</span><span class="tag med">Unit 1 · Transportation &amp; Assignment</span><span class="tag hot">Exam-Level</span></div>
+  <div class="qtext">3. Solve the $3\times 3$ maximization (profit) assignment problem: Row 1 $[10, 12, 8]$, Row 2 $[14, 10, 12]$, Row 3 $[8, 14, 16]$.</div>
+  <details class="hintd"><summary>Hint</summary><p>Convert to minimization by subtracting every entry from the largest element (16), then apply Hungarian method.</p></details>
+  <details class="ans"><summary>Reveal Verified Solution</summary><p>Loss matrix ($16 - a_{ij}$): R1 $[6,4,8]$, R2 $[2,6,4]$, R3 $[8,2,0]$. Row reduce (min 4,2,0): R1 $[2,0,4]$, R2 $[0,4,2]$, R3 $[8,2,0]$. Direct assignment: R1→C2 (12), R2→C1 (14), R3→C3 (16).<br><b>Answer:</b> Maximum profit $= 12 + 14 + 16 = \mathbf{42}$.</p></details>
+</article>
+
+<!-- Unit 2 -->
+<article class="pq" data-u="2" data-d="Easy">
+  <div class="meta"><span class="tag supp">New Practice</span><span class="tag med">Unit 2 · EOQ &amp; ROL</span><span class="tag low">Easy</span></div>
+  <div class="qtext">4. Annual demand is 4000 units, ordering cost is Rs 50/order, holding cost is Rs 4/unit/year, lead time is 5 days (250 working days/yr), safety stock is 40 units. Find EOQ, minimum annual inventory cost, and ROL.</div>
+  <details class="hintd"><summary>Hint</summary><p>Use $Q^*=\sqrt{2DC_o/C_h}$, $TC^*=\sqrt{2DC_oC_h}$, and $\text{ROL} = (D/250)\times L + SS$.</p></details>
+  <details class="ans"><summary>Reveal Verified Solution</summary><p>$Q^* = \sqrt{2(4000)(50)/4} = \sqrt{100000} \approx \mathbf{316.2\text{ units}}$; $TC^* = \sqrt{2(4000)(50)(4)} \approx \mathbf{\text{Rs } 1264.9/\text{yr}}$; daily demand $= 4000/250 = 16$ ⇒ $\text{ROL} = 16(5) + 40 = \mathbf{120\text{ units}}$.</p></details>
+</article>
+
+<article class="pq" data-u="2" data-d="Exam-Level">
+  <div class="meta"><span class="tag supp">New Practice</span><span class="tag med">Unit 2 · PERT Probability</span><span class="tag hot">Exam-Level</span></div>
+  <div class="qtext">5. A project has critical path A–B–C with $(t_o, t_m, t_p)$: A $(2, 5, 8)$, B $(4, 7, 16)$, C $(3, 6, 9)$ days. Find expected duration, critical variance, and probability of finishing within 21 days (given $\Phi(1.0) = 0.8413$).</div>
+  <details class="hintd"><summary>Hint</summary><p>Compute $t_e$ and $\sigma^2$ for each critical activity, then sum variances (NOT standard deviations!).</p></details>
+  <details class="ans"><summary>Reveal Verified Solution</summary><p>$t_e$: A = 5 ($\sigma^2=1$), B = 8 ($\sigma^2=4$), C = 6 ($\sigma^2=1$).<br>$T_e = 5+8+6 = 19$ days; $\sigma_p^2 = 1+4+1 = 6$ ($\sigma_p = \sqrt{6} \approx 2.449$).<br>$Z = (21-19)/2.449 \approx 0.816 \Rightarrow P(T\le 21) \approx \mathbf{0.793}$ (79.3%).</p></details>
+</article>
+
+<!-- Unit 3 -->
+<article class="pq" data-u="3" data-d="Easy">
+  <div class="meta"><span class="tag supp">New Practice</span><span class="tag med">Unit 3 · Saddle Point &amp; Mixed</span><span class="tag low">Easy</span></div>
+  <div class="qtext">6. Solve the $2\times 2$ game $\begin{pmatrix}4 &amp; -2\\ -1 &amp; 3\end{pmatrix}$ and check if it is fair.</div>
+  <details class="hintd"><summary>Hint</summary><p>First check maximin vs minimax. If unequal, compute $D=(a_{11}+a_{22})-(a_{12}+a_{21})$.</p></details>
+  <details class="ans"><summary>Reveal Verified Solution</summary><p>Row min: $-2, -1$ (maximin $-1$). Col max: $4, 3$ (minimax $3$). No saddle point.<br>$D = (4+3)-(-2-1) = 10$. $p_1 = (3-(-1))/10 = 4/10 = 2/5,\ p_2 = 3/5$; $q_1 = (3-(-2))/10 = 5/10 = 1/2,\ q_2 = 1/2$.<br>$V = (12 - 2)/10 = \mathbf{1}$. Since $V = 1 \ne 0$, the game is <b>not fair</b> (favors Player A).</p></details>
+</article>
+
+<article class="pq" data-u="3" data-d="Medium">
+  <div class="meta"><span class="tag supp">New Practice</span><span class="tag med">Unit 3 · Dominance</span><span class="tag med">Medium</span></div>
+  <div class="qtext">7. Reduce by dominance and solve: $\begin{pmatrix}1 &amp; 7 &amp; 2\\ 6 &amp; 2 &amp; 7\\ 5 &amp; 1 &amp; 6\end{pmatrix}$.</div>
+  <details class="hintd"><summary>Hint</summary><p>Compare Row 2 and Row 3 first (A maximizes). Then compare Col 1 and Col 3 (B minimizes).</p></details>
+  <details class="ans"><summary>Reveal Verified Solution</summary><p>Row 3 $(5,1,6) \le$ Row 2 $(6,2,7)$ ⇒ delete Row 3. Remaining: $\begin{pmatrix}1 &amp; 7 &amp; 2\\ 6 &amp; 2 &amp; 7\end{pmatrix}$. Now Col 3 $(2,7) \ge$ Col 1 $(1,6)$ ⇒ delete Col 3! Reduced $2\times 2$: $\begin{pmatrix}1 &amp; 7\\ 6 &amp; 2\end{pmatrix}$.<br>$D = (1+2)-(7+6) = -10$. $p_1 = (2-6)/(-10) = 2/5, p_2 = 3/5$; $q_1 = (2-7)/(-10) = 1/2, q_2 = 1/2$; $V = (2-42)/(-10) = \mathbf{4}$.<br><b>Answer:</b> $S_A = (2/5, 3/5, 0)$, $S_B = (1/2, 1/2, 0)$, $V = 4$.</p></details>
+</article>
+
+<!-- Unit 4 -->
+<article class="pq" data-u="4" data-d="Easy">
+  <div class="meta"><span class="tag supp">New Practice</span><span class="tag med">Unit 4 · M/M/1/∞</span><span class="tag low">Easy</span></div>
+  <div class="qtext">8. Customers arrive at a single ticket counter at 12/hour (Poisson) and are served at 15/hour (Exponential). Find $\rho, P_0, L_s, L_q, W_s, W_q$.</div>
+  <details class="hintd"><summary>Hint</summary><p>Both rates are already per hour; $\rho = 12/15 = 0.8 &lt; 1$.</p></details>
+  <details class="ans"><summary>Reveal Verified Solution</summary><p>$\rho = 0.8$, $P_0 = 0.2$, $L_s = 0.8/0.2 = \mathbf{4}$, $L_q = 0.64/0.2 = \mathbf{3.2}$, $W_s = 1/(15-12) = 1/3\text{ hr} = \mathbf{20\text{ min}}$, $W_q = 0.8 \times 20 = \mathbf{16\text{ min}}$.</p></details>
+</article>
+
+<article class="pq" data-u="4" data-d="Medium">
+  <div class="meta"><span class="tag supp">New Practice</span><span class="tag med">Unit 4 · M/M/1/N</span><span class="tag med">Medium</span></div>
+  <div class="qtext">9. A car wash with 1 bay and waiting space for 2 cars ($N = 3$ total) has arrivals at $\lambda = 4$/hr and service $\mu = 8$/hr. Find $P_0$, probability a car is turned away ($P_3$), and effective arrival rate.</div>
+  <details class="hintd"><summary>Hint</summary><p>Use finite-capacity formula $P_0 = (1-\rho)/(1-\rho^{N+1})$ with $\rho = 0.5$ and $N = 3$.</p></details>
+  <details class="ans"><summary>Reveal Verified Solution</summary><p>$\rho = 4/8 = 0.5$. $P_0 = \dfrac{1-0.5}{1-0.5^4} = \dfrac{0.5}{15/16} = \dfrac{8}{15} \approx \mathbf{0.5333}$.<br>$P_3 = \rho^3 P_0 = \frac18 \cdot \frac{8}{15} = \dfrac{1}{15} \approx \mathbf{0.0667}$ (6.67% lost).<br>$\lambda_{\text{eff}} = 4(1 - 1/15) = \dfrac{56}{15} \approx \mathbf{3.733\text{ cars/hr}}$.</p></details>
+</article>
+
+</div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+ const ps=[...document.querySelectorAll(".pq")], u=document.getElementById("pUnit"), d=document.getElementById("pDiff");
+ function go(){ps.forEach(p=>p.style.display=(!u.value||p.dataset.u===u.value)&&(!d.value||p.dataset.d===d.value)?"":"none");}
+ u.onchange=go; d.onchange=go;
+});
+</script>
+</body>
+</html>

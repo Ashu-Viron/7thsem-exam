@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unit 3: Cloud Infrastructure — MAKAUT PEC-IT701C</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page-title="Unit 3: Cloud Infrastructure">
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main-wrap">
+    <header class="topbar" id="topbar"></header>
+    <main class="content">
+
+      <div class="page-header">
+        <div class="eyebrow">Unit 3 • Prescribed Duration: 7 Hours</div>
+        <h1>Cloud Infrastructure: Management, Security &amp; Identity</h1>
+        <p class="lead">Network Management Systems (NMS), full-stack cloud monitoring, the six-stage cloud service lifecycle, CSA security boundaries and mapping, brokered cloud storage security, encryption/tenancy/compliance, and federated identity management.</p>
+        <div class="meta-pills">
+          <span class="pill pill-blue">6 Core Syllabus Topics</span>
+          <span class="pill pill-teal">3 Architecture Diagrams</span>
+          <span class="pill pill-warn">High Exam Weightage (~20%)</span>
+        </div>
+      </div>
+
+      <div class="toc-box">
+        <h2>Unit 3 Contents</h2>
+        <ul class="toc-grid">
+          <li><a href="#u3-nms">3.1 Cloud Management &amp; Network Management Systems</a></li>
+          <li><a href="#u3-monitoring">3.2 Monitoring the Cloud Deployment Stack &amp; SLA Math</a></li>
+          <li><a href="#u3-lifecycle">3.3 Six Stages of Cloud Service Lifecycle &amp; Governance</a></li>
+          <li><a href="#u3-security">3.4 Cloud Security, CSA Model &amp; Security Boundaries</a></li>
+          <li><a href="#u3-data-security">3.5 Data Security: Brokered Storage, Tenancy &amp; Encryption</a></li>
+          <li><a href="#u3-identity">3.6 Identity Management &amp; Protocol Standards</a></li>
+          <li><a href="#u3-practice">3.7 Interactive Flashcards &amp; Unit 3 Quiz</a></li>
+        </ul>
+      </div>
+
+      <!-- 3.1 -->
+      <section class="topic-section" id="u3-nms">
+        <div class="topic-header">
+          <h2>3.1 Cloud Management &amp; Network Management Systems (NMS)</h2>
+          <div class="topic-tools">
+            <label class="topic-check"><input type="checkbox" data-topic-id="u3-1"> Studied</label>
+            <button class="bookmark-btn" data-bookmark-id="u3-nms" data-bookmark-title="3.1 Network Management Systems (NMS)">☆ Bookmark</button>
+          </div>
+        </div>
+
+        <p><strong>Network Management</strong> is the continuous process of administering, monitoring, configuring, and securing network hardware and virtualized cloud links to guarantee high availability and SLA performance. A <strong>Network Management System (NMS)</strong> is the centralized software platform that automates these operations using standard protocols such as <strong>SNMP</strong> (Simple Network Management Protocol), <strong>NetFlow</strong>, and <strong>Syslog</strong>.</p>
+        <div class="callout analogy">
+          <span class="callout-title">💡 Beginner's Analogy: Air Traffic Control Tower (NMS &amp; FCAPS)</span>
+          Think of an <strong>NMS</strong> like an airport's Air Traffic Control Tower watching hundreds of flights on one radar screen. It spots engine trouble immediately (<strong>F</strong>ault), updates flight paths (<strong>C</strong>onfiguration), calculates landing fees (<strong>A</strong>ccounting), avoids runway traffic jams (<strong>P</strong>erformance), and blocks unauthorized aircraft (<strong>S</strong>ecurity) — that's the exact <strong>FCAPS</strong> acronym!
+        </div>
+
+        <h3>Salient Features of Network Management Systems (ISO FCAPS Model)</h3>
+        <ul>
+          <li><strong>Fault Management:</strong> Automatically detects, isolates, alerts, and resolves network outages, packet drops, or failed switches/VMs.</li>
+          <li><strong>Configuration Management:</strong> Discovers network topology, tracks firmware/routing versions, and automates bulk configuration rollouts and rollbacks.</li>
+          <li><strong>Accounting (Billing &amp; Metering) Management:</strong> Measures bandwidth, port usage, and resource consumption per tenant for accurate cloud chargeback and SLA verification.</li>
+          <li><strong>Performance Management:</strong> Tracks latency, throughput, jitter, packet loss, and link utilization to spot bottlenecks before outages happen.</li>
+          <li><strong>Security Management:</strong> Enforces firewall policies, intrusion detection, access control lists (ACLs), and audit logging across virtual networks.</li>
+        </ul>
+
+        <h3>Cloud &amp; Network Management Products from Large Vendors</h3>
+        <ul>
+          <li><strong>IBM Tivoli (IBM SmartCloud Control Desk):</strong> Enterprise IT/cloud service management, automation, and SLA governance.</li>
+          <li><strong>HP OpenView / HP CloudSystem (Operations Manager):</strong> Unified infrastructure discovery, network fault monitoring, and hybrid cloud orchestration.</li>
+          <li><strong>Microsoft System Center:</strong> Comprehensive management suite for Windows Server, Hyper-V, and hybrid Azure clouds.</li>
+          <li><strong>CA Technologies (CA Nimsoft / Spectrum) &amp; BMC Cloud Lifecycle Management:</strong> End-to-end cloud provisioning, metering, and network analytics.</li>
+        </ul>
+      </section>
+
+      <!-- 3.2 -->
+      <section class="topic-section" id="u3-monitoring">
+        <div class="topic-header">
+          <h2>3.2 Monitoring the Cloud Deployment Stack &amp; SLA Availability Math</h2>
+          <div class="topic-tools">
+            <label class="topic-check"><input type="checkbox" data-topic-id="u3-2"> Studied</label>
+            <button class="bookmark-btn" data-bookmark-id="u3-monitoring" data-bookmark-title="3.2 Cloud Stack Monitoring & SLA Math">☆ Bookmark</button>
+          </div>
+        </div>
+
+        <p>Because a cloud application depends on many abstracted layers, effective cloud monitoring must observe the <strong>entire deployment stack</strong> simultaneously:</p>
+        <ol>
+          <li><strong>Physical &amp; Facility Layer:</strong> Server power, cooling, temperature, rack health.</li>
+          <li><strong>Virtualization &amp; Hypervisor Layer:</strong> Host CPU steal time, memory ballooning, VM density, live migration status.</li>
+          <li><strong>Network &amp; Storage Layer:</strong> Bandwidth saturation, IOPS, disk latency, SAN queue depth, packet loss.</li>
+          <li><strong>Platform &amp; Middleware Layer:</strong> Database query latency, message queue depth, JVM/Python heap memory.</li>
+          <li><strong>Application &amp; End-User Experience Layer:</strong> HTTP error rates (5xx), API response time (p95/p99), synthetic transaction checks.</li>
+        </ol>
+
+        <p><strong>Popular Cloud Monitoring Products:</strong> Amazon CloudWatch, Microsoft Azure Monitor, Google Cloud Monitoring (formerly Stackdriver), Nagios, Ganglia, VMware vRealize / Hyperic HQ, New Relic, and Datadog.</p>
+
+        <h3>Quantitative SLA Availability &amp; Downtime Calculations</h3>
+        <div class="formula-box">
+          <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+            <mrow>
+              <mtext>Availability (A)</mtext><mo>=</mo>
+              <mfrac>
+                <mtext>MTBF</mtext>
+                <mrow><mtext>MTBF</mtext><mo>+</mo><mtext>MTTR</mtext></mrow>
+              </mfrac>
+              <mo>×</mo><mn>100</mn><mo>%</mo>
+            </mrow>
+          </math>
+          <p style="margin:8px 0 6px;font-size:0.9rem;">Where <strong>MTBF</strong> = Mean Time Between Failures, and <strong>MTTR</strong> = Mean Time To Repair.</p>
+          <p style="margin:0;font-size:0.9rem;"><strong>Worked Example:</strong> If a cloud provider guarantees a <strong>99.9% ("Three Nines")</strong> SLA over a 365-day year (525,600 minutes):</p>
+          <math display="block" xmlns="http://www.w3.org/1998/Math/MathML" style="margin-top:6px;">
+            <mrow>
+              <mtext>Max Allowed Annual Downtime</mtext><mo>=</mo><mo>(</mo><mn>1</mn><mo>−</mo><mn>0.999</mn><mo>)</mo><mo>×</mo><mn>525,600</mn><mo>=</mo><mn>525.6</mn><mtext> minutes (≈ 8.76 hours/year)</mtext>
+            </mrow>
+          </math>
+          <p style="margin:6px 0 0;font-size:0.9rem;">At <strong>99.99% ("Four Nines")</strong>, maximum annual downtime drops to just <strong>52.56 minutes/year</strong>.</p>
+        </div>
+      </section>
+
+      <!-- 3.3 -->
+      <section class="topic-section" id="u3-lifecycle">
+        <div class="topic-header">
+          <h2>3.3 Lifecycle Management of Cloud Services (Six Stages) &amp; Cloud Governance</h2>
+          <div class="topic-tools">
+            <label class="topic-check"><input type="checkbox" data-topic-id="u3-3"> Studied</label>
+            <button class="bookmark-btn" data-bookmark-id="u3-lifecycle" data-bookmark-title="3.3 Six Stages of Cloud Service Lifecycle">☆ Bookmark</button>
+          </div>
+        </div>
+
+        <p>Every cloud service follows a structured <strong>Six-Stage Lifecycle</strong> from initial design to final decommissioning (asked directly in MAKAUT 2014, 2018/19, and 2025–26):</p>
+
+        <ol>
+          <li><strong>Stage 1 — Define the Service in a Template:</strong> Create, update, or delete standardized service templates (VM specs, network topology, software stack) used to instantiate cloud services consistently.</li>
+          <li><strong>Stage 2 — Establish Service Interactions via an SLA:</strong> Negotiate and formalize client relationships, pricing, uptime guarantees, security policies, and penalty clauses inside a binding <strong>Service Level Agreement (SLA)</strong>.</li>
+          <li><strong>Stage 3 — Deployment &amp; Runtime Provisioning:</strong> Instantiate the service from its template onto cloud infrastructure, allocate compute/storage resources, and bring the offering live.</li>
+          <li><strong>Stage 4 — Define Operating Attributes &amp; Modify Properties:</strong> Configure operational parameters (autoscaling rules, access policies, load-balancer thresholds) and dynamically update properties as business needs evolve.</li>
+          <li><strong>Stage 5 — Manage Instances &amp; Routine Maintenance:</strong> Continuously monitor performance, handle alerts/incidents, apply security patches, run backups, and generate usage reports and billing statements.</li>
+          <li><strong>Stage 6 — Retirement (Decommissioning) of the Service:</strong> Safely sunset the service—migrate or export customer data, securely wipe/destroy storage media, archive audit records, and close or renew contracts.</li>
+        </ol>
+
+        <div class="diagram-box">
+          <svg viewBox="0 0 740 165" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Six Stages of Cloud Service Lifecycle">
+            <text x="370" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">Six Stages of Cloud Service Lifecycle Management</text>
+
+            <rect x="15" y="45" width="108" height="72" rx="8" fill="#e0f2fe" stroke="#0369a1"/>
+            <text x="69" y="68" text-anchor="middle" font-size="10" font-weight="700" fill="#0c4a6e">1. Template</text>
+            <text x="69" y="84" text-anchor="middle" font-size="9" fill="#0c4a6e">Define Service</text>
+            <text x="69" y="98" text-anchor="middle" font-size="9" fill="#0c4a6e">Blueprint</text>
+
+            <text x="131" y="85" font-size="14" font-weight="700" fill="#0369a1">→</text>
+
+            <rect x="142" y="45" width="108" height="72" rx="8" fill="#e0f2fe" stroke="#0369a1"/>
+            <text x="196" y="68" text-anchor="middle" font-size="10" font-weight="700" fill="#0c4a6e">2. SLA</text>
+            <text x="196" y="84" text-anchor="middle" font-size="9" fill="#0c4a6e">Contracts &amp;</text>
+            <text x="196" y="98" text-anchor="middle" font-size="9" fill="#0c4a6e">Client Terms</text>
+
+            <text x="258" y="85" font-size="14" font-weight="700" fill="#0369a1">→</text>
+
+            <rect x="269" y="45" width="108" height="72" rx="8" fill="#ccfbf1" stroke="#0f766e"/>
+            <text x="323" y="68" text-anchor="middle" font-size="10" font-weight="700" fill="#134e4a">3. Deploy</text>
+            <text x="323" y="84" text-anchor="middle" font-size="9" fill="#115e59">Provision Live</text>
+            <text x="323" y="98" text-anchor="middle" font-size="9" fill="#115e59">Instances</text>
+
+            <text x="385" y="85" font-size="14" font-weight="700" fill="#0f766e">→</text>
+
+            <rect x="396" y="45" width="108" height="72" rx="8" fill="#ccfbf1" stroke="#0f766e"/>
+            <text x="450" y="68" text-anchor="middle" font-size="10" font-weight="700" fill="#134e4a">4. Configure</text>
+            <text x="450" y="84" text-anchor="middle" font-size="9" fill="#115e59">Operating Rules</text>
+            <text x="450" y="98" text-anchor="middle" font-size="9" fill="#115e59">&amp; Tuning</text>
+
+            <text x="512" y="85" font-size="14" font-weight="700" fill="#0f766e">→</text>
+
+            <rect x="523" y="45" width="100" height="72" rx="8" fill="#fef3c7" stroke="#b45309"/>
+            <text x="573" y="68" text-anchor="middle" font-size="10" font-weight="700" fill="#78350f">5. Maintain</text>
+            <text x="573" y="84" text-anchor="middle" font-size="9" fill="#78350f">Monitor, Patch</text>
+            <text x="573" y="98" text-anchor="middle" font-size="9" fill="#78350f">&amp; Billing</text>
+
+            <text x="629" y="85" font-size="14" font-weight="700" fill="#b45309">→</text>
+
+            <rect x="640" y="45" width="88" height="72" rx="8" fill="#fee2e2" stroke="#b91c1c"/>
+            <text x="684" y="68" text-anchor="middle" font-size="10" font-weight="700" fill="#7f1d1d">6. Retire</text>
+            <text x="684" y="84" text-anchor="middle" font-size="9" fill="#7f1d1d">Archive, Wipe</text>
+            <text x="684" y="98" text-anchor="middle" font-size="9" fill="#7f1d1d">&amp; Migrate</text>
+
+            <path d="M 684 117 L 684 146 L 69 146 L 69 122" fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <text x="370" y="142" text-anchor="middle" font-size="10" fill="#475569">Continuous Feedback, Contract Renewal &amp; Cloud Governance</text>
+          </svg>
+          <div class="diagram-caption">Figure 3.1: Six Stages of Cloud Service Lifecycle Management.</div>
+        </div>
+        <div class="diagram-box">
+          <img class="org-diagram-img" src="images/org_lifecycle.png" alt="MAKAUT Organizer Diagram: Cloud Service Lifecycle Management" loading="lazy">
+          <div class="diagram-caption">Figure 3.1 (b): Official MAKAUT Organizer Diagram — Cloud Service Lifecycle Management Wheel (Definition, Creation, Subscription, Production &amp; Termination).</div>
+        </div>
+
+        <p><strong>Cloud Governance</strong> (asked in 2025–26 Q7): The framework of policies, roles, cost controls, security standards, and compliance rules that guide how an enterprise adopts and operates cloud resources—preventing shadow IT, runaway cloud bills, data breaches, and regulatory violations.</p>
+      </section>
+
+      <!-- 3.4 -->
+      <section class="topic-section" id="u3-security">
+        <div class="topic-header">
+          <h2>3.4 Concepts of Cloud Security, CSA Model &amp; Security Boundaries</h2>
+          <div class="topic-tools">
+            <label class="topic-check"><input type="checkbox" data-topic-id="u3-4"> Studied</label>
+            <button class="bookmark-btn" data-bookmark-id="u3-security" data-bookmark-title="3.4 CSA Security Boundaries & Mapping">☆ Bookmark</button>
+          </div>
+        </div>
+
+        <p><strong>Cloud Security</strong> protects cloud data, applications, and infrastructure around the <strong>CIA Triad</strong>: <strong>Confidentiality</strong> (preventing unauthorized disclosure), <strong>Integrity</strong> (ensuring data is not altered by unauthorized parties), and <strong>Availability</strong> (ensuring authorized users have uninterrupted access).</p>
+        <div class="callout analogy">
+          <span class="callout-title">💡 Beginner's Analogy: Renting a Bank Locker (Shared Responsibility &amp; Security Boundary)</span>
+          When you rent a bank locker, the <strong>bank</strong> (Cloud Provider) builds the thick steel vault, installs CCTV, and hires armed guards at the entrance. However, <strong>you</strong> (Customer) are responsible for locking your own box and not handing your key to strangers! In cloud computing, the <strong>Security Boundary</strong> is that exact line dividing what the provider protects vs. what you must protect.
+        </div>
+
+        <h3>CSA Cloud Reference Model &amp; Security Boundaries</h3>
+        <p>The <strong>Cloud Security Alliance (CSA)</strong> Cloud Reference Model maps the SPI stack (IaaS → PaaS → SaaS) to explicit <strong>Security Boundaries</strong>. Each service model inherits the capabilities and risks of the layer beneath it. The <strong>Security Boundary</strong> is the dividing line where the <strong>Cloud Service Provider's (CSP)</strong> security responsibility ends and the <strong>Customer's</strong> security responsibility begins:</p>
+        <ul>
+          <li><strong>IaaS Security Boundary:</strong> Lowest level of provider-integrated security. The provider secures physical facilities, hardware, and the hypervisor; the <em>customer</em> must secure the guest OS, patches, firewalls, apps, and data.</li>
+          <li><strong>PaaS Security Boundary:</strong> Provider secures everything up through the OS, middleware, and runtime; the <em>customer</em> secures application code, API access, and data.</li>
+          <li><strong>SaaS Security Boundary:</strong> Highest level of provider-integrated security. Provider secures the entire stack; the <em>customer</em> manages user access, roles, and data governance.</li>
+        </ul>
+
+        <p><strong>Security Mapping</strong> is the methodology of matching a specific security control (e.g., encryption, IAM, logging, compliance) against the CSA Reference Model and an enterprise's compliance framework (ISO 27001, PCI-DSS) to verify there are zero gaps on either side of the security boundary.</p>
+
+        <div class="diagram-box">
+          <svg viewBox="0 0 740 245" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CSA Security Boundaries and Shared Responsibility Model">
+            <text x="370" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">CSA Cloud Reference Model — Security Boundaries (Shared Responsibility)</text>
+
+            <!-- Headers -->
+            <text x="120" y="46" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">Stack Layer</text>
+            <text x="305" y="46" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">IaaS</text>
+            <text x="470" y="46" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">PaaS</text>
+            <text x="635" y="46" text-anchor="middle" font-size="11" font-weight="700" fill="#0369a1">SaaS</text>
+
+            <!-- Row 1: Data & User Access -->
+            <rect x="20" y="55" width="200" height="32" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/><text x="120" y="75" text-anchor="middle" font-size="10" font-weight="600" fill="#0f172a">Data, Identity &amp; Client Access</text>
+            <rect x="235" y="55" width="140" height="32" rx="4" fill="#fef3c7" stroke="#b45309"/><text x="305" y="75" text-anchor="middle" font-size="10" font-weight="600" fill="#78350f">Customer</text>
+            <rect x="400" y="55" width="140" height="32" rx="4" fill="#fef3c7" stroke="#b45309"/><text x="470" y="75" text-anchor="middle" font-size="10" font-weight="600" fill="#78350f">Customer</text>
+            <rect x="565" y="55" width="140" height="32" rx="4" fill="#fef3c7" stroke="#b45309"/><text x="635" y="75" text-anchor="middle" font-size="10" font-weight="600" fill="#78350f">Customer</text>
+
+            <!-- Row 2: Applications -->
+            <rect x="20" y="93" width="200" height="32" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/><text x="120" y="113" text-anchor="middle" font-size="10" font-weight="600" fill="#0f172a">Applications &amp; APIs</text>
+            <rect x="235" y="93" width="140" height="32" rx="4" fill="#fef3c7" stroke="#b45309"/><text x="305" y="113" text-anchor="middle" font-size="10" font-weight="600" fill="#78350f">Customer</text>
+            <rect x="400" y="93" width="140" height="32" rx="4" fill="#fef3c7" stroke="#b45309"/><text x="470" y="113" text-anchor="middle" font-size="10" font-weight="600" fill="#78350f">Customer</text>
+            <rect x="565" y="93" width="140" height="32" rx="4" fill="#e0f2fe" stroke="#0369a1"/><text x="635" y="113" text-anchor="middle" font-size="10" font-weight="600" fill="#0c4a6e">Cloud Provider</text>
+
+            <!-- Row 3: OS & Middleware -->
+            <rect x="20" y="131" width="200" height="32" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/><text x="120" y="151" text-anchor="middle" font-size="10" font-weight="600" fill="#0f172a">Guest OS, Runtime &amp; Middleware</text>
+            <rect x="235" y="131" width="140" height="32" rx="4" fill="#fef3c7" stroke="#b45309"/><text x="305" y="151" text-anchor="middle" font-size="10" font-weight="600" fill="#78350f">Customer</text>
+            <rect x="400" y="131" width="140" height="32" rx="4" fill="#e0f2fe" stroke="#0369a1"/><text x="470" y="151" text-anchor="middle" font-size="10" font-weight="600" fill="#0c4a6e">Cloud Provider</text>
+            <rect x="565" y="131" width="140" height="32" rx="4" fill="#e0f2fe" stroke="#0369a1"/><text x="635" y="151" text-anchor="middle" font-size="10" font-weight="600" fill="#0c4a6e">Cloud Provider</text>
+
+            <!-- Row 4: Hypervisor, Hardware, Facilities -->
+            <rect x="20" y="169" width="200" height="32" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/><text x="120" y="189" text-anchor="middle" font-size="10" font-weight="600" fill="#0f172a">Virtualization, Hardware &amp; Facilities</text>
+            <rect x="235" y="169" width="140" height="32" rx="4" fill="#e0f2fe" stroke="#0369a1"/><text x="305" y="189" text-anchor="middle" font-size="10" font-weight="600" fill="#0c4a6e">Cloud Provider</text>
+            <rect x="400" y="169" width="140" height="32" rx="4" fill="#e0f2fe" stroke="#0369a1"/><text x="470" y="189" text-anchor="middle" font-size="10" font-weight="600" fill="#0c4a6e">Cloud Provider</text>
+            <rect x="565" y="169" width="140" height="32" rx="4" fill="#e0f2fe" stroke="#0369a1"/><text x="635" y="189" text-anchor="middle" font-size="10" font-weight="600" fill="#0c4a6e">Cloud Provider</text>
+
+            <!-- Red Security Boundary Stepped Line -->
+            <polyline points="232,166 388,166 388,128 552,128 552,90 710,90" fill="none" stroke="#dc2626" stroke-width="3"/>
+            <text x="370" y="226" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">━━━ Red Stepped Line = CSA Security Boundary (Provider Below / Customer Above)</text>
+          </svg>
+          <div class="diagram-caption">Figure 3.2: CSA Cloud Reference Model showing how the Security Boundary shifts upward from IaaS to PaaS to SaaS.</div>
+        </div>
+        <div class="diagram-box">
+          <img class="org-diagram-img" src="images/org_csa_boundaries.png" alt="MAKAUT Organizer Diagram: CSA Cloud Reference Model with Security Boundaries" loading="lazy">
+          <div class="diagram-caption">Figure 3.2 (b): Official MAKAUT Organizer Diagram — CSA Cloud Reference Model showing nested IaaS, PaaS, and SaaS Security Boundaries.</div>
+        </div>
+      </section>
+
+      <!-- 3.5 -->
+      <section class="topic-section" id="u3-data-security">
+        <div class="topic-header">
+          <h2>3.5 Security of Data: Brokered Storage, Location, Tenancy, Encryption &amp; Auditing</h2>
+          <div class="topic-tools">
+            <label class="topic-check"><input type="checkbox" data-topic-id="u3-5"> Studied</label>
+            <button class="bookmark-btn" data-bookmark-id="u3-data-security" data-bookmark-title="3.5 Data Security & Brokered Storage">☆ Bookmark</button>
+          </div>
+        </div>
+
+        <p>Four core mechanisms protect cloud data across all service models: <strong>Authentication, Authorization, Access Control, and Auditing</strong>.</p>
+        <div class="callout analogy">
+          <span class="callout-title">💡 Beginner's Analogy: Valet / Receptionist for Brokered Cloud Storage</span>
+          In <strong>Brokered Cloud Storage Access</strong>, instead of giving every employee the master key to the company's cloud vault, employees ask a trusted <strong>Broker (Proxy)</strong> for a file. The Broker checks their ID, hands them a <em>temporary 5-minute pass</em> (token) only for that single file, and writes down their name in the security log!
+        </div>
+
+        <ul>
+          <li><strong>Brokered Cloud Storage Access:</strong> Because cloud storage has no physical corporate firewall perimeter, organizations place a trusted <strong>Storage Broker / Proxy</strong> between clients and the cloud storage provider. Clients never hold direct permanent credentials to cloud buckets; instead, the broker authenticates the user, issues a short-lived temporary access token or proxies the request, and logs all transfers.</li>
+          <li><strong>Storage Location (Data Sovereignty):</strong> Cloud data may be replicated across countries with conflicting privacy laws (e.g., EU GDPR vs. US Patriot Act). Enterprises must specify permitted geographic regions in the SLA.</li>
+          <li><strong>Multi-Tenancy Risks:</strong> Sharing physical CPUs, memory, and storage across multiple customers creates risks of <em>side-channel attacks</em>, <em>VM escape</em>, and <em>noisy-neighbor</em> performance degradation. Mitigated via strict hypervisor isolation, VLAN/VPC segmentation, and per-tenant encryption keys.</li>
+          <li><strong>Encryption:</strong> Protects data <strong>in transit</strong> using TLS/HTTPS and VPNs, and <strong>at rest</strong> on cloud disks using AES-256 with Customer-Managed Keys (CMK) stored inside Hardware Security Modules (HSMs).</li>
+          <li><strong>Auditing &amp; Compliance:</strong> Maintaining immutable logs of who accessed/modified data and when, combined with third-party certifications (SOC 2, ISO 27001, HIPAA, PCI-DSS) to verify legal and regulatory compliance.</li>
+        </ul>
+      </section>
+
+      <!-- 3.6 -->
+      <section class="topic-section" id="u3-identity">
+        <div class="topic-header">
+          <h2>3.6 Identity Management &amp; Identity Protocol Standards</h2>
+          <div class="topic-tools">
+            <label class="topic-check"><input type="checkbox" data-topic-id="u3-6"> Studied</label>
+            <button class="bookmark-btn" data-bookmark-id="u3-identity" data-bookmark-title="3.6 Identity Management & Protocols">☆ Bookmark</button>
+          </div>
+        </div>
+
+        <p><strong>Identity Management (IAM)</strong> ensures that the right users have the right access to the right cloud resources at the right time. Key concepts:</p>
+        <div class="callout analogy">
+          <span class="callout-title">💡 Beginner's Analogy: Airport Security (AuthN vs. AuthZ &amp; SSO)</span>
+          Showing your passport at the airport proves <strong>who you are (Authentication)</strong>. Showing your boarding pass proves <strong>which gate and seat you are allowed to enter (Authorization)</strong>. <strong>Single Sign-On (SSO)</strong> with SAML/OAuth is like a VIP wristband at a theme park—you verify your ticket once at the main gate and walk onto every ride without buying new tickets!
+        </div>
+        <ul>
+          <li><strong>Authentication (AuthN):</strong> Verifying <em>who you are</em> (passwords, MFA, biometrics, certificates).</li>
+          <li><strong>Authorization (AuthZ):</strong> Determining <em>what you are allowed to do</em> after authentication.</li>
+          <li><strong>Role-Based Access Control (RBAC):</strong> Assigning permissions to job roles (e.g., Admin, Developer, Auditor) rather than individual users, enforcing the <em>Principle of Least Privilege</em>.</li>
+          <li><strong>Identity Federation &amp; Single Sign-On (SSO):</strong> Linking an organization's internal Identity Provider (IdP) with external cloud Service Providers (SPs) so users log in once and gain seamless access across multiple cloud apps.</li>
+        </ul>
+
+        <h3>Key Identity Protocol Standards</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Standard</th><th>Full Form</th><th>Primary Role in Cloud IAM</th></tr></thead>
+            <tbody>
+              <tr><td><strong>SAML 2.0</strong></td><td>Security Assertion Markup Language</td><td>XML-based open standard for enterprise federated Single Sign-On (SSO) between IdP and cloud SPs.</td></tr>
+              <tr><td><strong>OAuth 2.0</strong></td><td>Open Authorization</td><td>Token-based delegated authorization allowing apps to access cloud APIs without sharing passwords.</td></tr>
+              <tr><td><strong>OpenID Connect</strong></td><td>OpenID (OIDC)</td><td>Identity/authentication layer built on top of OAuth 2.0 using JSON Web Tokens (JWT) for "Sign in with Google/Microsoft".</td></tr>
+              <tr><td><strong>LDAP</strong></td><td>Lightweight Directory Access Protocol</td><td>Queries and maintains distributed enterprise user directories (e.g., Active Directory).</td></tr>
+              <tr><td><strong>XACML</strong></td><td>eXtensible Access Control Markup Language</td><td>XML-based fine-grained Attribute-Based Access Control (ABAC) policy language.</td></tr>
+              <tr><td><strong>Kerberos</strong></td><td>Kerberos Ticket Protocol</td><td>Symmetric-key ticket-based authentication protocol for secure internal enterprise networks.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="diagram-box">
+          <svg viewBox="0 0 720 175" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Federated SSO Authentication Flow">
+            <text x="360" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">Federated Single Sign-On (SSO) Authentication Flow (SAML / OIDC)</text>
+
+            <rect x="25" y="55" width="135" height="65" rx="8" fill="#f1f5f9" stroke="#475569"/>
+            <text x="92" y="83" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">User Browser</text>
+            <text x="92" y="100" text-anchor="middle" font-size="9" fill="#475569">(Client)</text>
+
+            <rect x="285" y="55" width="150" height="65" rx="8" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.5"/>
+            <text x="360" y="83" text-anchor="middle" font-size="11" font-weight="700" fill="#0c4a6e">Identity Provider (IdP)</text>
+            <text x="360" y="100" text-anchor="middle" font-size="9" fill="#0c4a6e">Okta / Azure AD / IDaaS</text>
+
+            <rect x="560" y="55" width="135" height="65" rx="8" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5"/>
+            <text x="627" y="83" text-anchor="middle" font-size="11" font-weight="700" fill="#134e4a">Cloud App (SP)</text>
+            <text x="627" y="100" text-anchor="middle" font-size="9" fill="#115e59">Salesforce / AWS / Gmail</text>
+
+            <!-- Arrows -->
+            <line x1="160" y1="68" x2="285" y2="68" stroke="#0369a1" stroke-width="1.8"/>
+            <text x="222" y="61" text-anchor="middle" font-size="9" fill="#0369a1">1. Login + MFA →</text>
+
+            <line x1="285" y1="102" x2="160" y2="102" stroke="#0f766e" stroke-width="1.8"/>
+            <text x="222" y="116" text-anchor="middle" font-size="9" fill="#0f766e">← 2. Signed SAML/JWT Token</text>
+
+            <line x1="160" y1="138" x2="560" y2="138" stroke="#b45309" stroke-width="1.8"/>
+            <text x="360" y="154" text-anchor="middle" font-size="10" font-weight="600" fill="#b45309">3. Browser presents Signed Token to Cloud App → 4. RBAC Access Granted</text>
+          </svg>
+          <div class="diagram-caption">Figure 3.3: Federated Single Sign-On (SSO) flow separating authentication (IdP) from cloud application access (SP).</div>
+        </div>
+      </section>
+
+      <!-- 3.7 Practice -->
+      <section class="topic-section" id="u3-practice">
+        <div class="topic-header">
+          <h2>3.7 Unit 3 Interactive Flashcards &amp; Self-Assessment Quiz</h2>
+        </div>
+        <div class="flashcard-widget" id="u3Flashcards"></div>
+        <div class="quiz-widget" id="u3Quiz"></div>
+      </section>
+
+      <div class="page-nav-footer">
+        <a class="btn" href="unit-2.html">← Unit 2: Platforms &amp; Virtualization</a>
+        <a class="btn btn-primary" href="unit-4.html">Next: Unit 4 — SOA &amp; Cloud Applications →</a>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<script src="js/search-index.js"></script>
+<script src="js/app.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    initFlashcards('u3Flashcards', [
+      { q: 'What are the 5 functional areas of Network Management (FCAPS)?', a: 'Fault, Configuration, Accounting, Performance, and Security management.' },
+      { q: 'Name the 6 stages of the Cloud Service Lifecycle.', a: '1. Define service template, 2. Establish SLA & client contracts, 3. Deploy & provision instance, 4. Define/modify operating attributes, 5. Manage instances & routine maintenance, 6. Retirement/decommissioning.' },
+      { q: 'Which cloud service model has the lowest level of provider-integrated security and why?', a: 'IaaS — because the provider secures only facilities, hardware, and virtualization, leaving the guest OS, patches, firewalls, and apps to the customer.' },
+      { q: 'What is Brokered Cloud Storage Access?', a: 'Using a trusted proxy/broker between clients and cloud storage so clients never hold direct permanent storage credentials; the broker authenticates, issues temporary tokens, and audits access.' },
+      { q: 'Differentiate between SAML and OAuth 2.0.', a: 'SAML 2.0 is an XML-based standard primarily for enterprise federated Single Sign-On (authentication), while OAuth 2.0 is a token-based framework for delegated API authorization.' }
+    ]);
+
+    initQuiz('u3Quiz', [
+      {
+        q: 'Which Cloud Security characteristic ensures that data is NOT altered by an unauthorized party?',
+        opts: ['Confidentiality', 'Availability', 'Integrity', 'Authenticity'],
+        ans: 2,
+        exp: 'Integrity guarantees data accuracy and protects against unauthorized modification (MAKAUT 2023–24 PYQ).'
+      },
+      {
+        q: 'In the CSA Cloud Reference Model, which layer sits directly above the Security Boundary in PaaS?',
+        opts: ['Physical Facilities', 'Hypervisor', 'Customer Applications & Data', 'Server Hardware'],
+        ans: 2,
+        exp: 'In PaaS, the provider secures hardware, hypervisor, OS, and runtime; the customer is responsible for applications and data.'
+      },
+      {
+        q: 'What is the maximum allowed annual downtime for a 99.9% ("Three Nines") SLA?',
+        opts: ['~52.6 minutes', '~8.76 hours (525.6 minutes)', '~3.65 days', '~5 minutes'],
+        ans: 1,
+        exp: '0.1% of 525,600 minutes/year = 525.6 minutes ≈ 8.76 hours.'
+      },
+      {
+        q: 'Which of the following is NOT one of the four key data protection mechanisms in cloud security?',
+        opts: ['Authentication', 'Access Control', 'Auditing', 'Fragmentation'],
+        ans: 3,
+        exp: 'The four key mechanisms are Authentication, Authorization, Access Control, and Auditing.'
+      }
+    ]);
+  });
+</script>
+</body>
+</html>

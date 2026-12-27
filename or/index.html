@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard — OR Study Hub (MAKAUT OEC-IT701A)</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<script defer src="assets/js/search-index.js"></script>
+<script defer src="assets/js/app.js"></script>
+</head>
+<body>
+<main><div class="content">
+<div class="hero">
+  <h1>Operations Research — Exam Prep Hub</h1>
+  <p>B.Tech IT · 7th Semester · MAKAUT (Paper Code: <b>OEC-IT701A</b> · End-Sem: 70 Marks · 3 Credits)</p>
+  <p style="margin-top:12px">
+    <a class="btn" href="unit-1.html" style="background:#fff;color:#1d2330;font-weight:600">Start Unit 1 →</a>
+    <a class="btn" href="pyq.html" style="background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.4)">Solved PYQs (2015–2026)</a>
+    <a class="btn" href="revision.html" style="background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.4)">Last-Minute Revision</a>
+  </p>
+</div>
+
+<div class="grid" id="overallStats">
+  <div class="card"><h3>Overall Progress</h3><p id="progText">Loading…</p><div class="bar"><i id="progBar" style="width:0%"></i></div></div>
+  <div class="card"><h3>Solved PYQs</h3><p><b>330 questions</b> across 13 distinct papers (2015–2026)</p><a href="pyq.html">Open Repository →</a></div>
+  <div class="card"><h3>Official Syllabus</h3><p><b>4 Units · 32 Topics</b> · 36 lecture hours</p><a href="syllabus.html">View Checklist →</a></div>
+  <div class="card"><h3>Quick Tools</h3><p>Formula Sheet · Interactive Plots · Calculators</p><a href="formula-sheet.html">Open Formulas →</a></div>
+</div>
+
+<h2>Study Units (Official MAKAUT Sequence)</h2>
+<div class="grid">
+  <a class="card" href="unit-1.html">
+    <span class="tag hot">17 hrs · Highest Weight</span>
+    <h3>Unit 1 · Linear Programming</h3>
+    <p>Formulation, Graphical, BFS, Convex Sets, Simplex, Big-M, Duality, Transportation (VAM/MODI), Assignment (Hungarian).</p>
+    <div class="bar"><i id="u1bar" style="width:0%"></i></div><small id="u1txt" class="muted"></small>
+  </a>
+  <a class="card" href="unit-2.html">
+    <span class="tag hot">9 hrs · Every Year</span>
+    <h3>Unit 2 · Network &amp; Inventory</h3>
+    <p>Floyd Shortest Path, Ford-Fulkerson Max Flow, PERT-CPM, Floats, Probability, Crashing, EOQ &amp; Safety Stock.</p>
+    <div class="bar"><i id="u2bar" style="width:0%"></i></div><small id="u2txt" class="muted"></small>
+  </a>
+  <a class="card" href="unit-3.html">
+    <span class="tag med">5 hrs · High ROI</span>
+    <h3>Unit 3 · Game Theory</h3>
+    <p>2-Person Zero-Sum, Saddle Point, Minimax–Maximin, 2×2 Mixed Strategy, Principle of Dominance, Graphical Method.</p>
+    <div class="bar"><i id="u3bar" style="width:0%"></i></div><small id="u3txt" class="muted"></small>
+  </a>
+  <a class="card" href="unit-4.html">
+    <span class="tag low">5 hrs · MCQs + Derivation</span>
+    <h3>Unit 4 · Queuing Theory</h3>
+    <p>Kendall Notation, Poisson Axiomatic Derivation, (M/M/1):(∞/FIFO), (M/M/1):(N/FIFO), and M/M/c (supplementary).</p>
+    <div class="bar"><i id="u4bar" style="width:0%"></i></div><small id="u4txt" class="muted"></small>
+  </a>
+</div>
+
+<h2>Recommended Exam-Prep Study Order (Based on 2022–2026 PYQs)</h2>
+<div class="box pyqbox"><span class="t">High-Priority Path</span>
+<ol style="margin:6px 0 0 18px">
+  <li><b>Tier 1 (Guaranteed 45+ marks):</b> <a href="unit-1.html#u1-assign">Hungarian Assignment</a> · <a href="unit-1.html#u1-trans">Transportation VAM + MODI</a> · <a href="unit-2.html#u2-pert">PERT-CPM &amp; Probability</a> · <a href="unit-1.html#u1-simplex">Simplex &amp; Big-M</a> · <a href="unit-1.html#u1-graph">Graphical LPP</a>.</li>
+  <li><b>Tier 2 (Fast 15–20 marks):</b> <a href="unit-3.html#u3-saddle">Game Theory (Saddle Point, 2×2 Mixed, Graphical, Dominance)</a> · <a href="unit-1.html#u1-form">LPP Formulation</a> · <a href="unit-4.html#u4-mm1">M/M/1 Basics &amp; MCQs</a>.</li>
+  <li><b>Tier 3 (Full Coverage):</b> <a href="unit-1.html#u1-dual">Duality</a> · <a href="unit-2.html#u2-eoq">EOQ &amp; Probabilistic Inventory</a> · <a href="unit-2.html#u2-floyd">Floyd</a> &amp; <a href="unit-2.html#u2-maxflow">Ford-Fulkerson</a> · <a href="unit-4.html#u4-poisson">Poisson Derivation &amp; M/M/1/N</a>.</li>
+</ol></div>
+
+<h2>Exam Paper Structure (MAKAUT End-Sem — 70 Marks, 3 Hours)</h2>
+<div class="tbl-wrap"><table>
+<tr><th>Group</th><th>Question Type</th><th>Attempt</th><th>Marks</th></tr>
+<tr><td><b>Group A</b></td><td>Very Short Answer / MCQ</td><td>Any 10 of 12</td><td>1 × 10 = 10</td></tr>
+<tr><td><b>Group B</b></td><td>Short Answer (Graphical, CPM, Saddle Point, Formulation, M/M/1)</td><td>Any 3 of 5</td><td>5 × 3 = 15</td></tr>
+<tr><td><b>Group C</b></td><td>Long Answer (Simplex, VAM+MODI, Hungarian, PERT Prob., Game Graphical/Dominance)</td><td>Any 3 of 5</td><td>15 × 3 = 45</td></tr>
+</table></div>
+<p class="muted">Tip: Press <span class="kbd">/</span> anywhere to search topics, formulas, or PYQs. Use the status dropdown at the top-right of each topic to track your progress (saved automatically in your browser).</p>
+</div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+ const T=window.OR_TOPICS||[], LS=window.ORHub.LS;
+ let done=0, learning=0;
+ const perU={1:[0,0],2:[0,0],3:[0,0],4:[0,0]};
+ T.forEach(([id,u])=>{
+  perU[u][1]++;
+  const st=LS.get("p:"+id,0);
+  if(st===2){done++; perU[u][0]++;} else if(st===1) learning++;
+ });
+ const pct=T.length?Math.round(done*100/T.length):0;
+ document.getElementById("progBar").style.width=pct+"%";
+ document.getElementById("progText").innerHTML="<b>"+done+" / "+T.length+"</b> topics completed ("+pct+"%) · "+learning+" learning";
+ [1,2,3,4].forEach(u=>{
+  const p=perU[u][1]?Math.round(perU[u][0]*100/perU[u][1]):0;
+  document.getElementById("u"+u+"bar").style.width=p+"%";
+  document.getElementById("u"+u+"txt").textContent=perU[u][0]+"/"+perU[u][1]+" completed ("+p+"%)";
+ });
+});
+</script>
+</body>
+</html>

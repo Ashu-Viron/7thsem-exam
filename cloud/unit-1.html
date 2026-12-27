@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unit 1: Cloud Computing Basics — MAKAUT PEC-IT701C</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page-title="Unit 1: Cloud Computing Basics">
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main-wrap">
+    <header class="topbar" id="topbar"></header>
+    <main class="content">
+
+      <div class="page-header">
+        <div class="eyebrow">Unit 1 • Prescribed Duration: 9 Hours</div>
+        <h1>Definition of Cloud Computing and Its Basics</h1>
+        <p class="lead">Foundational concepts of cloud computing, the NIST 5-3-4 model, Jericho Forum Cloud Cube, deployment and service models, cloud infrastructure components, and deep dives into IaaS, PaaS, SaaS, IDaaS, and CaaS.</p>
+        <div class="meta-pills">
+          <span class="pill pill-blue">12 Core Syllabus Topics</span>
+          <span class="pill pill-teal">4 Architecture Diagrams</span>
+          <span class="pill pill-warn">High Exam Weightage (~25–30%)</span>
+        </div>
+      </div>
+
+      <!-- Table of Contents -->
+      <div class="toc-box">
+        <h2>Unit 1 Contents</h2>
+        <ul class="toc-grid">
+          <li><a href="#u1-intro">1.1 Defining a Cloud, Characteristics &amp; Paradigm Shift</a></li>
+          <li><a href="#u1-nist">1.2 NIST Cloud Model &amp; Cloud Cube Model</a></li>
+          <li><a href="#u1-deployment">1.3 Cloud Deployment Models</a></li>
+          <li><a href="#u1-service-models">1.4 Service Models &amp; Cloud Reference Model</a></li>
+          <li><a href="#u1-components">1.5 Cloud Infrastructure &amp; Components</a></li>
+          <li><a href="#u1-iaas">1.6 IaaS: Workloads, Pods, Aggregations &amp; Silos</a></li>
+          <li><a href="#u1-paas">1.7 PaaS: Tools &amp; Development Environments</a></li>
+          <li><a href="#u1-saas">1.8 SaaS: Characteristics, Open SaaS &amp; SOA</a></li>
+          <li><a href="#u1-idaas-caas">1.9 IDaaS &amp; CaaS</a></li>
+          <li><a href="#u1-comparisons">1.10 Scaling, Cloud vs Grid/Mobile/DC, Ecosystem, SLA &amp; Behavioral Factors</a></li>
+          <li><a href="#u1-practice">1.11 Interactive Flashcards &amp; Unit 1 Quiz</a></li>
+        </ul>
+      </div>
+
+      <!-- 1.1 -->
+      <section class="topic-section" id="u1-intro">
+        <div class="topic-header">
+          <h2>1.1 Defining a Cloud, Characteristics &amp; Paradigm Shift</h2>
+          <div class="topic-tools">
+            <label class="topic-check"><input type="checkbox" data-topic-id="u1-1"> Studied</label>
+            <button class="bookmark-btn" data-bookmark-id="u1-intro" data-bookmark-title="1.1 Cloud Definition & Characteristics">☆ Bookmark</button>
+          </div>
+        </div>
+
+        <h3>What Is a Cloud?</h3>
+        <div class="callout analogy">
+          <span class="callout-title">💡 Beginner's Analogy: Electricity Grid vs. Personal Generator</span>
+          Imagine you need electricity at home. You do <em>not</em> buy a huge diesel generator, store fuel, and hire a mechanic—you simply plug into the city power grid, flip a switch, use as much power as you need, and pay a monthly bill for exact units consumed. <strong>Cloud Computing is the exact same idea for computers:</strong> instead of buying physical servers, you "plug into" giant datacenters over the Internet and pay only for the CPU, storage, and apps you actually use.
+        </div>
+        <p>In computing, a <strong>cloud</strong> is a metaphor for the Internet and the hidden network of remote servers, storage systems, and software services behind it. Instead of buying, installing, and maintaining physical servers in an office room, individuals and organizations rent computing power, storage, and applications over a network—much like paying an electricity utility for power instead of building a personal power plant.</p>
+
+        <div class="callout definition">
+          <span class="callout-title">Official NIST Definition (NIST SP 800-145)</span>
+          "Cloud computing is a model for enabling ubiquitous, convenient, on-demand network access to a shared pool of configurable computing resources (e.g., networks, servers, storage, applications, and services) that can be rapidly provisioned and released with minimal management effort or service provider interaction."
+        </div>
+
+        <p>Cloud computing rests on two foundational ideas: <strong>Abstraction</strong> (hiding the messy physical details of hardware, storage locations, and OS management from users) and <strong>Virtualization</strong> (pooling and partitioning physical hardware so it can be shared elastically among many users).</p>
+
+        <h3>Five Essential Characteristics of Cloud Computing (NIST)</h3>
+        <ol>
+          <li><strong>On-Demand Self-Service:</strong> A consumer can unilaterally provision computing resources (such as virtual servers or network storage) automatically through a web portal or API without human intervention from the provider. <em>Example:</em> Launching a new Linux VM on AWS EC2 in 60 seconds.</li>
+          <li><strong>Broad Network Access:</strong> Capabilities are available over the network and accessed through standard protocols (HTTP/HTTPS) by heterogeneous thin or thick clients—smartphones, tablets, laptops, and workstations.</li>
+          <li><strong>Resource Pooling:</strong> The provider's physical and virtual resources (CPU, memory, storage, bandwidth) are pooled to serve multiple consumers using a <strong>multi-tenant model</strong>, dynamically assigned and reassigned based on demand. Users generally experience <em>location independence</em>.</li>
+          <li><strong>Rapid Elasticity:</strong> Capabilities can be elastically provisioned and released—often automatically—to scale outward during traffic spikes and inward when demand drops. To the consumer, resources appear virtually unlimited.</li>
+          <li><strong>Measured Service:</strong> Cloud systems automatically monitor, meter, and optimize resource usage (per GB stored, per CPU-hour, per API call), enabling transparent <strong>pay-as-you-go</strong> utility billing for both provider and consumer.</li>
+        </ol>
+
+        <h3>The Paradigm Shift in Computing</h3>
+        <p>Traditional IT required heavy <strong>Capital Expenditure (CapEx)</strong>: buying servers sized for peak load, paying for datacenter space, cooling, and 24/7 maintenance, even when servers sat 80% idle during normal hours. Cloud computing shifts IT to <strong>Operational Expenditure (OpEx)</strong>: renting only what is needed, when it is needed, and scaling seamlessly. It transforms computing from a <em>product you own</em> into a <em>utility service you consume</em>.</p>
+
+        <h3>Worked Numerical Example: Pay-As-You-Go Elasticity vs. Fixed Provisioning</h3>
+        <div class="formula-box">
+          <p style="margin:0 0 8px;"><strong>Scenario:</strong> An e-commerce site needs <strong>2 servers</strong> for 25 normal days/month and <strong>12 servers</strong> for a 5-day festival sale. Each cloud server costs <strong>₹40/hour</strong> (24 hrs/day).</p>
+          <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+            <mrow>
+              <mtext>Peak-Provisioned Fixed Cost</mtext><mo>=</mo><mn>12</mn><mo>×</mo><mn>30</mn><mo>×</mo><mn>24</mn><mo>×</mo><mn>40</mn><mo>=</mo><mtext>₹3,45,600 / month</mtext>
+            </mrow>
+          </math>
+          <math display="block" xmlns="http://www.w3.org/1998/Math/MathML" style="margin-top:6px;">
+            <mrow>
+              <mtext>Elastic Cloud Cost</mtext><mo>=</mo><mo>(</mo><mn>2</mn><mo>×</mo><mn>25</mn><mo>+</mo><mn>12</mn><mo>×</mo><mn>5</mn><mo>)</mo><mo>×</mo><mn>24</mn><mo>×</mo><mn>40</mn><mo>=</mo><mn>110</mn><mo>×</mo><mn>960</mn><mo>=</mo><mtext>₹1,05,600 / month</mtext>
+            </mrow>
+          </math>
+          <p style="margin:8px 0 0;"><strong>Result:</strong> Rapid elasticity + measured service saves <strong>₹2,40,000/month (69.4% cost reduction)</strong> with zero idle peak hardware.</p>
+        </div>
+
+        <h3>Benefits &amp; Limitations of Cloud Computing</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Benefits / Advantages</th><th>Limitations / Challenges</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Cost Efficiency:</strong> Converts CapEx to OpEx; pay-per-use pricing eliminates idle hardware waste.</td><td><strong>Security &amp; Privacy:</strong> Multi-tenancy and external data storage raise confidentiality and compliance risks.</td></tr>
+              <tr><td><strong>Scalability &amp; Elasticity:</strong> Scale horizontally (more instances) or vertically (bigger CPU/RAM) in minutes.</td><td><strong>Internet Dependency:</strong> Requires reliable, low-latency broadband; outages halt access.</td></tr>
+              <tr><td><strong>Global Accessibility &amp; Collaboration:</strong> Access applications and files from any device anywhere.</td><td><strong>Vendor Lock-In:</strong> Migrating data and proprietary APIs between cloud providers can be costly.</td></tr>
+              <tr><td><strong>High Availability &amp; Disaster Recovery:</strong> Automated backups across geographically distributed datacenters.</td><td><strong>Limited Control:</strong> Users do not control underlying physical hardware or provider maintenance schedules.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout exam">
+          <span class="callout-title">Exam Tip (PYQ: 2014, 2015, 2018/19, 2025–26)</span>
+          Always distinguish <strong>Scalability</strong> (planned long-term capacity growth) from <strong>Elasticity</strong> (automatic, real-time expansion <em>and contraction</em> matching sudden demand). Also know <strong>Vertical Scaling (Scale-Up)</strong> = adding CPU/RAM to one machine vs. <strong>Horizontal Scaling (Scale-Out)</strong> = adding more machines behind a load balancer.
+        </div>
+      </section>
+
+      <!-- 1.2 -->
+      <section class="topic-section" id="u1-nist">
+        <div class="topic-header">
+          <h2>1.2 Cloud Types: NIST Cloud Model &amp; Cloud Cube Model</h2>
+          <div class="topic-tools">
+            <label class="topic-check"><input type="checkbox" data-topic-id="u1-2"> NIST</label>
+            <label class="topic-check"><input type="checkbox" data-topic-id="u1-3"> Cloud Cube</label>
+            <button class="bookmark-btn" data-bookmark-id="u1-nist" data-bookmark-title="1.2 NIST & Cloud Cube Models">☆ Bookmark</button>
+          </div>
+        </div>
+
+        <h3>A. The NIST Cloud Computing Model (5–3–4 Framework)</h3>
+        <p>The National Institute of Standards and Technology (NIST) organizes cloud computing into three visual layers: <strong>5 Essential Characteristics</strong> at the foundation, <strong>3 Service Models</strong> (IaaS, PaaS, SaaS) in the middle, and <strong>4 Deployment Models</strong> (Public, Private, Community, Hybrid) at the top.</p>
+
+        <div class="diagram-box">
+          <svg viewBox="0 0 760 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="NIST Cloud Computing Model Diagram">
+            <rect x="10" y="10" width="740" height="270" rx="12" fill="none" stroke="#94a3b8" stroke-dasharray="6,4"/>
+            <text x="380" y="34" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">NIST Cloud Computing Visual Model (SP 800-145)</text>
+
+            <!-- Deployment Models -->
+            <text x="30" y="64" font-size="11" font-weight="700" fill="#0369a1">4 DEPLOYMENT MODELS</text>
+            <rect x="30" y="72" width="165" height="44" rx="8" fill="#e0f2fe" stroke="#0369a1"/>
+            <text x="112" y="99" text-anchor="middle" font-size="13" font-weight="600" fill="#0c4a6e">Public Cloud</text>
+            <rect x="208" y="72" width="165" height="44" rx="8" fill="#e0f2fe" stroke="#0369a1"/>
+            <text x="290" y="99" text-anchor="middle" font-size="13" font-weight="600" fill="#0c4a6e">Private Cloud</text>
+            <rect x="386" y="72" width="165" height="44" rx="8" fill="#e0f2fe" stroke="#0369a1"/>
+            <text x="468" y="99" text-anchor="middle" font-size="13" font-weight="600" fill="#0c4a6e">Community Cloud</text>
+            <rect x="564" y="72" width="166" height="44" rx="8" fill="#e0f2fe" stroke="#0369a1"/>
+            <text x="647" y="99" text-anchor="middle" font-size="13" font-weight="600" fill="#0c4a6e">Hybrid Cloud</text>
+
+            <!-- Service Models -->
+            <text x="30" y="142" font-size="11" font-weight="700" fill="#0f766e">3 SERVICE MODELS</text>
+            <rect x="30" y="150" width="224" height="46" rx="8" fill="#ccfbf1" stroke="#0f766e"/>
+            <text x="142" y="172" text-anchor="middle" font-size="13" font-weight="700" fill="#134e4a">SaaS</text>
+            <text x="142" y="188" text-anchor="middle" font-size="11" fill="#134e4a">Software as a Service</text>
+
+            <rect x="268" y="150" width="224" height="46" rx="8" fill="#ccfbf1" stroke="#0f766e"/>
+            <text x="380" y="172" text-anchor="middle" font-size="13" font-weight="700" fill="#134e4a">PaaS</text>
+            <text x="380" y="188" text-anchor="middle" font-size="11" fill="#134e4a">Platform as a Service</text>
+
+            <rect x="506" y="150" width="224" height="46" rx="8" fill="#ccfbf1" stroke="#0f766e"/>
+            <text x="618" y="172" text-anchor="middle" font-size="13" font-weight="700" fill="#134e4a">IaaS</text>
+            <text x="618" y="188" text-anchor="middle" font-size="11" fill="#134e4a">Infrastructure as a Service</text>
+
+            <!-- Essential Characteristics -->
+            <text x="30" y="220" font-size="11" font-weight="700" fill="#b45309">5 ESSENTIAL CHARACTERISTICS</text>
+            <rect x="30" y="228" width="132" height="38" rx="6" fill="#fef3c7" stroke="#b45309"/>
+            <text x="96" y="251" text-anchor="middle" font-size="11" font-weight="600" fill="#78350f">On-Demand Self-Service</text>
+
+            <rect x="172" y="228" width="132" height="38" rx="6" fill="#fef3c7" stroke="#b45309"/>
+            <text x="238" y="251" text-anchor="middle" font-size="11" font-weight="600" fill="#78350f">Broad Network Access</text>
+
+            <rect x="314" y="228" width="132" height="38" rx="6" fill="#fef3c7" stroke="#b45309"/>
+            <text x="380" y="251" text-anchor="middle" font-size="11" font-weight="600" fill="#78350f">Resource Pooling</text>
+
+            <rect x="456" y="228" width="132" height="38" rx="6" fill="#fef3c7" stroke="#b45309"/>
+            <text x="522" y="251" text-anchor="middle" font-size="11" font-weight="600" fill="#78350f">Rapid Elasticity</text>
+
+            <rect x="598" y="228" width="132" height="38" rx="6" fill="#fef3c7" stroke="#b45309"/>
+            <text x="664" y="251" text-anchor="middle" font-size="11" font-weight="600" fill="#78350f">Measured Service</text>
+          </svg>
+          <div class="diagram-caption">Figure 1.1: The NIST Cloud Computing Model (5 Essential Characteristics, 3 Service Models, 4 Deployment Models).</div>
+        </div>
+
+        <h3>B. The Jericho Forum Cloud Cube Model</h3>
+        <p>While the NIST model classifies clouds by <em>what</em> they deliver, the <strong>Jericho Forum Cloud Cube Model</strong> helps organizations classify cloud formations based on <strong>security, location, ownership, and collaboration boundaries</strong>. It uses <strong>four dimensions</strong> (three spatial axes plus a fourth color/sourcing dimension):</p>
+
+        <ol>
+          <li><strong>Internal (I) vs. External (E) — Physical Location of Data:</strong> <em>Internal</em> means data resides within the organization's own physical boundary (private datacenter). <em>External</em> means data resides outside the organization's boundary (e.g., AWS or Azure datacenters). Note: Internal does not automatically guarantee higher security than External.</li>
+          <li><strong>Proprietary (P) vs. Open (O) — Technology Ownership:</strong> <em>Proprietary</em> means the cloud provider owns the technology and restricts interoperability (risk of vendor lock-in). <em>Open</em> means open standards and interoperable interfaces are used, enabling easy data/app portability.</li>
+          <li><strong>Perimeterised (Per) vs. De-perimeterised (D-p) — Architectural Security Mindset:</strong> <em>Perimeterised</em> operates inside a traditional network firewall/VPN boundary (like a castle moat). <em>De-perimeterised</em> assumes the network boundary has dissolved and protects data directly using encryption, metadata, and identity-based access controls so it can safely collaborate anywhere.</li>
+          <li><strong>Insourced vs. Outsourced (4th Dimension — Who Operates the Cloud):</strong> <em>Insourced</em> means the organization's own IT staff builds and runs the cloud. <em>Outsourced</em> means a third-party service provider runs it under an SLA.</li>
+        </ol>
+
+        <div class="diagram-box">
+          <svg viewBox="0 0 680 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Jericho Forum Cloud Cube Model">
+            <!-- Cube wireframe -->
+            <polygon points="220,70 390,70 460,30 290,30" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+            <polygon points="220,70 390,70 390,200 220,200" fill="#f0f9ff" stroke="#0369a1" stroke-width="2"/>
+            <polygon points="390,70 460,30 460,160 390,200" fill="#bae6fd" stroke="#0369a1" stroke-width="2"/>
+            <!-- Midlines -->
+            <line x1="305" y1="70" x2="305" y2="200" stroke="#0369a1" stroke-dasharray="4,3"/>
+            <line x1="220" y1="135" x2="390" y2="135" stroke="#0369a1" stroke-dasharray="4,3"/>
+            <line x1="390" y1="135" x2="460" y2="95" stroke="#0369a1" stroke-dasharray="4,3"/>
+            <line x1="305" y1="70" x2="375" y2="30" stroke="#0369a1" stroke-dasharray="4,3"/>
+
+            <!-- Axis Labels -->
+            <text x="115" y="110" text-anchor="middle" font-size="12" font-weight="700" fill="#0369a1">Axis 1: Location</text>
+            <text x="115" y="128" text-anchor="middle" font-size="11" fill="currentColor">Internal (I) / External (E)</text>
+
+            <text x="305" y="226" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">Axis 2: Ownership</text>
+            <text x="305" y="244" text-anchor="middle" font-size="11" fill="currentColor">Proprietary (P) ⟷ Open (O)</text>
+
+            <text x="565" y="90" text-anchor="middle" font-size="12" font-weight="700" fill="#b45309">Axis 3: Security</text>
+            <text x="565" y="108" text-anchor="middle" font-size="11" fill="currentColor">Perimeterised (Per)</text>
+            <text x="565" y="124" text-anchor="middle" font-size="11" fill="currentColor">vs. De-perimeterised (D-p)</text>
+
+            <rect x="485" y="155" width="175" height="58" rx="8" fill="#fef3c7" stroke="#b45309"/>
+            <text x="572" y="176" text-anchor="middle" font-size="11" font-weight="700" fill="#78350f">4th Dimension (Color)</text>
+            <text x="572" y="194" text-anchor="middle" font-size="11" fill="#78350f">Insourced vs. Outsourced</text>
+            <text x="572" y="208" text-anchor="middle" font-size="10" fill="#78350f">(Applies to all 8 sub-cubes)</text>
+          </svg>
+          <div class="diagram-caption">Figure 1.2: Jericho Forum Cloud Cube Model — 4 Dimensions for evaluating secure cloud collaboration.</div>
+        </div>
+        <div class="diagram-box">
+          <img class="org-diagram-img" src="images/org_cloud_cube.png" alt="MAKAUT Organizer Diagram: Jericho Forum Cloud Cube Model" loading="lazy">
+          <div class="diagram-caption">Figure 1.2 (b): Official MAKAUT Organizer Diagram — The Cloud Cube Model (enhanced for clarity).</div>
+        </div>
+      </section>
+
+      <!-- 1.3 -->
+      <section class="topic-section" id="u1-deployment">
+        <div class="topic-header">
+          <h2>1.3 Cloud Deployment Models</h2>
+          <div class="topic-tools">
+            <label class="topic-check"><input type="checkbox" data-topic-id="u1-4"> Studied</label>
+            <button class="bookmark-btn" data-bookmark-id="u1-deployment" data-bookmark-title="1.3 Cloud Deployment Models">☆ Bookmark</button>
+          </div>
+        </div>
+
+        <p>A <strong>deployment model</strong> defines who owns the cloud infrastructure, where it is hosted, and who is permitted to access it. NIST defines four primary deployment models:</p>
+        <div class="callout analogy">
+          <span class="callout-title">💡 Beginner's Analogy: Housing Types</span>
+          <strong>Public Cloud</strong> = A public bus or apartment building (cheap, shared by everyone). <strong>Private Cloud</strong> = Your own private house with a security gate (expensive, 100% yours). <strong>Community Cloud</strong> = A residential society built only for doctors or government officers (shared by a specific group with common rules). <strong>Hybrid Cloud</strong> = Living in your private house daily, but renting a public banquet hall only when 500 guests arrive for a wedding!
+        </div>
+
+        <ol>
+          <li><strong>Public Cloud:</strong> Infrastructure is provisioned for open use by the general public over the Internet. It is owned, managed, and operated by a third-party cloud service provider (CSP) on the provider's premises. <em>Examples:</em> Amazon Web Services (AWS), Microsoft Azure, Google Cloud Platform (GCP). Best for startups, web hosting, and elastic workloads.</li>
+          <li><strong>Private Cloud:</strong> Infrastructure is provisioned for exclusive use by a single organization (behind its corporate firewall or in a dedicated hosted datacenter). It offers maximum security, compliance, and customization, at a higher CapEx/maintenance cost. <em>Examples:</em> VMware vSphere private cloud, OpenStack, Eucalyptus. Best for banks, defense, and healthcare.</li>
+          <li><strong>Community Cloud:</strong> Infrastructure is shared exclusively by a specific group of organizations with common concerns (mission, regulatory compliance, security policies). It may be managed by one or more member organizations or a third party. <em>Example:</em> A shared cloud for government ministries (e.g., AWS GovCloud, MeghRaj) or regional hospitals sharing medical compliance standards.</li>
+          <li><strong>Hybrid Cloud:</strong> A composition of two or more distinct clouds (typically Private + Public) bound together by standardized or proprietary technology enabling data and application portability. Sensitive core databases stay in the Private Cloud while sudden traffic spikes overflow into the Public Cloud via <strong>Cloud Bursting</strong>. <em>Example:</em> An e-commerce bank storing customer KYC in a private cloud while running its festive storefront on AWS.</li>
+        </ol>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Parameter</th><th>Public Cloud</th><th>Private Cloud</th><th>Community Cloud</th><th>Hybrid Cloud</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Ownership</strong></td><td>Third-party CSP</td><td>Single Organization</td><td>Group of Organizations</td><td>Organization + CSP</td></tr>
+              <tr><td><strong>Tenancy</strong></td><td>Multi-tenant (open)</td><td>Single-tenant (exclusive)</td><td>Shared by community</td><td>Mixed (sensitive private, elastic public)</td></tr>
+              <tr><td><strong>Security &amp; Control</strong></td><td>Moderate (shared)</td><td>Highest (full control)</td><td>High (domain-specific)</td><td>High (segmented by sensitivity)</td></tr>
+              <tr><td><strong>Cost Model</strong></td><td>Lowest (OpEx pay-per-use)</td><td>Highest (CapEx + staff)</td><td>Shared among members</td><td>Balanced (optimized TCO)</td></tr>
+              <tr><td><strong>Scalability</strong></td><td>Virtually unlimited</td><td>Limited by local hardware</td><td>Moderate</td><td>High (via Cloud Bursting)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 1.4 -->
+      <section class="topic-section" id="u1-service-models">
+        <div class="topic-header">
+          <h2>1.4 Service Models (IaaS, PaaS, SaaS) &amp; Cloud Reference Model</h2>
+          <div class="topic-tools">
+            <label class="topic-check"><input type="checkbox" data-topic-id="u1-5"> Service Models</label>
+            <label class="topic-check"><input type="checkbox" data-topic-id="u1-6"> Ref Model</label>
+            <button class="bookmark-btn" data-bookmark-id="u1-service-models" data-bookmark-title="1.4 IaaS, PaaS, SaaS & Reference Model">☆ Bookmark</button>
+          </div>
+        </div>
+
+        <p>Cloud services are delivered in a layered stack often remembered as the <strong>SPI Model</strong> (SaaS, PaaS, IaaS). Moving upward from IaaS to SaaS increases abstraction and provider management while decreasing customer control over the underlying infrastructure.</p>
+        <div class="callout analogy">
+          <span class="callout-title">💡 Beginner's Analogy: Pizza-as-a-Service (Never Forget IaaS / PaaS / SaaS!)</span>
+          <ul>
+            <li><strong>Traditional On-Premises (Make at Home):</strong> You buy the oven, gas, dough, sauce, bake it, and wash the dishes.</li>
+            <li><strong>IaaS (Rent a Kitchen &amp; Oven):</strong> Someone gives you the kitchen, oven, and electricity (servers &amp; storage), while <em>you</em> bring your own ingredients and bake your own pizza (OS &amp; apps).</li>
+            <li><strong>PaaS (Pizza Delivery):</strong> The restaurant bakes and delivers the pizza (OS, runtime &amp; database managed for you); <em>you</em> only set the dining table and serve your custom toppings (your app code &amp; data).</li>
+            <li><strong>SaaS (Dine Out at a Restaurant):</strong> You simply walk in, sit down, and eat (open Gmail/Google Docs in your browser)—everything from kitchen to dishes is handled by the provider!</li>
+          </ul>
+        </div>
+
+        <div class="diagram-box">
+          <svg viewBox="0 0 740 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cloud Reference Model and SPI Stack">
+            <text x="370" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">Cloud Reference Model (SPI Stack &amp; Management Responsibility)</text>
+
+            <!-- Left Stack Boxes -->
+            <rect x="40" y="42" width="380" height="58" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+            <text x="230" y="66" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">SaaS — Software as a Service</text>
+            <text x="230" y="86" text-anchor="middle" font-size="11" fill="#1e40af">End-user Apps • Gmail, Salesforce.com, Office 365, Google Docs</text>
+
+            <rect x="40" y="114" width="380" height="58" rx="8" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5"/>
+            <text x="230" y="138" text-anchor="middle" font-size="13" font-weight="700" fill="#134e4a">PaaS — Platform as a Service</text>
+            <text x="230" y="158" text-anchor="middle" font-size="11" fill="#115e59">Runtime, Middleware, Dev Tools • Google App Engine, Force.com, Heroku</text>
+
+            <rect x="40" y="186" width="380" height="58" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+            <text x="230" y="210" text-anchor="middle" font-size="13" font-weight="700" fill="#78350f">IaaS — Infrastructure as a Service</text>
+            <text x="230" y="230" text-anchor="middle" font-size="11" fill="#92400e">Virtual Servers, Storage, Networks • AWS EC2/S3, Azure VMs, Rackspace</text>
+
+            <!-- Right Responsibility Arrows -->
+            <rect x="455" y="42" width="245" height="202" rx="8" fill="none" stroke="#94a3b8"/>
+            <text x="577" y="64" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Key Architectural Rule</text>
+            <text x="470" y="92" font-size="11" fill="currentColor">▲ Higher Abstraction &amp; Ease of Use</text>
+            <text x="470" y="114" font-size="11" fill="currentColor">▲ More Provider-Managed Security</text>
+            <text x="470" y="148" font-size="11" fill="currentColor">▼ Greater Customer Control &amp; Flexibility</text>
+            <text x="470" y="170" font-size="11" fill="currentColor">▼ More Customer-Managed OS/Patching</text>
+            <text x="470" y="204" font-size="11" font-weight="600" fill="#0369a1">Target Users:</text>
+            <text x="470" y="222" font-size="11" fill="currentColor">SaaS: End Users | PaaS: Devs | IaaS: SysAdmins</text>
+          </svg>
+          <div class="diagram-caption">Figure 1.3: Cloud Reference Model showing the layered relationship between IaaS, PaaS, and SaaS.</div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Dimension</th><th>IaaS</th><th>PaaS</th><th>SaaS</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>What is Provided</strong></td><td>Virtual machines, raw storage, virtual networks, load balancers</td><td>OS, runtime, database, middleware, deployment tools</td><td>Complete ready-to-use software over a browser/API</td></tr>
+              <tr><td><strong>Customer Manages</strong></td><td>OS, middleware, runtime, applications, data</td><td>Applications and data only</td><td>User settings and application data only</td></tr>
+              <tr><td><strong>Target Audience</strong></td><td>System Administrators &amp; IT Architects</td><td>Software Developers</td><td>Business &amp; General End-Users</td></tr>
+              <tr><td><strong>Examples</strong></td><td>Amazon EC2, Amazon S3, Rackspace, Google Compute Engine</td><td>Google App Engine, Force.com, Heroku, Windows Azure, AWS Elastic Beanstalk</td><td>Gmail, Salesforce.com, Google Docs, Microsoft 365, Dropbox</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 1.5 -->
+      <section class="topic-section" id="u1-components">
+        <div class="topic-header">
+          <h2>1.5 Cloud Infrastructure &amp; Core Components</h2>
+          <div class="topic-tools">
+            <label class="topic-check"><input type="checkbox" data-topic-id="u1-7"> Studied</label>
+            <button class="bookmark-btn" data-bookmark-id="u1-components" data-bookmark-title="1.5 Cloud Infrastructure Components">☆ Bookmark</button>
+          </div>
+        </div>
+
+        <p>A working cloud ecosystem relies on seven interlocking architectural building blocks:</p>
+        <ul>
+          <li><strong>Composability:</strong> The ability to assemble larger cloud applications and services by combining smaller, independent, modular components (like Lego bricks) that communicate through standard interfaces. A composable system must be <em>modular</em> (self-contained units) and <em>stateless</em> (each transaction is self-sufficient without relying on hidden server session state).</li>
+          <li><strong>Infrastructure:</strong> The foundational physical and virtualized hardware layer—compute servers, storage arrays, network switches, routers, and hypervisors—located in cloud datacenters.</li>
+          <li><strong>Platforms:</strong> The middleware layer sitting above infrastructure that provides operating systems, programming runtimes (Java, Python, .NET), databases, message queues, and deployment frameworks so developers can build apps without managing servers.</li>
+          <li><strong>Virtual Appliances:</strong> Pre-built, pre-configured virtual machine images containing a stripped-down "Just Enough Operating System" (JeOS) bundled with a single ready-to-run software application (e.g., a virtual firewall or pre-configured WordPress VM). They drastically speed up cloud deployment.</li>
+          <li><strong>Communication Protocols:</strong> Standardized rules enabling clients and cloud services to exchange messages reliably over the Internet—most notably <strong>HTTP/HTTPS</strong>, <strong>REST</strong> (JSON/XML), <strong>SOAP</strong>, <strong>TCP/IP</strong>, <strong>WebSockets</strong>, and <strong>SMTP/IMAP</strong> for cloud mail.</li>
+          <li><strong>Applications:</strong> The top-layer cloud software (CRM, ERP, analytics, webmail, collaboration suites) delivering direct business value to end-users.</li>
+          <li><strong>Connecting to the Cloud by Clients:</strong> End-users access cloud services via three client types:
+            <ul>
+              <li><em>Thin Clients:</em> Lightweight devices relying on a web browser (e.g., Chromebooks, browser-only workstations) with minimal local processing or storage.</li>
+              <li><em>Thick Clients:</em> Standard PCs/laptops running local software that syncs with the cloud (e.g., Dropbox desktop client, Outlook).</li>
+              <li><em>Mobile Clients:</em> Smartphones and tablets accessing cloud APIs over cellular/Wi-Fi networks.</li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 1.6 -->
+      <section class="topic-section" id="u1-iaas">
+        <div class="topic-header">
+          <h2>1.6 IaaS Deep Dive: Workloads, Partitioning, Pods, Aggregations &amp; Silos</h2>
+          <div class="topic-tools">
+            <label class="topic-check"><input type="checkbox" data-topic-id="u1-8"> Studied</label>
+            <button class="bookmark-btn" data-bookmark-id="u1-iaas" data-bookmark-title="1.6 IaaS Workloads, Pods, Aggregations & Silos">☆ Bookmark</button>
+          </div>
+        </div>
+
+        <p><strong>Infrastructure as a Service (IaaS)</strong> delivers virtualized computing resources over the Internet. Rather than buying physical racks, customers provision Virtual Private Server (VPS) instances on demand. Understanding how IaaS providers organize physical hardware into scalable units requires five core terms:</p>
+
+        <ul>
+          <li><strong>Workload:</strong> The fundamental unit of computing work—a specific application, batch job, database query set, or web service along with the CPU, RAM, disk I/O, and network resources required to execute it.</li>
+          <li><strong>Partitioning of Virtual Private Server (VPS) Instances:</strong> A hypervisor divides a single powerful physical server into multiple isolated Virtual Machines (VPS instances), each with its own OS, virtual CPU, memory, and storage. This maximizes hardware utilization (from ~15% to 70–85%).</li>
+          <li><strong>Pods:</strong> A <strong>Pod</strong> is a modular, repeatable group of virtual server instances (and their associated storage/network resources) managed as a single logical unit—for example, a web tier + app tier + cache tier deployed together.</li>
+          <li><strong>Aggregations:</strong> Multiple Pods are combined together into <strong>Aggregations</strong> (or server pools/clusters) to provide massive horizontal capacity, load balancing, and failover across an entire datacenter zone.</li>
+          <li><strong>Silos:</strong> An isolated, self-contained pool of resources dedicated to a specific customer, department, or application that does <em>not</em> share resources with other pools. While cloud computing generally breaks down legacy hardware silos through resource pooling, IaaS providers sometimes create <em>logical silos</em> intentionally for strict security isolation or regulatory compliance.</li>
+        </ul>
+
+        <div class="diagram-box">
+          <svg viewBox="0 0 720 205" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="IaaS Hierarchy: Workloads, VPS, Pods, Aggregations, Silos">
+            <text x="360" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">IaaS Resource Organization: Workloads → VPS → Pods → Aggregations vs. Silos</text>
+            <!-- Aggregation Box -->
+            <rect x="20" y="38" width="465" height="150" rx="10" fill="#f0f9ff" stroke="#0369a1" stroke-width="2"/>
+            <text x="34" y="58" font-size="11" font-weight="700" fill="#0369a1">AGGREGATION (Pooled Multi-Pod Datacenter Cluster)</text>
+
+            <!-- Pod 1 -->
+            <rect x="36" y="70" width="205" height="104" rx="8" fill="#e0f2fe" stroke="#0284c7"/>
+            <text x="138" y="88" text-anchor="middle" font-size="11" font-weight="700" fill="#0c4a6e">Pod 1</text>
+            <rect x="48" y="96" width="84" height="66" rx="5" fill="#fff" stroke="#0369a1"/>
+            <text x="90" y="118" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">VPS 1</text>
+            <text x="90" y="136" text-anchor="middle" font-size="9" fill="#475569">Workload A</text>
+            <text x="90" y="150" text-anchor="middle" font-size="9" fill="#475569">(Web App)</text>
+            <rect x="144" y="96" width="84" height="66" rx="5" fill="#fff" stroke="#0369a1"/>
+            <text x="186" y="118" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">VPS 2</text>
+            <text x="186" y="136" text-anchor="middle" font-size="9" fill="#475569">Workload B</text>
+            <text x="186" y="150" text-anchor="middle" font-size="9" fill="#475569">(API Tier)</text>
+
+            <!-- Pod 2 -->
+            <rect x="262" y="70" width="205" height="104" rx="8" fill="#e0f2fe" stroke="#0284c7"/>
+            <text x="364" y="88" text-anchor="middle" font-size="11" font-weight="700" fill="#0c4a6e">Pod 2</text>
+            <rect x="274" y="96" width="84" height="66" rx="5" fill="#fff" stroke="#0369a1"/>
+            <text x="316" y="118" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">VPS 3</text>
+            <text x="316" y="136" text-anchor="middle" font-size="9" fill="#475569">Workload C</text>
+            <rect x="370" y="96" width="84" height="66" rx="5" fill="#fff" stroke="#0369a1"/>
+            <text x="412" y="118" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">VPS 4</text>
+            <text x="412" y="136" text-anchor="middle" font-size="9" fill="#475569">Workload D</text>
+
+            <!-- Silo Box -->
+            <rect x="510" y="38" width="190" height="150" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="2" stroke-dasharray="5,3"/>
+            <text x="605" y="60" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">ISOLATED SILO</text>
+            <text x="605" y="78" text-anchor="middle" font-size="10" fill="#78350f">(Dedicated / Non-Shared)</text>
+            <rect x="536" y="96" width="138" height="72" rx="6" fill="#fff" stroke="#b45309"/>
+            <text x="605" y="122" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">Dedicated Server Pool</text>
+            <text x="605" y="140" text-anchor="middle" font-size="9" fill="#475569">Strict Compliance /</text>
+            <text x="605" y="154" text-anchor="middle" font-size="9" fill="#475569">No Multi-Tenant Sharing</text>
+          </svg>
+          <div class="diagram-caption">Figure 1.4: IaaS partitioning of physical infrastructure into VPS instances, Pods, Aggregations, and Isolated Silos.</div>
+        </div>
+      </section>
+
+      <!-- 1.7 -->
+      <section class="topic-section" id="u1-paas">
+        <div class="topic-header">
+          <h2>1.7 PaaS: Basic Concept, Tools &amp; Development Environments</h2>
+          <div class="topic-tools">
+            <label class="topic-check"><input type="checkbox" data-topic-id="u1-9"> Studied</label>
+            <button class="bookmark-btn" data-bookmark-id="u1-paas" data-bookmark-title="1.7 PaaS Tools & Dev Environments">☆ Bookmark</button>
+          </div>
+        </div>
+
+        <p><strong>Platform as a Service (PaaS)</strong> supplies a complete cloud-hosted software development and deployment environment—including OS, web servers, programming language runtimes, databases, testing suites, and automated scaling—so developers focus purely on writing business code.</p>
+
+        <h3>Core Categories of PaaS Services &amp; Tools</h3>
+        <ul>
+          <li><strong>Application Design &amp; Development IDEs:</strong> Browser-based or integrated SDKs (e.g., Force.com Developer Console, Google App Engine SDK, Visual Studio for Azure).</li>
+          <li><strong>Testing, Versioning &amp; Deployment Pipelines:</strong> Built-in staging environments, automated CI/CD, and one-click rollback.</li>
+          <li><strong>Middleware &amp; Database Services:</strong> Managed relational/NoSQL databases (SQL Azure, Google Datastore), caching, and message queues.</li>
+          <li><strong>Team Collaboration &amp; Integration:</strong> Shared source repositories, role-based access, and REST/SOAP API connectors.</li>
+        </ul>
+
+        <p><strong>Major Examples:</strong> Google App Engine (Python, Java, Go), Force.com (Apex &amp; Visualforce), Microsoft Windows Azure, Heroku, AWS Elastic Beanstalk, and VMware Cloud Foundry.</p>
+      </section>
+
+      <!-- 1.8 -->
+      <section class="topic-section" id="u1-saas">
+        <div class="topic-header">
+          <h2>1.8 SaaS: Basic Concept, Characteristics, Open SaaS &amp; SOA</h2>
+          <div class="topic-tools">
+            <label class="topic-check"><input type="checkbox" data-topic-id="u1-10"> Studied</label>
+            <button class="bookmark-btn" data-bookmark-id="u1-saas" data-bookmark-title="1.8 SaaS, Open SaaS & SOA">☆ Bookmark</button>
+          </div>
+        </div>
+
+        <p><strong>Software as a Service (SaaS)</strong> delivers ready-to-use applications hosted in the cloud directly to end-users over a web browser on a subscription or pay-per-use basis—eliminating local installation, patching, and license key management.</p>
+
+        <h3>Key Characteristics of SaaS</h3>
+        <ul>
+          <li><strong>Multi-Tenancy:</strong> A single instance of the software and database serves multiple customer organizations ("tenants") simultaneously while keeping each tenant's data logically isolated and customizable.</li>
+          <li><strong>Browser-Based Ubiquitous Access:</strong> Accessible via standard web browsers on any OS or device.</li>
+          <li><strong>Automatic Upgrades &amp; Zero Maintenance:</strong> Security patches and feature releases roll out centrally to all users without downtime.</li>
+          <li><strong>Subscription Pricing &amp; Mashups:</strong> Componentized SaaS services expose APIs allowing users to combine multiple services into <strong>mashups</strong> (e.g., embedding Google Maps inside a real-estate CRM).</li>
+        </ul>
+
+        <h3>Open SaaS and Its Relationship with SOA</h3>
+        <p><strong>Open SaaS</strong> refers to SaaS applications built using <strong>open-source software</strong> and <strong>open standards</strong> (XML, JSON, SOAP, REST, WSDL) rather than closed proprietary code. Open SaaS avoids vendor lock-in and encourages community extensibility.</p>
+        <p><strong>Relationship with SOA:</strong> Modern SaaS platforms are architected internally and externally using <strong>Service-Oriented Architecture (SOA)</strong>. Each business capability (billing, authentication, reporting) is exposed as a loosely coupled web service exchanging XML/JSON messages over HTTP. This allows an Open SaaS application to integrate seamlessly with on-premises enterprise ERPs or other SaaS clouds.</p>
+
+        <p><strong>Examples of SaaS Platforms:</strong> Salesforce.com (CRM), Google Workspace / Gmail / Google Docs, Microsoft Office 365, Zoom, Dropbox, and Zoho CRM.</p>
+      </section>
+
+      <!-- 1.9 -->
+      <section class="topic-section" id="u1-idaas-caas">
+        <div class="topic-header">
+          <h2>1.9 Identity as a Service (IDaaS) &amp; Compliance as a Service (CaaS)</h2>
+          <div class="topic-tools">
+            <label class="topic-check"><input type="checkbox" data-topic-id="u1-11"> IDaaS</label>
+            <label class="topic-check"><input type="checkbox" data-topic-id="u1-12"> CaaS</label>
+            <button class="bookmark-btn" data-bookmark-id="u1-idaas-caas" data-bookmark-title="1.9 IDaaS & CaaS">☆ Bookmark</button>
+          </div>
+        </div>
+
+        <h3>A. Identity as a Service (IDaaS)</h3>
+        <div class="callout analogy">
+          <span class="callout-title">💡 Beginner's Analogy: Passport &amp; Building Security Desk</span>
+          Think of <strong>IDaaS</strong> like a single trusted passport or office ID badge: instead of creating 20 different passwords for 20 different cloud apps, one central security guard (IDaaS) verifies who you are once and lets you enter every authorized app seamlessly. Think of <strong>CaaS</strong> like an automated safety inspector who constantly checks fire alarms and locks so you always pass government safety audits effortlessly.
+        </div>
+        <p><strong>IDaaS</strong> is a cloud-based Identity and Access Management (IAM) service operated by a third-party provider that authenticates users and enforces access permissions across both cloud and on-premises applications.</p>
+        <ul>
+          <li><strong>Core Functions:</strong> Single Sign-On (SSO), Multi-Factor Authentication (MFA), User Provisioning &amp; De-provisioning, Directory Services, Identity Governance, and Risk &amp; Event Monitoring.</li>
+          <li><strong>How It Works:</strong> When an employee tries to open Salesforce or Gmail, the app redirects to the IDaaS provider (e.g., Okta, Ping Identity, Microsoft Entra ID / Azure AD). The IDaaS verifies credentials, issues a cryptographically signed security token (SAML/OAuth), and grants role-based access.</li>
+          <li><strong>Benefits:</strong> Eliminates password fatigue, instantly revokes access across all apps when an employee leaves, and centralizes audit logs.</li>
+        </ul>
+
+        <h3>B. Compliance as a Service (CaaS)</h3>
+        <p><strong>CaaS</strong> provides cloud-delivered tools, automated auditing, policy enforcement, and continuous monitoring to help organizations prove compliance with legal, regulatory, and industry standards (such as <strong>HIPAA</strong> for healthcare, <strong>PCI-DSS</strong> for credit cards, <strong>GDPR</strong> for privacy, and <strong>ISO 27001 / SOX</strong>).</p>
+        <ul>
+          <li><strong>Core Functions:</strong> Automated compliance scanning, real-time configuration drift detection, audit-trail logging, encryption verification, and generating audit-ready compliance reports.</li>
+          <li><strong>Why Needed:</strong> Storing data in shared public clouds makes manual compliance auditing nearly impossible; CaaS embeds regulatory checks directly into cloud workflows, saving cost and reducing legal penalties.</li>
+        </ul>
+      </section>
+
+      <!-- 1.10 High-Frequency Organizer & PYQ Deep Dives -->
+      <section class="topic-section" id="u1-comparisons">
+        <div class="topic-header">
+          <h2>1.10 Scaling, Cloud vs. Grid/Pervasive/Mobile/DC, Ecosystem, SLA &amp; Adoption</h2>
+          <div class="topic-tools">
+            <button class="bookmark-btn" data-bookmark-id="u1-comparisons" data-bookmark-title="1.10 Scaling, Cloud Ecosystem & SLA">☆ Bookmark</button>
+          </div>
+        </div>
+
+        <h3>A. Scalability vs. Elasticity &amp; Horizontal vs. Vertical Scaling</h3>
+        <p><strong>Scalability</strong> is a system's planned, long-term ability to handle growing workloads by adding hardware or nodes. <strong>Elasticity</strong> is a cloud-native, real-time, automated ability to both <em>expand during traffic spikes and shrink back down</em> when demand falls, minimizing cost.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Criteria</th><th>Horizontal Scaling (Scale-Out)</th><th>Vertical Scaling (Scale-Up)</th></tr></thead>
+            <tbody>
+              <tr><td><strong>How It Works</strong></td><td>Adds more VM/server nodes behind a load balancer.</td><td>Adds more CPU cores, RAM, or disk to one existing server.</td></tr>
+              <tr><td><strong>Downtime</strong></td><td>Zero downtime (new instances join live pool).</td><td>Usually requires brief reboot/resize downtime.</td></tr>
+              <tr><td><strong>Upper Limit &amp; Fault Tolerance</strong></td><td>Virtually unlimited; high fault tolerance (no SPOF).</td><td>Limited by physical server chassis; single point of failure.</td></tr>
+              <tr><td><strong>Examples</strong></td><td>AWS Auto Scaling Group (2 → 10 EC2 nodes), Cassandra, MongoDB.</td><td>Upgrading an EC2 server from 4 GB RAM to 64 GB RAM for an RDBMS.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>B. Cloud Computing vs. Grid, Pervasive, Mobile Computing &amp; Traditional Datacenters</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Paradigm</th><th>Core Architecture &amp; Goal</th><th>Key Difference from Cloud Computing</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Grid Computing</strong></td><td>Federates geographically distributed, heterogeneous computers to solve one massive scientific/HPC batch job.</td><td>Grid focuses on high-throughput batch computation across institutions; Cloud focuses on multi-tenant, virtualized, on-demand commercial utility services.</td></tr>
+              <tr><td><strong>Pervasive (Ubiquitous) Computing</strong></td><td>Embeds microprocessors and sensors invisibly into everyday physical objects (smart homes, wearables, IoT).</td><td>Pervasive focuses on ambient physical-world interaction; Cloud provides the centralized backend storage and analytics for those sensors.</td></tr>
+              <tr><td><strong>Mobile Computing</strong></td><td>Portable battery-powered devices (smartphones/tablets) accessing apps wirelessly over 4G/5G/Wi-Fi.</td><td>Mobile devices have constrained CPU/battery and act as <em>frontend clients</em>; Cloud provides virtually unlimited <em>backend compute</em>.</td></tr>
+              <tr><td><strong>Traditional Datacenter</strong></td><td>Organization buys, owns, powers, cools, and maintains dedicated physical servers sized for peak load.</td><td>High CapEx, weeks to provision, low utilization (~15%), manual DR vs. Cloud's OpEx pay-per-use, minute-level provisioning, and automatic elasticity.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>C. Cloud Ecosystem, Cloud SLA Parameters &amp; Behavioral Adoption Factors</h3>
+        <ul>
+          <li><strong>Cloud Ecosystem (PYQ 2016):</strong> The interconnected business and technical community surrounding cloud computing—comprising <strong>Cloud Service Providers</strong> (AWS, Azure, GCP), <strong>Cloud Consumers</strong> (enterprises/end-users), <strong>Cloud Brokers</strong> (intermediaries aggregating/customizing services), <strong>Cloud Auditors</strong> (independent security/compliance assessors), and <strong>Cloud Carriers</strong> (ISPs/telecom networks providing connectivity).</li>
+          <li><strong>Key Parameters in a Cloud SLA (PYQ 2015, 2025–26):</strong> (1) <em>Availability/Uptime Guarantee</em> (e.g., 99.9% = max 8.76 hrs/yr downtime), (2) <em>Performance &amp; Latency</em>, (3) <em>Support Response &amp; MTTR</em>, (4) <em>Data Privacy, Ownership &amp; Geographic Residency</em>, (5) <em>Security &amp; Shared Responsibility</em>, (6) <em>Disaster Recovery (RPO/RTO)</em>, (7) <em>Service Credit Penalties</em>, and (8) <em>Exit/Data Portability Terms</em>.</li>
+          <li><strong>Behavioral Factors Relating to Cloud Adoption (PYQ 2014):</strong> According to Barrie Sosinsky, organizational resistance to cloud adoption is often psychological as well as technical: (1) <em>Fear of change</em> and preference for the familiar status quo, (2) <em>Endowment effect</em>—people value hardware they physically own more than rented capacity, (3) <em>Loss of perceived control</em> when data leaves the corporate firewall, (4) <em>Trust &amp; anonymity concerns</em> over external multi-tenant storage, and (5) <em>Fear of job redundancy</em> among legacy IT staff.</li>
+          <li><strong>Chromium OS (PYQ 2014):</strong> Google's open-source, lightweight Linux-based operating system (basis of ChromeOS) designed purely as a <strong>thin cloud client</strong> where applications and user data reside in the cloud and execute inside the Chrome browser—booting in seconds with automatic sandboxing and updates.</li>
+        </ul>
+      </section>
+
+      <!-- 1.11 Interactive Practice -->
+      <section class="topic-section" id="u1-practice">
+        <div class="topic-header">
+          <h2>1.11 Unit 1 Interactive Flashcards &amp; Self-Assessment Quiz</h2>
+        </div>
+        <div class="flashcard-widget" id="u1Flashcards"></div>
+        <div class="quiz-widget" id="u1Quiz"></div>
+      </section>
+
+      <div class="page-nav-footer">
+        <a class="btn" href="syllabus.html">← Official Syllabus</a>
+        <a class="btn btn-primary" href="unit-2.html">Next: Unit 2 — Platforms &amp; Virtualization →</a>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<script src="js/search-index.js"></script>
+<script src="js/app.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    initFlashcards('u1Flashcards', [
+      { q: 'What are the 5 Essential Characteristics of Cloud Computing (NIST SP 800-145)?', a: '1. On-demand self-service, 2. Broad network access, 3. Resource pooling, 4. Rapid elasticity, 5. Measured service.' },
+      { q: 'What are the 4 Dimensions of the Jericho Forum Cloud Cube Model?', a: '1. Internal vs. External (location), 2. Proprietary vs. Open (ownership), 3. Perimeterised vs. De-perimeterised (security), 4. Insourced vs. Outsourced (operation).' },
+      { q: 'Distinguish between Horizontal Scaling and Vertical Scaling.', a: 'Horizontal Scaling (Scale-Out) adds more server instances behind a load balancer. Vertical Scaling (Scale-Up) adds more CPU/RAM to a single existing server.' },
+      { q: 'What is a Pod vs. an Aggregation vs. a Silo in IaaS?', a: 'A Pod is a repeatable group of VPS instances managed together; an Aggregation combines multiple Pods into a shared cluster; a Silo is an isolated, non-shared resource pool.' },
+      { q: 'What does CaaS stand for in the MAKAUT Cloud Computing syllabus?', a: 'Compliance as a Service — cloud services providing automated regulatory auditing, policy enforcement, and compliance reporting (HIPAA, PCI-DSS, GDPR).' },
+      { q: 'What is the componentized feature of SaaS that combines multiple services?', a: 'Mashups — combining APIs/components from multiple SaaS applications (enabled by SOA/XML/REST) into a unified workflow.' }
+    ]);
+
+    initQuiz('u1Quiz', [
+      {
+        q: 'Which NIST essential characteristic enables pay-as-you-go utility billing?',
+        opts: ['Broad network access', 'Measured service', 'Resource pooling', 'On-demand self-service'],
+        ans: 1,
+        exp: 'Measured service meters CPU, storage, bandwidth, and active accounts so usage can be monitored and billed transparently.'
+      },
+      {
+        q: 'Which of the following is a valid pair of dimensions in the Jericho Forum Cloud Cube Model?',
+        opts: ['IaaS and PaaS', 'Public and Hybrid', 'Internal/External and Proprietary/Open', 'Type 1 and Type 2'],
+        ans: 2,
+        exp: 'The Cloud Cube uses Internal/External, Proprietary/Open, Perimeterised/De-perimeterised, and Insourced/Outsourced.'
+      },
+      {
+        q: 'In which cloud service model does the customer manage ONLY their applications and data, while the provider manages OS, runtime, and servers?',
+        opts: ['IaaS', 'PaaS', 'SaaS', 'IDaaS'],
+        ans: 1,
+        exp: 'PaaS (Platform as a Service) abstracts servers, OS, and runtime so developers manage only their application code and data.'
+      },
+      {
+        q: 'Amazon EC2 and Rackspace Cloud Servers belong to which service model?',
+        opts: ['SaaS', 'PaaS', 'IaaS', 'CaaS'],
+        ans: 2,
+        exp: 'Both Amazon EC2 and Rackspace provide virtualized compute infrastructure (IaaS).'
+      },
+      {
+        q: 'Which of the following is provided by Identity as a Service (IDaaS)?',
+        opts: ['Identity governance', 'User provisioning', 'Risk and event monitoring', 'All of the above'],
+        ans: 3,
+        exp: 'IDaaS provides SSO, provisioning, identity governance, and risk/event monitoring (MAKAUT 2018/19 PYQ).'
+      }
+    ]);
+  });
+</script>
+</body>
+</html>

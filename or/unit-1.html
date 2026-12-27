@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unit 1 · Linear Programming — OR Study Hub</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<script defer src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<script defer src="assets/js/search-index.js"></script>
+<script defer src="assets/js/app.js"></script>
+</head>
+<body>
+<main><div class="content">
+<h1>Unit 1 · Linear Programming Problems</h1>
+<p class="lead">Syllabus (17 hrs): Basic LPP &amp; applications · components of formulation · solution by simultaneous equations &amp; graphical method · feasible / basic / BFS / degenerate solutions · convex sets · Simplex · Charnes' Big-M · Duality · Transportation · Assignment.</p>
+<div class="box pyqbox"><span class="t">Why this unit matters</span>In the four recent papers (2022-23 → 2025-26), Unit 1 supplies the largest share of Group-B and Group-C questions: graphical LPP, Simplex (max &amp; min), Big-M, transportation (NWC / VAM / MODI) and Hungarian assignment. See <a href="pyq-analysis.html">PYQ Analysis</a>.</div>
+
+<!-- ================= 1.1 ================= -->
+<section class="topic" id="u1-intro">
+<h2>1.1 Basic LPP &amp; Applications <span class="tag low">Theory · 1–2 marks</span></h2>
+<div class="box obj"><span class="t">Learning objectives</span>Define OR and LPP · list assumptions · name real applications · state advantages/limitations.</div>
+<h3>Concept from zero</h3>
+<p><b>Operations Research (OR)</b> is the scientific approach to <i>decision-making</i> when resources (money, machines, time, raw material) are <i>limited</i>. A <b>Linear Programming Problem (LPP)</b> is the most important OR model: we <b>maximise or minimise a linear function</b> (profit, cost, time) subject to <b>linear constraints</b> (resource limits).</p>
+<p>"Linear" means every relation is of the form $a_1x_1+a_2x_2+\dots$ — no $x^2$, no $x_1x_2$. "Programming" means <i>planning</i> (not computer coding).</p>
+<h3>General form</h3>
+<div class="box formula"><span class="t">Formula — general LPP</span>
+$$\text{Optimise } Z=c_1x_1+c_2x_2+\dots+c_nx_n=\sum_{j=1}^{n}c_jx_j$$
+$$\text{subject to } \sum_{j=1}^{n}a_{ij}x_j\ (\le,=,\ge)\ b_i,\quad i=1,\dots,m;\qquad x_j\ge 0$$
+$c_j$ = profit/cost per unit of activity $j$ · $a_{ij}$ = amount of resource $i$ used by one unit of activity $j$ · $b_i$ = available amount of resource $i$ · $x_j$ = decision variables.</div>
+<h3>Assumptions of LPP</h3>
+<ol><li><b>Proportionality</b> – contribution of each variable is proportional to its value.</li><li><b>Additivity</b> – total = sum of individual contributions.</li><li><b>Divisibility</b> – variables may take fractional values.</li><li><b>Certainty</b> – all $c_j,a_{ij},b_i$ are known constants.</li><li><b>Non-negativity</b> – $x_j\ge0$.</li><li><b>Finiteness</b> – finite number of variables and constraints.</li></ol>
+<h3>Applications</h3>
+<p>Product-mix (how many of each product to make), diet problem (cheapest food mix meeting nutrition — 2022-23 Q6), blending (fertiliser / chemicals — 2022-23 Q4), transportation &amp; assignment, production scheduling, portfolio selection, staff scheduling, advertising media selection.</p>
+<p><b>Limitations:</b> real relations may be non-linear; integer answers not guaranteed; single objective only; uncertainty ignored.</p>
+<div class="box hint"><span class="t">Exam preparation</span>Typical 1-mark: "OR deals with problems associated with ___ (scarce resources / decision making → All of these)". Write assumptions as a numbered list in theory answers.</div>
+</section>
+
+<!-- ================= 1.2 ================= -->
+<section class="topic" id="u1-form">
+<h2>1.2 Components &amp; Formulation of LPP <span class="tag hot">5 marks · frequent</span></h2>
+<div class="box obj"><span class="t">Learning objectives</span>Convert a word problem into an LPP with correct variables, objective, constraints and non-negativity.</div>
+<h3>The four components</h3>
+<ol><li><b>Decision variables</b> – what you control ("number of jars", "grams of food X").</li><li><b>Objective function</b> – a linear expression to maximise (profit) or minimise (cost).</li><li><b>Constraints</b> – resource / requirement limits. "At most / available / capacity" → $\le$ ; "at least / minimum requirement" → $\ge$ ; "exactly" → $=$.</li><li><b>Non-negativity</b> – $x_j\ge 0$.</li></ol>
+<h3>Step-by-step procedure</h3>
+<ol><li>Read the question; put the data in a table (rows = resources/nutrients, columns = products).</li><li>Define each variable in words with units.</li><li>Write the objective using per-unit profit/cost.</li><li>Write one constraint per row of the table.</li><li>Add non-negativity.</li></ol>
+<h3>Worked example — PYQ 2022-23 Q4 (5 marks)</h3>
+<div class="box example"><span class="t">Question</span>Mr. X requires at least 10, 12 and 12 units of chemicals A, B and C for his garden. One jar of liquid product contains 5, 2 and 1 units of A, B, C. A dry product contains 1, 2 and 4 units of A, B, C per carton. Liquid sells for Rs 3 per jar and dry for Rs 2 per carton. Pose an LPP to minimise cost.</div>
+<div class="steps">
+<div class="step"><b>Step 1 – Tabulate.</b><div class="tbl-wrap"><table><tr><th>Chemical</th><th>Liquid (per jar)</th><th>Dry (per carton)</th><th>Requirement</th></tr><tr><td>A</td><td>5</td><td>1</td><td>≥ 10</td></tr><tr><td>B</td><td>2</td><td>2</td><td>≥ 12</td></tr><tr><td>C</td><td>1</td><td>4</td><td>≥ 12</td></tr><tr><th>Cost (Rs)</th><td>3</td><td>2</td><td></td></tr></table></div></div>
+<div class="step"><b>Step 2 – Variables.</b> $x_1$ = number of jars of liquid product, $x_2$ = number of cartons of dry product.</div>
+<div class="step"><b>Step 3 – Objective.</b> Minimise cost $Z=3x_1+2x_2$.</div>
+<div class="step"><b>Step 4 – Constraints</b> ("at least" → $\ge$):
+$$5x_1+x_2\ge10,\quad 2x_1+2x_2\ge12,\quad x_1+4x_2\ge12,\quad x_1,x_2\ge0.$$</div>
+<div class="step"><b>Step 5 (bonus) – Solve graphically</b> (see 1.4). Corner points of the (unbounded) feasible region: $(0,10)\to Z=20$, $(1,5)\to Z=13$, $(4,2)\to Z=16$, $(12,0)\to Z=36$.
+<div class="box answer">Minimum cost Rs 13 with 1 jar of liquid and 5 cartons of dry product.</div>
+<div class="plot lp" data-lp='{"cons":[[5,1,10,">="],[2,2,12,">="],[1,4,12,">="]],"names":["5x₁+x₂≥10","2x₁+2x₂≥12","x₁+4x₂≥12"],"obj":[3,2],"xmax":14,"ymax":12,"opt":[1,5],"title":"Mr X: Min Z = 3x₁+2x₂ (region is unbounded upward — OK for minimisation)"}'></div></div>
+</div>
+<h3>Second PYQ — Diet problem (2022-23 Q6)</h3>
+<p>Food X: 6 units vit-A, 7 units vit-B per gram, 12 paise/g. Food Y: 8 A, 12 B per gram, 20 paise/g. Need ≥100 A and ≥120 B.</p>
+<p>$x$ = grams of X, $y$ = grams of Y. Minimise $Z=12x+20y$ s.t. $6x+8y\ge100$, $7x+12y\ge120$, $x,y\ge0$.</p>
+<details class="ans"><summary>Show graphical solution</summary>
+<p>Intersection: $6x+8y=100$ and $7x+12y=120$ ⇒ multiply first by 1.5: $9x+12y=150$; subtract: $2x=30$ ⇒ $x=15$, $y=1.25$.</p>
+<p>Corners: $(0,12.5)\to250$; $(15,1.25)\to 180+25=205$; $(120/7,0)\approx(17.14,0)\to 205.7$.</p>
+<div class="box answer">Minimum cost = 205 paise (Rs 2.05) with 15 g of X and 1.25 g of Y.</div>
+<div class="plot lp" data-lp='{"cons":[[6,8,100,">="],[7,12,120,">="]],"names":["6x+8y≥100","7x+12y≥120"],"obj":[12,20],"xmax":20,"ymax":15,"opt":[15,1.25],"xl":"x (g of X)","yl":"y (g of Y)"}'></div>
+</details>
+<div class="box warn"><span class="t">Common mistakes</span>Using $\le$ for "at least"; forgetting non-negativity; mixing units (paise vs rupees); defining variables vaguely ("x = liquid").</div>
+</section>
+
+<!-- ================= 1.3 ================= -->
+<section class="topic" id="u1-simul">
+<h2>1.3 Solution by Simultaneous Equations (Basic Solutions) <span class="tag med">5 marks</span></h2>
+<div class="box obj"><span class="t">Learning objectives</span>Find all basic solutions of a system, classify them (feasible/infeasible, degenerate) and pick the optimum — the algebra behind Simplex.</div>
+<h3>Concept</h3>
+<p>Convert inequalities to equations by adding slack variables. You then have $m$ equations in $n$ unknowns ($n&gt;m$). Put any $n-m$ variables equal to zero (<b>non-basic</b>) and solve the remaining $m$ (<b>basic</b>) variables. Each such choice gives a <b>basic solution</b>.</p>
+<div class="box formula"><span class="t">Formula</span>Maximum number of basic solutions $={}^{n}C_{m}=\dfrac{n!}{m!\,(n-m)!}$. A basic solution with all variables $\ge0$ is a <b>basic feasible solution (BFS)</b>. The optimum of an LPP (if it exists) occurs at a BFS = a corner point of the feasible region.</div>
+<h3>Worked example (data of PYQ 2024-25 Q9)</h3>
+<p>Max $Z=60x_1+50x_2$ s.t. $x_1+2x_2\le40$, $3x_1+2x_2\le60$. Add slacks: $x_1+2x_2+s_1=40$, $3x_1+2x_2+s_2=60$. $n=4,m=2$ ⇒ ${}^4C_2=6$ basic solutions.</p>
+<div class="tbl-wrap"><table>
+<tr><th>#</th><th>Non-basic (=0)</th><th>Basic values</th><th>Feasible?</th><th>Z</th></tr>
+<tr><td>1</td><td>$x_1,x_2$</td><td>$s_1=40,s_2=60$</td><td>BFS</td><td>0</td></tr>
+<tr><td>2</td><td>$x_1,s_1$</td><td>$x_2=20,s_2=20$</td><td>BFS</td><td>1000</td></tr>
+<tr><td>3</td><td>$x_1,s_2$</td><td>$x_2=30,s_1=-20$</td><td class="muted">No ($s_1&lt;0$)</td><td>–</td></tr>
+<tr><td>4</td><td>$x_2,s_1$</td><td>$x_1=40,s_2=-60$</td><td class="muted">No</td><td>–</td></tr>
+<tr><td>5</td><td>$x_2,s_2$</td><td>$x_1=20,s_1=20$</td><td>BFS</td><td>1200</td></tr>
+<tr><td>6</td><td>$s_1,s_2$</td><td>$x_1=10,x_2=15$</td><td>BFS</td><td class="hl">1350</td></tr></table></div>
+<div class="box answer">Optimum: $x_1=10,\ x_2=15,\ Z_{max}=1350$ (same as the Simplex result in 1.7). None of the BFS has a basic variable equal to 0, so all are non-degenerate.</div>
+</section>
+
+<!-- ================= 1.4 ================= -->
+<section class="topic" id="u1-graph">
+<h2>1.4 Graphical Method <span class="tag hot">Very frequent · 5 marks</span></h2>
+<div class="box obj"><span class="t">Learning objectives</span>Plot constraints, shade the feasible region, find corner points, evaluate Z, and recognise unique / multiple / unbounded / infeasible cases.</div>
+<h3>Concept</h3>
+<p>Usable only when there are <b>two decision variables</b> (2024-25 MCQ: "Graphical method is applicable for LPP with only two decision variables"). Each constraint is a half-plane; their intersection (with $x_1,x_2\ge0$) is the <b>feasible region</b> — always a <b>convex</b> set. By the <b>extreme-point theorem</b>, the optimum lies at a corner point.</p>
+<h3>Procedure</h3>
+<ol><li>Treat each inequality as an equation; find its intercepts (put $x_1=0$, then $x_2=0$) and draw the line.</li><li>Decide the side: test the origin $(0,0)$. If it satisfies the inequality, shade towards origin; otherwise away.</li><li>Feasible region = area satisfying <i>all</i> constraints in the first quadrant.</li><li>Find each corner point (intercepts or solving two line equations simultaneously).</li><li>Evaluate Z at every corner; choose max (or min). Alternatively slide the iso-profit line.</li><li>Check special cases (below).</li></ol>
+<h3>Worked example — PYQ 2024-25 Q2 / 2025-26 Q2 (5 marks)</h3>
+<p>Maximise $Z=3x_1+2x_2$ subject to $x_1\le4,\ 2x_2\le12,\ 3x_1+2x_2\le18,\ x_1,x_2\ge0$.</p>
+<div class="steps">
+<div class="step"><b>Step 1 – Lines.</b> $x_1=4$ (vertical); $2x_2=12\Rightarrow x_2=6$ (horizontal); $3x_1+2x_2=18$: intercepts $(6,0)$ and $(0,9)$. Origin satisfies all three ⇒ shade towards origin.</div>
+<div class="step"><b>Step 2 – Corner points.</b> $O(0,0)$, $A(4,0)$, $B$: $x_1=4$ &amp; $3x_1+2x_2=18$ ⇒ $x_2=3$ ⇒ $(4,3)$; $C$: $x_2=6$ &amp; $3x_1+12=18$ ⇒ $x_1=2$ ⇒ $(2,6)$; $D(0,6)$.</div>
+<div class="step"><b>Step 3 – Evaluate Z.</b><table><tr><th>Point</th><th>(0,0)</th><th>(4,0)</th><th>(4,3)</th><th>(2,6)</th><th>(0,6)</th></tr><tr><th>Z=3x₁+2x₂</th><td>0</td><td>12</td><td class="hl">18</td><td class="hl">18</td><td>12</td></tr></table></div>
+<div class="step"><b>Step 4 – Interpret.</b> Max Z = 18 at two adjacent corners. The objective $3x_1+2x_2$ is <b>parallel</b> to the binding constraint $3x_1+2x_2\le18$, so every point of segment BC is optimal.
+<div class="box answer">Z<sub>max</sub> = 18, attained at (4, 3), (2, 6) and every point on the segment joining them → <b>multiple (alternative) optimal solutions</b>.</div>
+<div class="plot lp" data-lp='{"cons":[[1,0,4,"<="],[0,2,12,"<="],[3,2,18,"<="]],"names":["x₁≤4","2x₂≤12","3x₁+2x₂≤18"],"obj":[3,2],"xmax":7,"ymax":10,"opt":[4,3],"title":"Objective line coincides with edge BC → alternative optima"}'></div></div>
+</div>
+<h3>Special cases</h3>
+<div class="grid">
+<div class="card"><h3>Infeasible</h3><p>No common region. <b>PYQ 2024-25 Q6:</b> Max $3x_1+2x_2$, $2x_1+x_2\le2$, $3x_1+4x_2\ge12$. On the region $2x_1+x_2\le2$, the largest $3x_1+4x_2$ is at $(0,2)$ = 8 &lt; 12 ⇒ <b>no feasible solution</b>.</p></div>
+<div class="card"><h3>Unbounded</h3><p>Region extends to infinity in the direction that improves Z (e.g. Max $Z=x_1+x_2$ with only $\ge$ constraints) ⇒ Z → ∞. (An unbounded <i>region</i> can still have a finite minimum — see Mr X example.)</p></div>
+<div class="card"><h3>Multiple optima</h3><p>Objective parallel to a binding edge (example above).</p></div>
+<div class="card"><h3>Redundant constraint</h3><p>A constraint that does not affect the region (e.g. $x_1+x_2\le50$ in the organizer example below).</p></div>
+</div>
+<div class="plot lp" data-lp='{"cons":[[2,1,2,"<="],[3,4,12,">="]],"names":["2x₁+x₂≤2","3x₁+4x₂≥12"],"obj":[3,2],"xmax":5,"ymax":4,"title":"PYQ 2024-25 Q6 — the two half-planes never overlap → infeasible"}'></div>
+<details><summary>Organizer short question (WBUT 2007, 2015 EVEN): Max $Z=4x_1+3x_2$, $x_1+x_2\le50$, $x_1+2x_2\le80$, $2x_1+x_2\le20$</summary>
+<p>Corners: (0,0)→0, (10,0)→40, (0,20)→60. Constraints 1 and 2 are redundant (both satisfied everywhere in $2x_1+x_2\le20$).</p><div class="box answer">$x_1=0,\ x_2=20,\ Z_{max}=60$</div>
+<div class="plot lp" data-lp='{"cons":[[1,1,50,"<="],[1,2,80,"<="],[2,1,20,"<="]],"names":["x₁+x₂≤50","x₁+2x₂≤80","2x₁+x₂≤20"],"obj":[4,3],"xmax":25,"ymax":45,"opt":[0,20]}'></div></details>
+<div class="box warn"><span class="t">Common mistakes</span>Evaluating Z at intercepts that are <i>outside</i> the region · shading the wrong side of ≥ constraints · not mentioning "multiple optima" when two corners tie · calling an unbounded region "unbounded solution" for a minimisation problem that has a finite minimum.</div>
+</section>
+
+<!-- ================= 1.5 ================= -->
+<section class="topic" id="u1-defs">
+<h2>1.5 Definitions: Feasible, Basic, BFS, Degenerate <span class="tag med">1–5 marks</span></h2>
+<div class="tbl-wrap"><table>
+<tr><th>Term</th><th>Meaning (for $AX=b$, $m$ equations, $n$ variables)</th></tr>
+<tr><td>Solution</td><td>Any $X$ satisfying the constraints $AX=b$.</td></tr>
+<tr><td>Feasible solution</td><td>A solution that also satisfies $X\ge0$.</td></tr>
+<tr><td>Basic solution</td><td>Obtained by setting $n-m$ variables to zero and solving for the other $m$ (whose column vectors are linearly independent).</td></tr>
+<tr><td>Basic / non-basic variables</td><td>The $m$ variables solved for are <b>basic</b>; the $n-m$ set to zero are <b>non-basic</b>.</td></tr>
+<tr><td>Basic feasible solution (BFS)</td><td>A basic solution with all basic variables $\ge 0$. Corresponds to a corner (extreme point) of the feasible region.</td></tr>
+<tr><td>Non-degenerate BFS</td><td>All $m$ basic variables are strictly positive.</td></tr>
+<tr><td>Degenerate BFS</td><td>At least one basic variable is zero. (Transportation: fewer than $m+n-1$ positive allocations.)</td></tr>
+<tr><td>Optimal solution</td><td>A feasible solution that optimises Z.</td></tr>
+<tr><td>Unbounded solution</td><td>Z can be increased (max) / decreased (min) indefinitely.</td></tr></table></div>
+<h3>Worked example — organizer MCQ (WBUT 2007, 2015 EVEN)</h3>
+<p>For Max $Z=2x_1-3x_2$ s.t. $x_1+x_2\le2$, $2x_1-2x_2\ge8$: is $x_1=2.5,x_2=3.5$ …?</p>
+<details class="ans"><summary>Answer with reasoning</summary><p>Check: $x_1+x_2=6\not\le2$. The point violates the first constraint, so it is <b>not a solution</b> of the constraint set (option c). The organizer key prints (b) "basic feasible solution", which is inconsistent with the data as printed — verify the original question; in an exam, show the check as above.</p></details>
+<h3>Linear independence (supplementary, asked 2023-24 Q5)</h3>
+<p>Vectors $v_1,\dots,v_k$ are <b>linearly independent</b> if $c_1v_1+\dots+c_kv_k=0 \Rightarrow c_1=\dots=c_k=0$. Basic variables must have linearly independent columns.</p>
+<div class="steps">
+<div class="step"><b>PYQ 2023-24 Q5:</b> Show $(1,2,3)$ and $(4,-2,7)$ are linearly independent. Let $c_1(1,2,3)+c_2(4,-2,7)=(0,0,0)$.</div>
+<div class="step">Components: $c_1+4c_2=0$ … (i); $2c_1-2c_2=0$ … (ii); $3c_1+7c_2=0$ … (iii).</div>
+<div class="step">From (ii) $c_1=c_2$. Put in (i): $5c_2=0\Rightarrow c_2=0\Rightarrow c_1=0$. (iii) also holds.</div>
+<div class="step"><div class="box answer">Only the trivial solution exists ⇒ the vectors are linearly independent. (Quick check: they are not scalar multiples, since 4/1 ≠ −2/2.)</div></div></div>
+</section>
+
+<!-- ================= 1.6 ================= -->
+<section class="topic" id="u1-convex">
+<h2>1.6 Convex Sets <span class="tag med">5 marks (proof)</span></h2>
+<div class="box formula"><span class="t">Definitions</span>
+<b>Convex combination</b> of $X_1,X_2$: $X=\lambda X_1+(1-\lambda)X_2$, $0\le\lambda\le1$ (all points of the segment $X_1X_2$).<br>
+<b>Convex set</b>: a set $S$ such that for every $X_1,X_2\in S$, the whole segment joining them lies in $S$.<br>
+<b>Extreme point</b>: a point of $S$ that is not a convex combination of two other distinct points of $S$ (a "corner").<br>
+<b>Convex polyhedron</b>: convex set with finitely many extreme points (2015 EVEN MCQ: an $n$-dimensional convex polyhedron with exactly $n+1$ vertices is called a <i>simplex</i>).</div>
+<p><b>Examples:</b> convex — a disc, a triangle, a line segment, a half-plane, the feasible region of any LPP. Non-convex — a ring (annulus), a crescent, a star, the set $\{(x,y):xy\ge1\}$ in all quadrants, two separate discs.</p>
+<svg viewBox="0 0 520 120" style="max-width:520px;display:block;margin:auto" class="fig"><g fill="rgba(59,91,219,.25)" stroke="currentColor"><polygon points="20,100 80,20 140,100"/><ellipse cx="220" cy="60" rx="45" ry="35"/></g><g fill="rgba(224,49,49,.2)" stroke="currentColor"><path d="M330,100 L360,20 L380,70 L420,20 L440,100 Z"/><circle cx="490" cy="60" r="28"/><circle cx="490" cy="60" r="12" fill="var(--panel)"/></g><text x="80" y="115" font-size="12" text-anchor="middle" fill="currentColor">convex</text><text x="220" y="115" font-size="12" text-anchor="middle" fill="currentColor">convex</text><text x="385" y="115" font-size="12" text-anchor="middle" fill="currentColor">not convex</text><text x="490" y="115" font-size="12" text-anchor="middle" fill="currentColor">not convex</text><line x1="345" y1="45" x2="410" y2="45" stroke="#e03131" stroke-dasharray="4 3"/></svg>
+<h3>Theorem (PYQ 2022-23 Q2): The intersection of two convex sets is convex.</h3>
+<div class="steps">
+<div class="step"><b>Given:</b> $S_1,S_2$ convex. Let $S=S_1\cap S_2$. <b>To prove:</b> $S$ convex. (If $S$ is empty or a single point it is trivially convex.)</div>
+<div class="step">Take any $X_1,X_2\in S$. Then $X_1,X_2\in S_1$ and $X_1,X_2\in S_2$.</div>
+<div class="step">Let $X=\lambda X_1+(1-\lambda)X_2$, $0\le\lambda\le1$. Since $S_1$ is convex, $X\in S_1$. Since $S_2$ is convex, $X\in S_2$.</div>
+<div class="step">Hence $X\in S_1\cap S_2=S$. As $X_1,X_2,\lambda$ were arbitrary, $S$ is convex. ∎ <br><i>(The same argument works for any number of convex sets — this is why the LPP feasible region, an intersection of half-planes, is convex.)</i></div></div>
+<details><summary>Related proof: a half-space $\{X: aX\le b\}$ is convex</summary><p>If $aX_1\le b$ and $aX_2\le b$, then $a(\lambda X_1+(1-\lambda)X_2)=\lambda aX_1+(1-\lambda)aX_2\le\lambda b+(1-\lambda)b=b$. ∎</p></details>
+</section>
+
+<!-- ================= 1.7 ================= -->
+<section class="topic" id="u1-simplex">
+<h2>1.7 Simplex Method <span class="tag hot">15 marks · very frequent</span></h2>
+<div class="box obj"><span class="t">Learning objectives</span>Build the initial tableau, choose entering/leaving variables, pivot, test optimality, and read the answer (incl. alternate optima / unbounded / degeneracy).</div>
+<h3>Concept</h3>
+<p>Simplex (G. B. Dantzig, 1947) moves from one BFS (corner) to an <b>adjacent better</b> BFS until no improvement is possible. It works for any number of variables (2023-24 MCQ: LPP with four variables → Simplex).</p>
+<div class="box formula"><span class="t">Key formulas (maximisation)</span>
+$$Z_j=\sum_i C_{B_i}\,a_{ij},\qquad \Delta_j = C_j - Z_j$$
+<b>Optimality:</b> all $C_j-Z_j\le0$ ⇒ optimal. <b>Entering variable:</b> most positive $C_j-Z_j$ (key column). <b>Leaving variable:</b> minimum ratio $\theta=\min\{X_{B_i}/a_{ik}: a_{ik}&gt;0\}$ (key row). <b>Pivot</b> = key element.<br>
+New key row = old key row ÷ pivot. Other rows: new = old − (element in key column) × new key row.</div>
+<p>For <b>minimisation</b>: either maximise $Z'=-Z$, or use the rule "optimal when all $C_j-Z_j\ge0$; enter the most negative". This site uses <b>Max(−Z)</b>, the standard MAKAUT/organizer style.</p>
+<h3>Procedure</h3>
+<ol><li>Ensure all $b_i\ge0$ (multiply a row by −1 if needed, flipping the inequality).</li><li>Add slack $s_i$ to each $\le$ constraint (cost 0). (For $\ge$ / $=$ constraints use Big-M — 1.8.)</li><li>Initial tableau: slacks are basic. Compute $Z_j$, $C_j-Z_j$.</li><li>Pick entering column, ratio test → leaving row, pivot.</li><li>Repeat until optimality condition holds. Read basic variables from $X_B$; non-basic = 0.</li></ol>
+<h3>Worked example — PYQ 2024-25 Q9 / 2025-26 Q9 (15 marks)</h3>
+<p>Maximise $Z=60x_1+50x_2$ s.t. $x_1+2x_2\le40$, $3x_1+2x_2\le60$, $x_1,x_2\ge0$.</p>
+<div class="steps">
+<div class="step"><b>Standard form:</b> $x_1+2x_2+s_1=40$, $3x_1+2x_2+s_2=60$; Max $Z=60x_1+50x_2+0s_1+0s_2$.</div>
+<div class="step"><b>Tableau 0</b> (initial BFS $s_1=40,s_2=60$, Z = 0)
+<div class="tbl-wrap"><table class="mat"><tr><th colspan="3">$C_j$ →</th><th>60</th><th>50</th><th>0</th><th>0</th><th rowspan="2">Ratio</th></tr>
+<tr><th>$C_B$</th><th>Basis</th><th>$X_B$</th><th>$x_1$</th><th>$x_2$</th><th>$s_1$</th><th>$s_2$</th></tr>
+<tr><td>0</td><td>$s_1$</td><td>40</td><td class="enter">1</td><td>2</td><td>1</td><td>0</td><td>40/1 = 40</td></tr>
+<tr><td>0</td><td>$s_2$</td><td class="leave">60</td><td class="pivot">3</td><td class="leave">2</td><td class="leave">0</td><td class="leave">1</td><td class="hl">60/3 = 20 ←</td></tr>
+<tr><th colspan="3">$Z_j$</th><td>0</td><td>0</td><td>0</td><td>0</td><td></td></tr>
+<tr><th colspan="3">$C_j-Z_j$</th><td class="hl">60 ↑</td><td>50</td><td>0</td><td>0</td><td></td></tr></table></div>
+Most positive $C_j-Z_j=60$ ⇒ $x_1$ enters. Min ratio 20 ⇒ $s_2$ leaves. Pivot = 3.</div>
+<div class="step"><b>Tableau 1.</b> $R_2 \leftarrow R_2/3$; $R_1\leftarrow R_1 - 1\times R_2^{new}$.
+<div class="tbl-wrap"><table class="mat"><tr><th>$C_B$</th><th>Basis</th><th>$X_B$</th><th>$x_1$</th><th>$x_2$</th><th>$s_1$</th><th>$s_2$</th><th>Ratio</th></tr>
+<tr><td>0</td><td>$s_1$</td><td class="leave">20</td><td class="leave">0</td><td class="pivot">4/3</td><td class="leave">1</td><td class="leave">−1/3</td><td class="hl">20 ÷ 4/3 = 15 ←</td></tr>
+<tr><td>60</td><td>$x_1$</td><td>20</td><td>1</td><td class="enter">2/3</td><td>0</td><td>1/3</td><td>20 ÷ 2/3 = 30</td></tr>
+<tr><th colspan="3">$Z_j$ (Z = 1200)</th><td>60</td><td>40</td><td>0</td><td>20</td><td></td></tr>
+<tr><th colspan="3">$C_j-Z_j$</th><td>0</td><td class="hl">10 ↑</td><td>0</td><td>−20</td><td></td></tr></table></div>
+$x_2$ enters, $s_1$ leaves, pivot 4/3.</div>
+<div class="step"><b>Tableau 2.</b> $R_1\leftarrow R_1\times\frac34$; $R_2\leftarrow R_2-\frac23R_1^{new}$.
+<div class="tbl-wrap"><table class="mat"><tr><th>$C_B$</th><th>Basis</th><th>$X_B$</th><th>$x_1$</th><th>$x_2$</th><th>$s_1$</th><th>$s_2$</th></tr>
+<tr><td>50</td><td>$x_2$</td><td>15</td><td>0</td><td>1</td><td>3/4</td><td>−1/4</td></tr>
+<tr><td>60</td><td>$x_1$</td><td>10</td><td>1</td><td>0</td><td>−1/2</td><td>1/2</td></tr>
+<tr><th colspan="3">$Z_j$ (Z = 1350)</th><td>60</td><td>50</td><td>15/2</td><td>35/2</td></tr>
+<tr><th colspan="3">$C_j-Z_j$</th><td>0</td><td>0</td><td>−15/2</td><td>−35/2</td></tr></table></div>
+All $C_j-Z_j\le0$ ⇒ optimal.</div>
+<div class="step"><div class="box answer">$x_1=10,\ x_2=15,\ Z_{max}=60(10)+50(15)=1350$.</div><b>Verify:</b> $10+30=40$ ✓, $30+30=60$ ✓ (both constraints binding). Non-basic $C_j-Z_j$ are strictly negative ⇒ unique optimum. Shadow prices: $s_1\to 7.5$, $s_2\to17.5$ (these are the dual values — 1.9).</div>
+</div>
+<h3>Reading special situations from the tableau</h3>
+<ul><li><b>Alternate optima:</b> at optimum some <i>non-basic</i> variable has $C_j-Z_j=0$.</li><li><b>Unbounded:</b> entering column has no positive entry (no ratio).</li><li><b>Degeneracy:</b> tie in minimum ratio ⇒ some basic variable becomes 0 (may cycle; break ties arbitrarily / by lowest index).</li><li><b>Infeasible:</b> (Big-M) an artificial variable stays basic at a positive level in the optimal tableau.</li></ul>
+<div class="box warn"><span class="t">Common mistakes</span>Taking ratios with zero/negative entries · forgetting to update $C_B$ for the new basic variable · stopping when a $C_j-Z_j$ is still positive · reporting slack values as the answer.</div>
+</section>
+
+<!-- ================= 1.8 ================= -->
+<section class="topic" id="u1-bigm">
+<h2>1.8 Charnes' Big-M Method <span class="tag hot">15 marks</span></h2>
+<div class="box obj"><span class="t">Learning objectives</span>Handle ≥ and = constraints using surplus + artificial variables with penalty M.</div>
+<h3>Concept</h3>
+<p>For a $\ge$ constraint we subtract a <b>surplus</b> $s_i$; but $-s_i$ cannot start as a basic variable (it would be negative). So we add an <b>artificial variable</b> $A_i\ge0$ to get a starting BFS. To force $A_i$ out, we give it a huge penalty: coefficient $-M$ in a Max objective ($+M$ in Min), where $M$ is a very large positive number.</p>
+<div class="box formula"><span class="t">Conversion rules</span>
+$\le$ : $+s_i$ (slack, cost 0) · $\ge$ : $-s_i+A_i$ · $=$ : $+A_i$.<br>
+Max problem: $A_i$ cost $-M$. Min problem converted to Max$(-Z)$: $A_i$ cost $-M$.<br>
+Compare $C_j-Z_j$ like $(aM+b)$: first by the coefficient of $M$, then by the constant.</div>
+<h3>Worked example — PYQ 2024-25 Q10 / 2025-26 Q10 (15 marks)</h3>
+<p>Minimise $Z=4x_1+8x_2+3x_3$ s.t. $x_1+x_2\ge2$, $2x_1+x_3\ge5$, $x_i\ge0$.</p>
+<div class="steps">
+<div class="step"><b>Convert:</b> Max $Z'=-Z=-4x_1-8x_2-3x_3+0s_1+0s_2-MA_1-MA_2$<br>
+$x_1+x_2-s_1+A_1=2$, $\ 2x_1+x_3-s_2+A_2=5$. Initial basis $A_1=2,A_2=5$.</div>
+<div class="step"><b>Tableau 0</b>
+<div class="tbl-wrap"><table class="mat"><tr><th colspan="3">$C_j$</th><th>−4</th><th>−8</th><th>−3</th><th>0</th><th>0</th><th>−M</th><th>−M</th><th rowspan="2">Ratio</th></tr>
+<tr><th>$C_B$</th><th>Basis</th><th>$X_B$</th><th>$x_1$</th><th>$x_2$</th><th>$x_3$</th><th>$s_1$</th><th>$s_2$</th><th>$A_1$</th><th>$A_2$</th></tr>
+<tr><td>−M</td><td>$A_1$</td><td>2</td><td class="pivot">1</td><td>1</td><td>0</td><td>−1</td><td>0</td><td>1</td><td>0</td><td class="hl">2 ←</td></tr>
+<tr><td>−M</td><td>$A_2$</td><td>5</td><td class="enter">2</td><td>0</td><td>1</td><td>0</td><td>−1</td><td>0</td><td>1</td><td>5/2</td></tr>
+<tr><th colspan="3">$Z_j$</th><td>−3M</td><td>−M</td><td>−M</td><td>M</td><td>M</td><td>−M</td><td>−M</td><td></td></tr>
+<tr><th colspan="3">$C_j-Z_j$</th><td class="hl">3M−4 ↑</td><td>M−8</td><td>M−3</td><td>−M</td><td>−M</td><td>0</td><td>0</td><td></td></tr></table></div>
+$x_1$ enters (largest M-coefficient 3), $A_1$ leaves.</div>
+<div class="step"><b>Tableau 1</b> ($A_1$ column can be dropped once it leaves)
+<div class="tbl-wrap"><table class="mat"><tr><th>$C_B$</th><th>Basis</th><th>$X_B$</th><th>$x_1$</th><th>$x_2$</th><th>$x_3$</th><th>$s_1$</th><th>$s_2$</th><th>$A_2$</th><th>Ratio</th></tr>
+<tr><td>−4</td><td>$x_1$</td><td>2</td><td>1</td><td>1</td><td>0</td><td>−1</td><td>0</td><td>0</td><td>–</td></tr>
+<tr><td>−M</td><td>$A_2$</td><td>1</td><td>0</td><td>−2</td><td>1</td><td class="pivot">2</td><td>−1</td><td>1</td><td class="hl">1/2 ←</td></tr>
+<tr><th colspan="3">$Z_j$</th><td>−4</td><td>2M−4</td><td>−M</td><td>−2M+4</td><td>M</td><td>−M</td><td></td></tr>
+<tr><th colspan="3">$C_j-Z_j$</th><td>0</td><td>−2M−4</td><td>M−3</td><td class="hl">2M−4 ↑</td><td>−M</td><td>0</td><td></td></tr></table></div>
+$s_1$ enters (2M − 4 &gt; M − 3 for large M), $A_2$ leaves; pivot 2.</div>
+<div class="step"><b>Tableau 2</b>
+<div class="tbl-wrap"><table class="mat"><tr><th>$C_B$</th><th>Basis</th><th>$X_B$</th><th>$x_1$</th><th>$x_2$</th><th>$x_3$</th><th>$s_1$</th><th>$s_2$</th></tr>
+<tr><td>−4</td><td>$x_1$</td><td>5/2</td><td>1</td><td>0</td><td>1/2</td><td>0</td><td>−1/2</td></tr>
+<tr><td>0</td><td>$s_1$</td><td>1/2</td><td>0</td><td>−1</td><td>1/2</td><td>1</td><td>−1/2</td></tr>
+<tr><th colspan="3">$Z_j$</th><td>−4</td><td>0</td><td>−2</td><td>0</td><td>2</td></tr>
+<tr><th colspan="3">$C_j-Z_j$</th><td>0</td><td>−8</td><td>−1</td><td>0</td><td>−2</td></tr></table></div>
+All $C_j-Z_j\le0$, no artificial in basis ⇒ optimal.</div>
+<div class="step"><div class="box answer">$x_1=5/2,\ x_2=0,\ x_3=0$; $Z'_{max}=-10$ ⇒ $Z_{min}=10$.</div><b>Verify:</b> $x_1+x_2=2.5\ge2$ ✓ (surplus $s_1=0.5$), $2x_1+x_3=5$ ✓, $Z=4(2.5)=10$. Try another feasible point, e.g. $x_1=2,x_3=1$: $Z=11&gt;10$ ✓.</div>
+</div>
+<h3>Second PYQ — 2022-23 Q9(b): unbounded case</h3>
+<p>Min $z=-3x_1+2x_2$ s.t. $x_1-4x_2\le-14$, $-3x_1+2x_2\le6$.</p>
+<details class="ans"><summary>Show solution outline</summary>
+<p>RHS negative ⇒ multiply by −1: $-x_1+4x_2\ge14$. Max $z'=3x_1-2x_2$: $-x_1+4x_2-s_1+A_1=14$, $-3x_1+2x_2+s_2=6$.</p>
+<p>Iter 1: $x_2$ enters (C−Z = 4M−2), ratios $14/4=3.5$, $6/2=3$ ⇒ $s_2$ leaves. Iter 2: $x_1$ enters (5M), only ratio $2/5$ ⇒ $A_1$ leaves. Tableau: $x_1=2/5$, $x_2=18/5$; now $C_j-Z_j$ for $s_2$ is $+1$ but its column $(-2/5,-1/10)$ has no positive entry.</p>
+<div class="box answer">No leaving variable ⇒ the problem has an <b>unbounded solution</b> ($z\to-\infty$). Graphically: increasing $x_1$ along $-x_1+4x_2=14$ keeps feasibility and lowers $z$ without limit.</div></details>
+<div class="box warn"><span class="t">Common mistakes</span>Giving artificials $+M$ in a Max problem · forgetting surplus has coefficient −1 · comparing $C_j-Z_j$ by the constant before the M part · declaring optimal while an artificial is still basic (that means infeasible if it's positive).</div>
+</section>
+
+<!-- ================= 1.9 ================= -->
+<section class="topic" id="u1-dual">
+<h2>1.9 Duality Theory <span class="tag med">1–7 marks</span></h2>
+<div class="box obj"><span class="t">Learning objectives</span>Write the dual of any LPP, prove "dual of dual is primal", and read dual values from the final simplex tableau.</div>
+<h3>Concept</h3>
+<p>Every LPP (the <b>primal</b>) has a partner LPP (the <b>dual</b>). If the primal decides "how much to produce", the dual decides "what each resource is worth" (shadow prices). Both have the same optimal value.</p>
+<div class="box formula"><span class="t">Symmetric form</span>
+$$\text{Primal: } \max Z=C^TX,\ AX\le b,\ X\ge0 \qquad\Longleftrightarrow\qquad \text{Dual: } \min W=b^TY,\ A^TY\ge C,\ Y\ge0$$
+Rules: max ↔ min · RHS ↔ objective coefficients · $A$ ↔ $A^T$ · number of dual <b>constraints</b> = number of primal <b>variables</b>; number of dual variables = number of primal constraints (2022-23 MCQ: primal with 2 constraints and 3 variables ⇒ dual has <b>3 constraints</b>).<br>
+A primal "=" constraint ⇒ unrestricted dual variable; an unrestricted primal variable ⇒ "=" dual constraint. For Max, first make all constraints $\le$ (multiply $\ge$ by −1).</div>
+<h3>Worked example</h3>
+<p>Primal (PYQ 2024-25 Q9): Max $Z=60x_1+50x_2$, $x_1+2x_2\le40$, $3x_1+2x_2\le60$.</p>
+<p>Dual: Min $W=40y_1+60y_2$ s.t. $y_1+3y_2\ge60$, $2y_1+2y_2\ge50$, $y_1,y_2\ge0$.</p>
+<p>From the optimal primal tableau (1.7), $Z_j$ under $s_1,s_2$ = $15/2, 35/2$ ⇒ $y_1=7.5$, $y_2=17.5$; $W=300+1050=1350=Z_{max}$ ✓ (Check: $7.5+52.5=60$ ✓, $15+35=50$ ✓.)</p>
+<h3>Theorem (PYQ 2022-23 Q9a, 7 marks): The dual of the dual is the primal.</h3>
+<div class="steps">
+<div class="step"><b>Primal (P):</b> Max $Z=C^TX$ s.t. $AX\le b$, $X\ge0$. <b>Dual (D):</b> Min $W=b^TY$ s.t. $A^TY\ge C$, $Y\ge0$.</div>
+<div class="step">Write (D) in primal (max, ≤) form: Max $W'=-b^TY$ s.t. $-A^TY\le -C$, $Y\ge0$.</div>
+<div class="step">Apply the dual rule to this max problem (objective coefficients $-b$, matrix $-A^T$, RHS $-C$): its dual is Min $Z'=-C^TX$ s.t. $(-A^T)^TX\ge -b$, i.e. $-AX\ge-b$, $X\ge0$.</div>
+<div class="step">Multiply by −1: $AX\le b$, and Min $(-C^TX)$ = Max $C^TX$. This is exactly (P). ∎</div></div>
+<h3>Duality theorems (statements)</h3>
+<ul><li><b>Weak duality:</b> for any feasible $X$ (max primal) and $Y$ (dual), $C^TX\le b^TY$.</li><li><b>Strong / fundamental duality:</b> if either has a finite optimum, so does the other and $Z_{max}=W_{min}$.</li><li>If the primal is unbounded, the dual is infeasible.</li><li><b>Complementary slackness:</b> if a primal constraint is slack at optimum, its dual variable is 0 (and vice versa).</li></ul>
+</section>
+
+<!-- ================= 1.10 ================= -->
+<section class="topic" id="u1-trans">
+<h2>1.10 Transportation Problem <span class="tag hot">8–15 marks · every year</span></h2>
+<div class="box obj"><span class="t">Learning objectives</span>Formulate a TP, balance it, find an IBFS by NWCM / LCM / VAM, test and improve with MODI (u-v), handle degeneracy and detect alternate optima.</div>
+<h3>Concept</h3>
+<p>Ship goods from $m$ sources (supply $a_i$) to $n$ destinations (demand $b_j$) at unit cost $c_{ij}$ so that total cost is minimum. It is a special LPP with a simple structure, so it has its own fast algorithm.</p>
+<div class="box formula"><span class="t">Model</span>
+$$\min Z=\sum_{i=1}^{m}\sum_{j=1}^{n}c_{ij}x_{ij}\quad\text{s.t.}\quad \sum_j x_{ij}=a_i,\ \ \sum_i x_{ij}=b_j,\ \ x_{ij}\ge0$$
+<b>Balanced</b> if $\sum a_i=\sum b_j$ (2023-24 MCQ). If not, add a <b>dummy</b> row/column with zero cost for the difference.<br>
+A non-degenerate BFS has exactly $m+n-1$ allocations (occupied cells) in independent positions (no closed loop).<br>
+<b>MODI:</b> for occupied cells $u_i+v_j=c_{ij}$ (set one $u_i=0$); for empty cells $d_{ij}=c_{ij}-(u_i+v_j)$. All $d_{ij}\ge0$ ⇒ optimal; some $d_{ij}=0$ ⇒ alternate optimum exists.</div>
+<h3>IBFS methods</h3>
+<ul><li><b>North-West Corner (NWCM):</b> start at top-left cell (2024-25 MCQ), allocate $\min(a_i,b_j)$, move right/down. Ignores cost ⇒ usually poor.</li><li><b>Least Cost / Matrix Minima (LCM):</b> allocate repeatedly to the cheapest available cell.</li><li><b>Vogel's Approximation (VAM):</b> penalty of each row/column = <i>second smallest − smallest</i> cost (2023-24 MCQ); pick the largest penalty, allocate to its cheapest cell. Usually near-optimal.</li></ul>
+<h3>Worked example — PYQ 2024-25 Q11 / 2025-26 Q11 (15 marks)</h3>
+<div class="tbl-wrap"><table class="mat"><tr><th></th><th>D1</th><th>D2</th><th>D3</th><th>Supply</th></tr><tr><th>S1</th><td>10</td><td>7</td><td>8</td><td>45</td></tr><tr><th>S2</th><td>15</td><td>12</td><td>9</td><td>15</td></tr><tr><th>S3</th><td>7</td><td>8</td><td>12</td><td>40</td></tr><tr><th>Demand</th><td>25</td><td>55</td><td>20</td><td>100 = 100 ✓ balanced</td></tr></table></div>
+<div class="steps">
+<div class="step"><b>VAM iteration 1.</b> Row penalties: S1 (7,8)→1, S2 (9,12)→3, S3 (7,8)→1. Column penalties: D1 (7,10)→3, D2 (7,8)→1, D3 (8,9)→1. Max penalty 3 (tie S2, D1). Break the tie by the cheaper cell: D1's minimum is 7 at (S3,D1) vs S2's 9 ⇒ choose D1. Allocate $\min(40,25)=25$ to <b>(S3,D1)</b>; D1 satisfied, S3 left 15.</div>
+<div class="step"><b>Iteration 2</b> (D1 deleted). Rows: S1 (7,8)→1, S2 (9,12)→3, S3 (8,12)→4. Columns: D2 (7,8,12)→1, D3 (8,9,12)→1. Max 4 at S3 ⇒ cheapest cell (S3,D2)=8: allocate $\min(15,55)=15$. S3 exhausted, D2 left 40.</div>
+<div class="step"><b>Iteration 3</b> (S3 deleted). Rows: S1 (7,8)→1, S2 (9,12)→3. Columns: D2 (7,12)→5, D3 (8,9)→1. Max 5 at D2 ⇒ (S1,D2)=7: allocate $\min(45,40)=40$. D2 done, S1 left 5.</div>
+<div class="step"><b>Remaining</b> only D3 (need 20): (S1,D3)=5, (S2,D3)=15.
+<div class="tbl-wrap"><table class="mat"><tr><th></th><th>D1</th><th>D2</th><th>D3</th><th>Supply</th></tr>
+<tr><th>S1</th><td>10</td><td class="alloc">40 <small>@7</small></td><td class="alloc">5 <small>@8</small></td><td>45</td></tr>
+<tr><th>S2</th><td>15</td><td>12</td><td class="alloc">15 <small>@9</small></td><td>15</td></tr>
+<tr><th>S3</th><td class="alloc">25 <small>@7</small></td><td class="alloc">15 <small>@8</small></td><td>12</td><td>40</td></tr>
+<tr><th>Demand</th><td>25</td><td>55</td><td>20</td><td></td></tr></table></div>
+Allocations = 5 = m+n−1 ⇒ non-degenerate. Cost = 40·7+5·8+15·9+25·7+15·8 = 280+40+135+175+120 = <b>750</b>.</div>
+<div class="step"><b>MODI test.</b> Put $u_1=0$. Occupied cells: (1,2): $v_2=7$; (1,3): $v_3=8$; (2,3): $u_2=9-8=1$; (3,2): $u_3=8-7=1$; (3,1): $v_1=7-1=6$.<br>
+Empty cells: $d_{11}=10-(0+6)=4$, $d_{21}=15-(1+6)=8$, $d_{22}=12-(1+7)=4$, $d_{33}=12-(1+8)=3$.
+<div class="tbl-wrap"><table class="mat"><tr><th></th><th>$v_1=6$</th><th>$v_2=7$</th><th>$v_3=8$</th></tr><tr><th>$u_1=0$</th><td class="muted">d=4</td><td class="alloc">40</td><td class="alloc">5</td></tr><tr><th>$u_2=1$</th><td class="muted">d=8</td><td class="muted">d=4</td><td class="alloc">15</td></tr><tr><th>$u_3=1$</th><td class="alloc">25</td><td class="alloc">15</td><td class="muted">d=3</td></tr></table></div></div>
+<div class="step"><div class="box answer">All $d_{ij}&gt;0$ ⇒ the VAM solution is optimal and unique. S1→D2: 40, S1→D3: 5, S2→D3: 15, S3→D1: 25, S3→D2: 15. Minimum cost = Rs 750.</div></div>
+</div>
+<h3>Same data — how MODI improves a weaker start (LCM)</h3>
+<details><summary>Show NWCM (970) and LCM (765) + one MODI iteration → 750</summary>
+<p><b>NWCM:</b> (1,1)=25, (1,2)=20, (2,2)=15, (3,2)=20, (3,3)=20 ⇒ cost 250+140+180+160+240 = 970.</p>
+<p><b>LCM:</b> cheapest 7: (1,2)=45, (3,1)=25; next 8: (3,2)=10; next 9: (2,3)=15; last (3,3)=5 ⇒ cost 315+175+80+135+60 = 765.</p>
+<p><b>MODI on LCM:</b> $u_1=0$; $v_2=7$; $u_3=1$; $v_1=6$; $v_3=11$; $u_2=-2$. $d_{11}=4,\ d_{13}=8-11=-3,\ d_{21}=11,\ d_{22}=7$. Most negative $d_{13}=-3$ ⇒ (1,3) enters.</p>
+<p>Closed loop: (1,3)+ → (1,2)− → (3,2)+ → (3,3)−. $\theta=\min(45,5)=5$. New: (1,2)=40, (1,3)=5, (3,2)=15, (3,3) leaves. Cost = 765 − 3×5 = <b>750</b> ✓ — now all $d_{ij}&gt;0$ (as in VAM).</p></details>
+<h3>Degeneracy</h3>
+<p>If allocations &lt; $m+n-1$ (a single allocation satisfies a row <i>and</i> a column together), place an infinitesimal $\varepsilon$ in an empty, independent (no-loop) cell — preferably a low-cost one — and treat it as occupied when computing $u,v$. Example: PYQ 2022-23 Q10(a) VAM gives 4 cells for $m+n-1=5$; $\varepsilon$ at (3,3) makes all $d_{ij}&gt;0$ ⇒ optimal cost 750 (see <a href="pyq.html#y2223-q10a">solution</a>).</p>
+<h3>Unbalanced &amp; maximisation</h3>
+<p>Unbalanced: add dummy source/destination with 0 cost (PYQ 2022-23 Q7b: supply 160 &lt; demand 175 ⇒ dummy row of 15). Maximisation (profit TP): subtract every entry from the largest entry (or negate) and minimise.</p>
+<div class="box warn"><span class="t">Common mistakes</span>Penalty = difference of the two <i>smallest</i> (not smallest and largest) · forgetting to check balance · wrong loop (corners must be occupied cells, turns at right angles) · not checking $m+n-1$.</div>
+</section>
+
+<!-- ================= 1.11 ================= -->
+<section class="topic" id="u1-assign">
+<h2>1.11 Assignment Problem (Hungarian Method) <span class="tag hot">5–15 marks · every year</span></h2>
+<div class="box obj"><span class="t">Learning objectives</span>Solve n×n assignment problems (min / max / unbalanced / prohibited) by the Hungarian method.</div>
+<h3>Concept</h3>
+<p>Assign $n$ jobs to $n$ persons/machines, one each, to minimise total cost/time. It is a <b>special case of the transportation problem</b> (2024-25 MCQ) with all supplies and demands = 1, and its matrix is always <b>square</b> (2024-25 MCQ). Hungarian method: H. W. Kuhn, 1955.</p>
+<div class="box formula"><span class="t">Model</span>$\min Z=\sum_i\sum_j c_{ij}x_{ij}$, $\sum_j x_{ij}=1$, $\sum_i x_{ij}=1$, $x_{ij}\in\{0,1\}$.<br><b>Key fact:</b> subtracting a constant from a whole row or column does not change the optimal assignment.</div>
+<h3>Hungarian procedure</h3>
+<ol><li>Square the matrix (add dummy row/column of 0s if unbalanced).</li><li><b>Row reduction:</b> subtract each row's minimum from that row.</li><li><b>Column reduction:</b> subtract each column's minimum.</li><li><b>Assign:</b> find a row/column with a single unmarked zero, box it, cross other zeros in its column/row; repeat.</li><li>If $n$ boxed zeros ⇒ optimal. Otherwise draw the <b>minimum number of lines</b> covering all zeros (tick rows without assignment → tick columns having zeros in ticked rows → tick rows having assignments in ticked columns; lines through unticked rows and ticked columns).</li><li>Let $k$ = smallest uncovered element: subtract $k$ from uncovered elements, add $k$ at line intersections. Go to step 4.</li></ol>
+<h3>Worked example — PYQ 2023-24 Q10 (15 marks)</h3>
+<div class="tbl-wrap"><table class="mat"><tr><th>Machine \ Men</th><th>A</th><th>B</th><th>C</th><th>D</th></tr><tr><th>M1</th><td>18</td><td>26</td><td>17</td><td>11</td></tr><tr><th>M2</th><td>13</td><td>28</td><td>14</td><td>26</td></tr><tr><th>M3</th><td>38</td><td>19</td><td>18</td><td>15</td></tr><tr><th>M4</th><td>19</td><td>26</td><td>24</td><td>10</td></tr></table></div>
+<div class="steps">
+<div class="step"><b>Row reduction</b> (row minima 11, 13, 15, 10):
+<table class="mat"><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr><tr><th>M1</th><td>7</td><td>15</td><td>6</td><td class="zero">0</td></tr><tr><th>M2</th><td class="zero">0</td><td>15</td><td>1</td><td>13</td></tr><tr><th>M3</th><td>23</td><td>4</td><td>3</td><td class="zero">0</td></tr><tr><th>M4</th><td>9</td><td>16</td><td>14</td><td class="zero">0</td></tr></table></div>
+<div class="step"><b>Column reduction</b> (column minima 0, 4, 1, 0):
+<table class="mat"><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr><tr><th>M1</th><td>7</td><td>11</td><td>5</td><td class="zero">0</td></tr><tr><th>M2</th><td class="zero">0</td><td>11</td><td class="zero">0</td><td>13</td></tr><tr><th>M3</th><td>23</td><td class="zero">0</td><td>2</td><td class="zero">0</td></tr><tr><th>M4</th><td>9</td><td>12</td><td>13</td><td class="zero">0</td></tr></table></div>
+<div class="step"><b>Try to assign.</b> M1 has a single zero (D) → box it; cross the other zeros in column D. M4 now has no zero left. M2: zeros at A and C; M3: zero at B → box. Then M2 → A (or C). Only <b>3 assignments</b> &lt; 4 ⇒ not optimal.</div>
+<div class="step"><b>Cover zeros with minimum lines:</b> column D, row M2, row M3 (3 lines).
+<table class="mat"><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr><tr><th>M1</th><td>7</td><td>11</td><td class="hl">5</td><td class="line">0</td></tr><tr><th>M2</th><td class="line">0</td><td class="line">11</td><td class="line">0</td><td class="line2">13</td></tr><tr><th>M3</th><td class="line">23</td><td class="line">0</td><td class="line">2</td><td class="line2">0</td></tr><tr><th>M4</th><td>9</td><td>12</td><td>13</td><td class="line">0</td></tr></table>
+Smallest uncovered element $k=5$.</div>
+<div class="step"><b>Adjust:</b> subtract 5 from uncovered cells, add 5 at intersections (M2,D) and (M3,D):
+<table class="mat"><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr><tr><th>M1</th><td>2</td><td>6</td><td class="zero">0</td><td class="zero">0</td></tr><tr><th>M2</th><td class="zero">0</td><td>11</td><td class="zero">0</td><td>18</td></tr><tr><th>M3</th><td>23</td><td class="zero">0</td><td>2</td><td>5</td></tr><tr><th>M4</th><td>4</td><td>7</td><td>8</td><td class="zero">0</td></tr></table></div>
+<div class="step"><b>Assign again:</b> M3 → B (single zero), M4 → D (single zero), then M1 → C (D taken), M2 → A.
+<table class="mat"><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr><tr><th>M1</th><td>2</td><td>6</td><td class="box0">0</td><td class="cross">0</td></tr><tr><th>M2</th><td class="box0">0</td><td>11</td><td class="cross">0</td><td>18</td></tr><tr><th>M3</th><td>23</td><td class="box0">0</td><td>2</td><td>5</td></tr><tr><th>M4</th><td>4</td><td>7</td><td>8</td><td class="box0">0</td></tr></table></div>
+<div class="step"><div class="box answer">M1→C (17), M2→A (13), M3→B (19), M4→D (10). Minimum total cost = 17+13+19+10 = 59.</div><b>Verification:</b> all 24 permutations were checked by computer — 59 is the unique minimum.</div>
+</div>
+<h3>Variations</h3>
+<ul><li><b>Unbalanced</b> (e.g. 4 jobs, 5 men): add a dummy job column of 0s.</li><li><b>Maximisation</b> (profit): subtract every element from the largest element (regret matrix), then minimise.</li><li><b>Prohibited assignment</b>: put a very large cost $M$ (∞) in that cell.</li><li><b>Travelling salesman</b> (supplementary, PYQ 2022-23 Q10b): diagonal = ∞; solve as assignment, then check the result forms a single tour (no sub-tours); if not, try next-best assignments. Result for that PYQ: route A→C→D→E→B→A, cost 12 (see <a href="pyq.html#y2223-q10b">solution</a>).</li></ul>
+<div class="box hint"><span class="t">Exam preparation — PYQ map</span>Hungarian 4×4: 2022-23 Q3, Q7a; 2023-24 Q10; 2024-25 Q8 (= 2022-23 Q7a matrix!) · 5×5: 2022-23 Q11a · TSP: 2022-23 Q10b. Similarities with TP (2022-23 MCQ): both minimise total cost, both are LPPs with row/column sum constraints; assignment = TP with all $a_i=b_j=1$.</div>
+<div class="box warn"><span class="t">Common mistakes</span>Doing column reduction before row reduction is fine, but be consistent · drawing more lines than necessary · adding $k$ to all covered cells (only intersections!) · forgetting dummy row for non-square matrices.</div>
+</section>
+
+</div></main>
+</body>
+</html>

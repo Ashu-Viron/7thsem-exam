@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unit 2 · Network Analysis &amp; Inventory — OR Study Hub</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<script defer src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<script defer src="assets/js/search-index.js"></script>
+<script defer src="assets/js/app.js"></script>
+</head>
+<body>
+<main><div class="content">
+<h1>Unit 2 · Network Analysis &amp; Inventory Control</h1>
+<p class="lead">Syllabus (9 hrs): Shortest path – Floyd · Maximal flow – Ford-Fulkerson · PERT-CPM (cost analysis, crashing; resource allocation excluded) · Inventory: deterministic &amp; probabilistic EOQ models · safety stock · buffer stock.</p>
+<div class="box pyqbox"><span class="t">Why this unit matters</span>A PERT/CPM question has appeared in <b>every</b> paper from 2015 to 2026 (usually a 15-mark PERT-probability problem plus a 5-mark critical-path problem). Floyd and Ford-Fulkerson appeared regularly in 2014–2018 papers; EOQ appears as 1-mark and short numericals.</div>
+<div class="box warn"><span class="t">Syllabus wording</span>The syllabus says "PERT-CPM (Cost Analysis, Crashing, Resource Allocation excluded)". It is ambiguous whether only resource allocation is excluded or all three. Cost analysis &amp; crashing are covered briefly in 2.6 so you are safe either way — confirm with your teacher.</div>
+
+<!-- ================= Floyd ================= -->
+<section class="topic" id="u2-floyd">
+<h2>2.1 Shortest Path — Floyd's Algorithm <span class="tag med">8–15 marks (older papers)</span></h2>
+<div class="box obj"><span class="t">Learning objectives</span>Build the distance matrix, perform the $n$ triple-operation iterations, track the route matrix and read any shortest path.</div>
+<h3>Concept</h3>
+<p>Floyd's (Floyd–Warshall) algorithm finds the shortest distance between <b>every pair</b> of nodes. In iteration $k$ we ask: "is it shorter to go from $i$ to $j$ <i>through node k</i>?" After all $n$ iterations every pair is optimal. Time complexity $O(n^3)$ (WBUT 2014/2015 MCQ). Dijkstra's algorithm, in contrast, gives shortest paths from <i>one</i> source.</p>
+<div class="box formula"><span class="t">Triple operation</span>
+$$d_{ij}^{(k)}=\min\left\{d_{ij}^{(k-1)},\ d_{ik}^{(k-1)}+d_{kj}^{(k-1)}\right\}$$
+Route (sequence) matrix: if the value changes, set $s_{ij}^{(k)}=k$ (node to pass through); else keep $s_{ij}^{(k-1)}$.<br>
+$D_0$: $d_{ij}$ = direct arc length, $\infty$ if no direct arc, 0 on the diagonal. In iteration $k$, row $k$ and column $k$ ("pivot row/column") do not change.</div>
+<h3>Procedure</h3>
+<ol><li>Write $D_0$ and $S_0$ ($s_{ij}=j$).</li><li>For $k=1..n$: for every cell not in row/column $k$, compare $d_{ij}$ with $d_{ik}+d_{kj}$ (sum of the pivot-row and pivot-column entries); replace if smaller and update $S$.</li><li>Read route $i\to j$: if $s_{ij}=j$ go direct; else go via $s_{ij}$ and repeat for each sub-route.</li></ol>
+<h3>Worked example — organizer long Q (WBUT 2010, 2014 E/O, 2017 E/O): shortest path 1 → 5</h3>
+<div class="net" data-net='{"w":480,"h":220,"nodes":[["1",40,110],["2",170,40],["3",170,180],["4",310,110],["5",440,110]],"edges":[["1","2","3","u"],["1","3","10","u"],["2","4","5","u"],["3","4","6","u"],["3","5","15","",-8,-25],["4","5","4","u"]],"cap":"Undirected arcs except 3→5 (one-way)"}'></div>
+<div class="steps">
+<div class="step"><b>$D_0$</b> (∞ = no direct road):
+<table class="mat"><tr><th></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr><tr><th>1</th><td>0</td><td>3</td><td>10</td><td>∞</td><td>∞</td></tr><tr><th>2</th><td>3</td><td>0</td><td>∞</td><td>5</td><td>∞</td></tr><tr><th>3</th><td>10</td><td>∞</td><td>0</td><td>6</td><td>15</td></tr><tr><th>4</th><td>∞</td><td>5</td><td>6</td><td>0</td><td>4</td></tr><tr><th>5</th><td>∞</td><td>∞</td><td>∞</td><td>4</td><td>0</td></tr></table></div>
+<div class="step"><b>k = 1</b> (via node 1): $d_{23}=\min(\infty,3+10)=13$, $d_{32}=13$. Others unchanged.
+<table class="mat"><tr><th></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr><tr><th>1</th><td class="line">0</td><td class="line">3</td><td class="line">10</td><td class="line">∞</td><td class="line">∞</td></tr><tr><th>2</th><td class="line">3</td><td>0</td><td class="hl">13</td><td>5</td><td>∞</td></tr><tr><th>3</th><td class="line">10</td><td class="hl">13</td><td>0</td><td>6</td><td>15</td></tr><tr><th>4</th><td class="line">∞</td><td>5</td><td>6</td><td>0</td><td>4</td></tr><tr><th>5</th><td class="line">∞</td><td>∞</td><td>∞</td><td>4</td><td>0</td></tr></table></div>
+<div class="step"><b>k = 2</b>: $d_{14}=\min(\infty,3+5)=8$, $d_{41}=8$.
+<table class="mat"><tr><th></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr><tr><th>1</th><td>0</td><td class="line">3</td><td>10</td><td class="hl">8</td><td>∞</td></tr><tr><th>2</th><td class="line">3</td><td class="line">0</td><td class="line">13</td><td class="line">5</td><td class="line">∞</td></tr><tr><th>3</th><td>10</td><td class="line">13</td><td>0</td><td>6</td><td>15</td></tr><tr><th>4</th><td class="hl">8</td><td class="line">5</td><td>6</td><td>0</td><td>4</td></tr><tr><th>5</th><td>∞</td><td class="line">∞</td><td>∞</td><td>4</td><td>0</td></tr></table></div>
+<div class="step"><b>k = 3</b>: $d_{15}=\min(\infty,10+15)=25$, $d_{25}=\min(\infty,13+15)=28$ (3→5 is one-way so $d_{51},d_{52}$ stay ∞).
+<table class="mat"><tr><th></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr><tr><th>1</th><td>0</td><td>3</td><td class="line">10</td><td>8</td><td class="hl">25</td></tr><tr><th>2</th><td>3</td><td>0</td><td class="line">13</td><td>5</td><td class="hl">28</td></tr><tr><th>3</th><td class="line">10</td><td class="line">13</td><td class="line">0</td><td class="line">6</td><td class="line">15</td></tr><tr><th>4</th><td>8</td><td>5</td><td class="line">6</td><td>0</td><td>4</td></tr><tr><th>5</th><td>∞</td><td>∞</td><td class="line">∞</td><td>4</td><td>0</td></tr></table></div>
+<div class="step"><b>k = 4</b>: $d_{15}=\min(25,8+4)=12$; $d_{25}=\min(28,5+4)=9$; $d_{23}=\min(13,5+6)=11$; $d_{35}=\min(15,6+4)=10$; $d_{51}=4+8=12$, $d_{52}=9$, $d_{53}=10$, $d_{32}=11$.
+<table class="mat"><tr><th></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr><tr><th>1</th><td>0</td><td>3</td><td>10</td><td class="line">8</td><td class="hl">12</td></tr><tr><th>2</th><td>3</td><td>0</td><td class="hl">11</td><td class="line">5</td><td class="hl">9</td></tr><tr><th>3</th><td>10</td><td class="hl">11</td><td>0</td><td class="line">6</td><td class="hl">10</td></tr><tr><th>4</th><td class="line">8</td><td class="line">5</td><td class="line">6</td><td class="line">0</td><td class="line">4</td></tr><tr><th>5</th><td class="hl">12</td><td class="hl">9</td><td class="hl">10</td><td class="line">4</td><td>0</td></tr></table></div>
+<div class="step"><b>k = 5</b>: no entry improves (e.g. $d_{13}$: $12+10=22&gt;10$). $D_5=D_4$ is final.
+<div class="box answer">Shortest distance 1 → 5 = 12. Route: $s_{15}=4$ (via 4); $s_{14}=2$ (via 2) ⇒ <b>1 → 2 → 4 → 5</b> (3 + 5 + 4 = 12).</div></div>
+</div>
+<details><summary>Another PYQ (WBUT 2018 EVEN): shortest path A → C</summary><p>Edges A–B 1, A–E 4, A–D 5, B–E 3, B–C 6, E–C 7, D–C 2. Floyd gives $d_{AC}=7$ via <b>A→B→C</b> (1+6) or <b>A→D→C</b> (5+2) — two alternative shortest paths.</p></details>
+<div class="box warn"><span class="t">Common mistakes</span>Changing the pivot row/column · forgetting one-way arcs (matrix not symmetric) · reading the route from $D$ instead of $S$.</div>
+</section>
+
+<!-- ================= Max flow ================= -->
+<section class="topic" id="u2-maxflow">
+<h2>2.2 Maximal Flow — Ford-Fulkerson <span class="tag med">8–15 marks (older papers)</span></h2>
+<div class="box obj"><span class="t">Learning objectives</span>Find augmenting paths, update residual capacities, stop correctly, and verify with a minimum cut.</div>
+<h3>Concept</h3>
+<p>A network of pipes/roads has a capacity on each arc. We want the largest flow from source $s$ to sink $t$. Ford-Fulkerson repeatedly finds a path with spare capacity (an <b>augmenting path</b>), pushes as much as possible, and updates <b>residual capacities</b> (forward decreases, backward increases so that flow can later be "undone").</p>
+<div class="box formula"><span class="t">Key facts</span>
+Bottleneck of a path $=\min$ residual capacity on its arcs. After pushing $f$: $c_{ij}\leftarrow c_{ij}-f$, $c_{ji}\leftarrow c_{ji}+f$.<br>
+<b>Max-flow min-cut theorem:</b> maximum flow = minimum total capacity of arcs crossing from the $s$-side to the $t$-side of any cut. Use it to <b>verify</b> your answer.</div>
+<h3>Procedure</h3>
+<ol><li>Find any path $s\to t$ whose every arc has positive residual capacity.</li><li>Bottleneck $f$ = smallest residual capacity on it; add $f$ to total flow.</li><li>Update residuals (forward −f, backward +f).</li><li>Repeat until no augmenting path exists. Exhibit the cut (nodes reachable from $s$) to prove optimality.</li></ol>
+<h3>Worked example — WBUT 2014 E, 2015 E, 2018 O (same network)</h3>
+<div class="net" data-net='{"w":440,"h":280,"nodes":[["1",40,140],["2",210,40],["3",210,140],["4",210,240],["5",400,140]],"edges":[["1","2","20"],["1","3","30"],["1","4","10"],["2","3","40","",-2],["2","5","30"],["3","5","20"],["4","5","20"],["4","3","5","",4,-14],["3","4","10","",4,-14]],"cap":"Arc capacities (3→4: 10, 4→3: 5)"}'></div>
+<div class="steps">
+<div class="step"><b>Path 1:</b> 1→2→5, bottleneck min(20,30) = <b>20</b>. Residual: 1→2 = 0, 2→5 = 10. Flow = 20.</div>
+<div class="step"><b>Path 2:</b> 1→3→5, bottleneck min(30,20) = <b>20</b>. Residual 1→3 = 10, 3→5 = 0. Flow = 40.</div>
+<div class="step"><b>Path 3:</b> 1→4→5, bottleneck min(10,20) = <b>10</b>. Residual 1→4 = 0, 4→5 = 10. Flow = 50.</div>
+<div class="step"><b>Path 4:</b> 1→3→4→5, bottleneck min(10,10,10) = <b>10</b>. Residual 1→3 = 0. Flow = 60.</div>
+<div class="step"><b>Stop:</b> all arcs leaving node 1 (1→2, 1→3, 1→4) are saturated ⇒ no augmenting path.
+<div class="box answer">Maximum flow = 60 units. Check by min-cut {1} | {2,3,4,5}: capacity = 20 + 30 + 10 = 60 ✓.</div>
+<p class="box warn">One organizer solution (WBUT 2014/2015 E) prints 80 — impossible, since the total capacity out of node 1 is only 60. The 2018 ODD solution (60) is correct.</p></div>
+</div>
+<details><summary>More PYQs (organizer) — corrected answers</summary>
+<p><b>WBUT 2016 EVEN Q6(b):</b> arcs O→A 5, O→B 7, O→C 4, A→B 1, A→E 3, B→E 4, B→D 5, C→B 2, C→D 4, D→E 1, D→T 6, E→T 9. Max flow = <b>14</b> (paths O-A-E-T 3, O-B-D-T 5, O-B-E-T 2, O-C-D-T 1, O-A-B-E-T 1, O-C-B-E-T 1, O-C-D-E-T 1). Min-cut {O,A,B,C,D}|{E,T}: 3+4+1+6 = 14 ✓. (Organizer prints 12 — it stops early.)</p>
+<p><b>WBUT 2018 EVEN:</b> arcs 1→2 4, 1→3 1, 1→4 5, 2→5 2, 2→3 5, 3→2 6, 3→5 4, 4→3 1, 4→5 1, 5→4 2. Max flow = <b>7</b>; min-cut {1,4}|{2,3,5}: 4+1+1+1 = 7 ✓. (Organizer prints 4 although its own listed paths sum to 9 — both are wrong.)</p></details>
+</section>
+
+<!-- ================= Network construction ================= -->
+<section class="topic" id="u2-network">
+<h2>2.3 Project Network Construction <span class="tag hot">5 marks</span></h2>
+<div class="box obj"><span class="t">Learning objectives</span>Draw an activity-on-arrow (AOA) network from a precedence table, using dummy activities correctly.</div>
+<h3>Terminology</h3>
+<ul><li><b>Activity</b> – a task consuming time/resources, drawn as an arrow $(i,j)$.</li><li><b>Event</b> – start/finish of activities, drawn as a numbered node.</li><li><b>Dummy activity</b> – dashed arrow, zero time and zero resources (2023-24 MCQ), used only to show a dependency or to keep two activities from having the same start and end nodes.</li><li><b>Predecessor / successor</b> activities; <b>burst</b> and <b>merge</b> events.</li></ul>
+<h3>Rules (Fulkerson's)</h3>
+<ol><li>Each activity is represented by exactly one arrow.</li><li>No two activities may have the same start and end events (use a dummy).</li><li>No loops; no dangling arrows; only one start and one end event.</li><li>Number events so that every arrow goes from a smaller to a larger number (Fulkerson's rule).</li></ol>
+<h3>Worked example — PYQ 2023-24 Q2 (5 marks)</h3>
+<table><tr><th>Activity</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th></tr><tr><th>Predecessor</th><td>–</td><td>–</td><td>A</td><td>A</td><td>B</td><td>C</td><td>D, E</td></tr></table>
+<div class="steps">
+<div class="step">A and B have no predecessor ⇒ both start at event 1: A = 1→2, B = 1→3.</div>
+<div class="step">C and D follow A ⇒ start at node 2: C = 2→4, D = 2→5. E follows B ⇒ E = 3→5 (it merges with D at node 5, since G needs both D and E).</div>
+<div class="step">F follows C: F = 4→6. G follows D and E: G = 5→6. F and G end the project at node 6. No dummy is required.
+<div class="net" data-net='{"w":460,"h":230,"nodes":[["1",40,115],["2",160,50],["3",160,180],["4",300,40],["5",300,170],["6",430,110]],"edges":[["1","2","A"],["1","3","B"],["2","4","C"],["2","5","D"],["3","5","E"],["4","6","F"],["5","6","G"]],"cap":"AOA network for 2023-24 Q2"}'></div></div></div>
+<div class="box hint"><span class="t">When is a dummy needed?</span>If activity X depends on A and B, but Y depends on A only, draw a dummy from end-of-A to the start of X (so X waits for both). Example: 2023-24 Q7 (D needs B and C; E needs only B) uses a dummy from end-of-B to end-of-C.</div>
+</section>
+
+<!-- ================= CPM ================= -->
+<section class="topic" id="u2-cpm">
+<h2>2.4 CPM: Forward/Backward Pass, Floats &amp; Critical Path <span class="tag hot">5–15 marks · every year</span></h2>
+<div class="box obj"><span class="t">Learning objectives</span>Compute earliest/latest event times, activity floats, identify the critical path and project duration.</div>
+<div class="box formula"><span class="t">Formulas</span>
+<b>Forward pass</b> (earliest event time): $E_1=0$, $\ E_j=\max_i\{E_i+t_{ij}\}$.<br>
+<b>Backward pass</b> (latest event time): $L_n=E_n$, $\ L_i=\min_j\{L_j-t_{ij}\}$.<br>
+For activity $(i,j)$: $ES=E_i,\ EF=E_i+t_{ij},\ LF=L_j,\ LS=L_j-t_{ij}$.<br>
+<b>Total float</b> $TF=L_j-E_i-t_{ij}$ (= max time available − duration; 2024-25 MCQ) · <b>Free float</b> $FF=E_j-E_i-t_{ij}$ · <b>Independent float</b> $IF=\max(0,\ E_j-L_i-t_{ij})$.<br>
+<b>Critical activity</b>: $TF=0$, i.e. $E_i=L_i,\ E_j=L_j,\ E_j-E_i=t_{ij}$ (2023-24 MCQ). <b>Critical path</b> = longest path from start to end = chain of critical activities; there can be more than one.</div>
+<h3>Worked example — PYQ 2024-25 Q3 / 2025-26 Q3 (5 marks)</h3>
+<table><tr><th>Job</th><th>1-2</th><th>1-3</th><th>2-3</th><th>2-5</th><th>3-4</th><th>3-6</th><th>4-5</th><th>4-6</th><th>5-6</th><th>6-7</th></tr><tr><th>Days</th><td>15</td><td>15</td><td>3</td><td>5</td><td>8</td><td>12</td><td>1</td><td>14</td><td>3</td><td>14</td></tr></table>
+<div class="steps">
+<div class="step"><b>Forward pass:</b> $E_1=0$; $E_2=15$; $E_3=\max(0+15,\,15+3)=18$; $E_4=18+8=26$; $E_5=\max(15+5,\,26+1)=27$; $E_6=\max(18+12,\,26+14,\,27+3)=40$; $E_7=40+14=54$.</div>
+<div class="step"><b>Backward pass:</b> $L_7=54$; $L_6=40$; $L_5=40-3=37$; $L_4=\min(37-1,\,40-14)=26$; $L_3=\min(26-8,\,40-12)=18$; $L_2=\min(18-3,\,37-5)=15$; $L_1=\min(15-15,\,18-15)=0$.
+<div class="net" data-net='{"w":560,"h":260,"nodes":[["1",40,130,"0 | 0"],["2",150,50,"15 | 15"],["3",150,210,"18 | 18"],["4",290,210,"26 | 26"],["5",290,50,"27 | 37"],["6",410,130,"40 | 40"],["7",530,130,"54 | 54"]],"edges":[["1","2","15","c"],["1","3","15"],["2","3","3","c",0,0],["2","5","5"],["3","4","8","c",16],["3","6","12"],["4","5","1"],["4","6","14","c"],["5","6","3"],["6","7","14","c"]],"cap":"Event labels: E | L. Red = critical."}'></div></div>
+<div class="step"><b>Floats:</b>
+<div class="tbl-wrap"><table><tr><th>Job</th><th>t</th><th>ES</th><th>EF</th><th>LS</th><th>LF</th><th>TF</th><th>FF</th></tr>
+<tr><td>1-2</td><td>15</td><td>0</td><td>15</td><td>0</td><td>15</td><td class="zero">0</td><td>0</td></tr>
+<tr><td>1-3</td><td>15</td><td>0</td><td>15</td><td>3</td><td>18</td><td>3</td><td>3</td></tr>
+<tr><td>2-3</td><td>3</td><td>15</td><td>18</td><td>15</td><td>18</td><td class="zero">0</td><td>0</td></tr>
+<tr><td>2-5</td><td>5</td><td>15</td><td>20</td><td>32</td><td>37</td><td>17</td><td>7</td></tr>
+<tr><td>3-4</td><td>8</td><td>18</td><td>26</td><td>18</td><td>26</td><td class="zero">0</td><td>0</td></tr>
+<tr><td>3-6</td><td>12</td><td>18</td><td>30</td><td>28</td><td>40</td><td>10</td><td>10</td></tr>
+<tr><td>4-5</td><td>1</td><td>26</td><td>27</td><td>36</td><td>37</td><td>10</td><td>0</td></tr>
+<tr><td>4-6</td><td>14</td><td>26</td><td>40</td><td>26</td><td>40</td><td class="zero">0</td><td>0</td></tr>
+<tr><td>5-6</td><td>3</td><td>27</td><td>30</td><td>37</td><td>40</td><td>10</td><td>10</td></tr>
+<tr><td>6-7</td><td>14</td><td>40</td><td>54</td><td>40</td><td>54</td><td class="zero">0</td><td>0</td></tr></table></div></div>
+<div class="step"><div class="box answer">Critical path 1 → 2 → 3 → 4 → 6 → 7; project duration = 15 + 3 + 8 + 14 + 14 = 54 days.</div><b>Check:</b> other paths are shorter, e.g. 1-3-6-7 = 41, 1-2-5-6-7 = 37, 1-2-3-4-5-6-7 = 44.</div>
+</div>
+<details><summary>PYQ 2024-25 Q5 (activity-on-node table, 13 activities) — answer</summary>
+<p>Forward pass ES/EF: A 0/6, B 6/10, C 10/17, D 6/8, E 8/12, F 12/22, G 0/2, H 2/12, J 0/13, I 13/19, K 6/15, L 17/20, M 20/25. Project duration = 25 days.</p>
+<div class="box answer">Critical path A → B → C → L → M = 6 + 4 + 7 + 3 + 5 = 25 days (TF = 0). Near-critical: J → I → M (TF = 1).</div>
+<p>Full network diagram with dummies is in the <a href="pyq.html#y2425-q5">PYQ repository</a>.</p></details>
+<div class="box warn"><span class="t">Common mistakes</span>Taking min in the forward pass or max in the backward pass · forgetting dummy arcs (duration 0) in the passes · reporting only nodes, not activities, of the critical path.</div>
+</section>
+
+<!-- ================= PERT ================= -->
+<section class="topic" id="u2-pert">
+<h2>2.5 PERT &amp; Probability of Completion <span class="tag hot">15 marks · every year</span></h2>
+<div class="box obj"><span class="t">Learning objectives</span>Use three time estimates, compute $t_e$ and $\sigma^2$, find the critical path, then the probability of completing by a date (or the date for a given probability).</div>
+<h3>Concept</h3>
+<p>PERT (Program Evaluation and Review Technique, 1958) handles <b>uncertain</b> durations. Each activity has an optimistic $t_o$, most likely $t_m$ and pessimistic $t_p$ time (2024-25 MCQ: worst-case time = pessimistic). Activity times follow a <b>β-distribution</b>; the project time (sum along the critical path) is approximately <b>Normal</b> (central limit theorem).</p>
+<div class="box formula"><span class="t">Formulas</span>
+$$t_e=\frac{t_o+4t_m+t_p}{6},\qquad \sigma^2=\left(\frac{t_p-t_o}{6}\right)^2$$
+$$T_e=\sum_{\text{critical}}t_e,\quad \sigma_p^2=\sum_{\text{critical}}\sigma^2,\quad Z=\frac{T_s-T_e}{\sigma_p},\quad P(T\le T_s)=\Phi(Z)$$
+For a required probability $p$: $T_s=T_e+z_p\,\sigma_p$ (95% ⇒ $z=1.64$).<br>
+Example 2023-24 MCQ: $t_o=6,t_m=10,t_p=14$ ⇒ $t_e=(6+40+14)/6=10$ days. WBUT 2015 ODD MCQ: $t_o=5,t_m=8,t_p=17$ ⇒ $\sigma^2=(12/6)^2=4$.</div>
+<table><tr><th>PERT</th><th>CPM</th></tr><tr><td>Probabilistic, 3 time estimates</td><td>Deterministic, 1 time estimate</td></tr><tr><td>Event-oriented</td><td>Activity-oriented</td></tr><tr><td>Time control; R&amp;D projects (1958, US Navy Polaris)</td><td>Time–cost trade-off; construction (1957, DuPont)</td></tr><tr><td>Uses slack of events</td><td>Uses floats of activities; crashing</td></tr></table>
+<h3>Worked example — PYQ 2022-23 Q8 (15 marks; also WBUT 2011, 2016 O, 2017 E, 2018 O, 2019 E)</h3>
+<table><tr><th>Activity</th><th>1-2</th><th>1-3</th><th>1-4</th><th>2-5</th><th>3-5</th><th>4-5</th><th>5-6</th></tr><tr><th>$t_o$</th><td>1</td><td>1</td><td>2</td><td>1</td><td>2</td><td>2</td><td>3</td></tr><tr><th>$t_m$</th><td>1</td><td>4</td><td>2</td><td>1</td><td>5</td><td>5</td><td>6</td></tr><tr><th>$t_p$</th><td>7</td><td>7</td><td>8</td><td>1</td><td>14</td><td>8</td><td>15</td></tr></table>
+<div class="steps">
+<div class="step"><b>(b) $t_e$ and $\sigma^2$:</b>
+<table><tr><th>Activity</th><th>$t_e$</th><th>$\sigma^2$</th></tr><tr><td>1-2</td><td>(1+4+7)/6 = 2</td><td>(6/6)² = 1</td></tr><tr><td>1-3</td><td>(1+16+7)/6 = 4</td><td>1</td></tr><tr><td>1-4</td><td>(2+8+8)/6 = 3</td><td>1</td></tr><tr><td>2-5</td><td>1</td><td>0</td></tr><tr><td>3-5</td><td>(2+20+14)/6 = 6</td><td>(12/6)² = 4</td></tr><tr><td>4-5</td><td>(2+20+8)/6 = 5</td><td>1</td></tr><tr><td>5-6</td><td>(3+24+15)/6 = 7</td><td>4</td></tr></table></div>
+<div class="step"><b>(a) Network &amp; passes:</b> $E$: 1→0, 2→2, 3→4, 4→3, 5→max(2+1, 4+6, 3+5)=10, 6→17. $L$: 6→17, 5→10, 4→5, 3→4, 2→9, 1→0.
+<div class="net" data-net='{"w":470,"h":250,"nodes":[["1",40,125,"0 | 0"],["2",180,40,"2 | 9"],["3",180,125,"4 | 4"],["4",180,215,"3 | 5"],["5",320,125,"10 | 10"],["6",440,125,"17 | 17"]],"edges":[["1","2","2"],["1","3","4","c"],["1","4","3"],["2","5","1"],["3","5","6","c"],["4","5","5"],["5","6","7","c"]],"cap":"E | L at each event; critical path in red"}'></div>
+Critical path <b>1 → 3 → 5 → 6</b>, $T_e=4+6+7=17$ weeks.</div>
+<div class="step"><b>(c) Project variance:</b> $\sigma_p^2=1+4+4=9$, $\sigma_p=3$ weeks.</div>
+<div class="step"><b>(c-i) 4 weeks earlier</b> ($T_s=13$): $Z=(13-17)/3=-1.33$; $P=0.5-\phi(1.33)=0.5-0.4082=0.0918$ (≈ 9.2%).<br>
+<b>(c-ii) not more than 4 weeks later</b> ($T_s=21$): $Z=+1.33$; $P=0.5+0.4082=0.9082$ (≈ 90.8%).</div>
+<div class="step"><b>(d) Due date 19 weeks:</b> $Z=(19-17)/3=0.666$; $P=0.5+\phi(0.666)=0.5+0.2514=0.7514$.
+<div class="box answer">$T_e$ = 17 weeks, $\sigma_p$ = 3; P(≤13) = 0.0918, P(≤21) = 0.9082, P(≤19) = 0.7514 (75.14%).</div>
+<p class="muted">Note: the organizer version of this table has activity 4-6 instead of 4-5; the critical path and all probabilities are the same.</p></div>
+</div>
+<h3>Try it — PERT probability calculator</h3>
+<div class="box example" id="pertcalc">
+<label>$T_e$ <input id="pc_te" type="number" value="17" step="0.1" style="width:80px"></label>
+<label>$\sigma_p^2$ <input id="pc_var" type="number" value="9" step="0.1" style="width:80px"></label>
+<label>Scheduled time $T_s$ <input id="pc_ts" type="number" value="19" step="0.5" style="width:80px"></label>
+<button class="btn primary" id="pc_go">Compute</button>
+<div id="pc_out" style="margin-top:8px"></div></div>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+ function erf(x){var s=x<0?-1:1;x=Math.abs(x);var t=1/(1+0.3275911*x);var y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x);return s*y;}
+ function Phi(z){return 0.5*(1+erf(z/Math.SQRT2));}
+ function go(){var te=+pc_te.value,v=+pc_var.value,ts=+pc_ts.value,sd=Math.sqrt(v),z=(ts-te)/sd;
+  document.getElementById("pc_out").innerHTML="σ<sub>p</sub> = "+sd.toFixed(3)+", Z = ("+ts+" − "+te+")/"+sd.toFixed(3)+" = <b>"+z.toFixed(3)+"</b> → P(T ≤ "+ts+") = <b>"+Phi(z).toFixed(4)+"</b> &nbsp;|&nbsp; 95% completion time = "+(te+1.645*sd).toFixed(2);}
+ document.getElementById("pc_go").onclick=go;go();});
+</script>
+<details><summary>PYQ 2023-24 Q7 (15 marks) — 95% confidence duration</summary>
+<p>$t_e$: A 3.33, B 6.67, C 3, D 11, E 7.67, F 6, G 4; $\sigma^2$: A 1, B 4, C 0, D 9, E 4, F 4, G 0. Network: 1-A-2, 2-B-3, 2-C-4, dummy 3→4, 4-D-5, 3-E-6, dummy 5→6, 6-F-7, 5-G-7.</p>
+<p>Paths: A-B-D-F = 27, A-C-D-F = 23.33, A-B-E-F = 23.67, A-B-D-G = 25. Critical: <b>A → B → D → F</b>, $T_e=27$ days, $\sigma_p^2=1+4+9+4=18$, $\sigma_p=4.243$.</p>
+<div class="box answer">95% duration $=27+1.64\times4.243\approx33.96$ ≈ 34 days.</div>
+<p class="muted">The organizer's printed answer (28 days) does not match the data; the expected times above are verified.</p></details>
+<details><summary>PYQ 2024-25 Q7 (15 marks) — probability of completion in 31 days</summary>
+<p>Reading the misprinted job "2-9" as 2-3. $t_e$: 1-2 7, 1-6 6, 2-3 14, 2-4 5, 3-5 11, 4-5 7, 5-8 4, 6-7 11, 7-8 11.33. Critical path <b>1-2-3-5-8</b>, $T_e=36$ days, $\sigma_p^2=4+16+4+1=25$, $\sigma_p=5$.</p>
+<div class="box answer">$Z=(31-36)/5=-1$ ⇒ P = 0.1587 (≈ 15.9%).</div></details>
+<div class="box warn"><span class="t">Common mistakes</span>Adding standard deviations instead of variances · using variances of non-critical activities · $Z$ sign errors (earlier than expected ⇒ negative Z) · forgetting 0.5 when the table gives $\phi(z)=P(0\le Z\le z)$.</div>
+</section>
+
+<!-- ================= Crashing ================= -->
+<section class="topic" id="u2-crash">
+<h2>2.6 Cost Analysis &amp; Crashing <span class="tag low">Low · check syllabus</span></h2>
+<div class="box formula"><span class="t">Formulas</span>
+Total cost = direct cost (labour, material — rises when crashed) + indirect cost (overheads ∝ duration).<br>
+$$\text{Cost slope}=\frac{\text{Crash cost}-\text{Normal cost}}{\text{Normal time}-\text{Crash time}}\ \ (\text{Rs per day saved})$$
+<b>Crashing</b> = reducing an activity's duration with extra resources (WBUT 2017 E MCQ: True).</div>
+<h3>Procedure</h3><ol><li>Find the critical path with normal times; total cost = Σ normal costs + indirect cost × duration.</li><li>Crash the critical activity with the <b>lowest cost slope</b> by one unit (or until another path becomes critical / crash limit reached).</li><li>If several paths are critical, crash them together (choose the cheapest combination).</li><li>Continue while cost slope &lt; indirect cost saved per day; the minimum total cost gives the optimum duration.</li></ol>
+<h3>Illustrative example (not a PYQ)</h3>
+<table><tr><th>Activity</th><th>Normal (days, Rs)</th><th>Crash (days, Rs)</th><th>Slope</th></tr><tr><td>A 1-2</td><td>6, 500</td><td>4, 700</td><td>100</td></tr><tr><td>B 1-3</td><td>4, 300</td><td>3, 400</td><td>100</td></tr><tr><td>C 2-4</td><td>5, 600</td><td>3, 900</td><td>150</td></tr><tr><td>D 3-4</td><td>4, 400</td><td>2, 600</td><td>100</td></tr></table>
+<p>Indirect cost Rs 120/day. Paths: A-C = 11 (critical), B-D = 8. Normal: direct 1800 + indirect 1320 = Rs 3120.</p>
+<div class="steps"><div class="step">Crash A (slope 100 &lt; 120) by 1 day → 10 days: cost = 3120 + 100 − 120 = 3100.</div><div class="step">Crash A again → 9 days (A reaches crash limit 4): cost = 3080.</div><div class="step">Next cheapest critical activity is C (slope 150 &gt; 120) → crashing would raise total cost. Stop.<div class="box answer">Optimum duration 9 days, minimum total cost Rs 3080.</div></div></div>
+</section>
+
+<!-- ================= Inventory basics ================= -->
+<section class="topic" id="u2-inv">
+<h2>2.7 Inventory Control — Introduction <span class="tag med">1–5 marks</span></h2>
+<p><b>Inventory</b> = stock of goods kept for future use (raw material, WIP, finished goods). <b>Inventory control</b> decides <i>how much</i> to order and <i>when</i> to order so that total cost is minimum without disrupting supply.</p>
+<div class="tbl-wrap"><table><tr><th>Cost / term</th><th>Meaning</th></tr>
+<tr><td>Ordering / set-up cost $C_o$ ($C_3$, $C_s$)</td><td>Cost per order: paperwork, transport, inspection, machine set-up.</td></tr>
+<tr><td>Holding / carrying cost $C_h$ ($C_1$)</td><td>Cost of keeping one unit for a period: storage rent, insurance, interest on capital, obsolescence, damage (WBUT 2015 O).</td></tr>
+<tr><td>Shortage cost $C_2$</td><td>Loss due to stock-out (lost sales, goodwill).</td></tr>
+<tr><td>Lead time $L$</td><td>Time between placing an order and receiving it (2022-23 MCQ).</td></tr>
+<tr><td>Re-order level (ROL)</td><td>Stock level at which a new order is placed.</td></tr>
+<tr><td>Safety / buffer stock</td><td>Extra stock kept to absorb variation in demand / lead time (2.10).</td></tr></table></div>
+<p><b>Deterministic models</b> assume demand is known and constant; <b>probabilistic models</b> treat demand as a random variable.</p>
+</section>
+
+<!-- ================= EOQ ================= -->
+<section class="topic" id="u2-eoq">
+<h2>2.8 Deterministic EOQ Model <span class="tag med">5–8 marks</span></h2>
+<div class="box obj"><span class="t">Learning objectives</span>Derive the EOQ (Wilson/Harris) formula and compute EOQ, number of orders, cycle time, minimum cost, ROL.</div>
+<h3>Assumptions</h3><p>Uniform known demand $D$ per year; instantaneous replenishment (infinite production rate); zero (or known constant) lead time; no shortages; constant $C_o$, $C_h$.</p>
+<h3>Derivation (asked WBUT 2006, 2007, 2015 O, 2016 E/O, 2017 E, 2018 O)</h3>
+<div class="steps">
+<div class="step">Order quantity $Q$ arrives instantly and is used up uniformly ⇒ stock falls from $Q$ to 0 (saw-tooth). Average stock $=Q/2$.
+<svg viewBox="0 0 420 150" style="max-width:420px;display:block;margin:8px auto" class="fig"><g stroke="currentColor" fill="none" stroke-width="1.5"><path d="M30,130 H410 M30,130 V10"/><path d="M30,30 L130,130 L130,30 L230,130 L230,30 L330,130 L330,30 L400,100" stroke="#1c7ed6" stroke-width="2.2"/><path d="M30,80 H400" stroke-dasharray="5 4" stroke="#e8590c"/></g><text x="8" y="34" font-size="12" fill="currentColor">Q</text><text x="2" y="84" font-size="12" fill="#e8590c">Q/2</text><text x="66" y="145" font-size="12" fill="currentColor">t = Q/D</text><text x="360" y="145" font-size="12" fill="currentColor">time</text></svg></div>
+<div class="step">Number of orders per year $=D/Q$ ⇒ annual ordering cost $=\dfrac{D}{Q}C_o$. Annual holding cost $=\dfrac{Q}{2}C_h$.</div>
+<div class="step">Total variable cost $TC(Q)=\dfrac{DC_o}{Q}+\dfrac{QC_h}{2}$.</div>
+<div class="step">Minimise: $\dfrac{dTC}{dQ}=-\dfrac{DC_o}{Q^2}+\dfrac{C_h}{2}=0\Rightarrow Q^2=\dfrac{2DC_o}{C_h}$; $\dfrac{d^2TC}{dQ^2}=\dfrac{2DC_o}{Q^3}&gt;0$ ⇒ minimum.</div>
+<div class="step"><div class="box formula"><span class="t">Result</span>$$Q^*=\sqrt{\frac{2DC_o}{C_h}},\qquad TC^*=\sqrt{2DC_oC_h},\qquad N^*=\frac{D}{Q^*},\qquad t^*=\frac{Q^*}{D}$$ At $Q^*$, ordering cost = holding cost. ROL $=$ demand during lead time ($d\times L$) + safety stock.</div></div></div>
+<p>If holding cost is given as a percentage $i$ of unit price $C$: $C_h=iC$.</p>
+<div class="plot" id="eoqplot" style="height:330px"></div>
+<script>
+document.addEventListener("DOMContentLoaded",function(){var d=document.getElementById("eoqplot");if(!window.Plotly){d.innerHTML='<p class="box warn">Graph needs internet (Plotly).</p>';return;}
+var D=3200,Co=150,Ch=1.5,x=[],o=[],h=[],t=[];for(var q=200;q<=2000;q+=20){x.push(q);o.push(D*Co/q);h.push(q*Ch/2);t.push(D*Co/q+q*Ch/2);}
+var fg=getComputedStyle(document.documentElement).getPropertyValue("--text");
+Plotly.newPlot(d,[{x:x,y:o,name:"Ordering cost DC₀/Q"},{x:x,y:h,name:"Holding cost QCₕ/2"},{x:x,y:t,name:"Total cost",line:{width:3}},{x:[800],y:[1200],mode:"markers+text",text:["EOQ = 800, TC = 1200"],textposition:"top center",marker:{size:11,color:"#e03131"},name:"Minimum"}],{title:{text:"Quantity–cost curve (WBUT 2016 E data)",font:{size:13}},paper_bgcolor:"rgba(0,0,0,0)",plot_bgcolor:"rgba(0,0,0,0)",font:{color:fg},xaxis:{title:"Order quantity Q"},yaxis:{title:"Rs / year"},margin:{t:40,l:55,r:10,b:45},legend:{orientation:"h",y:-0.3}},{displaylogo:false,responsive:true});});
+</script>
+<h3>Worked example — WBUT 2016 E, 2018 O</h3>
+<p>Annual demand 3200 units, unit cost Rs 6, carrying charge 25% p.a., procurement cost Rs 150. Find EOQ, number of orders, time between orders, optimal cost.</p>
+<div class="steps"><div class="step">$C_h=0.25\times6=1.5$ Rs/unit/yr, $C_o=150$, $D=3200$.</div>
+<div class="step">$Q^*=\sqrt{2\times3200\times150/1.5}=\sqrt{640000}=800$ units.</div>
+<div class="step">$N^*=3200/800=4$ orders/yr; $t^*=12/4=3$ months.</div>
+<div class="step"><div class="box answer">EOQ = 800 units; 4 orders/yr; every 3 months; minimum inventory cost $TC^*=\sqrt{2\times3200\times150\times1.5}$ = Rs 1200/yr (Rs 20,400 including purchase cost 3200 × 6).</div></div></div>
+<details><summary>More EOQ PYQs (quick answers)</summary>
+<ul><li><b>2022-23 1(vi):</b> $D$ = 18000, $C_h$ = 1.20, $C_o$ = 400 ⇒ EOQ = $\sqrt{2\cdot18000\cdot400/1.2}=\sqrt{12\,000\,000}\approx$ <b>3464 units</b>.</li>
+<li><b>WBUT 2017 E:</b> $R$ = 20/yr, $C_o$ = 40, $C_h$ = 0.16 × 100 = 16 ⇒ EOQ = 10, 2 orders/yr.</li>
+<li><b>WBUT 2016 O:</b> $C_o$ = 36, $C_h$ = 0.09 × 2 = 0.18, $D$ = 10000 ⇒ EOQ = 2000, 5 orders/yr.</li>
+<li><b>WBUT 2007/09/11:</b> $D$ = 3000, $C_o$ = 100, $C_h$ = 3 ⇒ EOQ ≈ 447, TC ≈ Rs 1342. If $C_o$ falls to 80 but $Q$ = 447 is still ordered: cost = $\frac{3000}{447.2}(80)+\frac{447.2}{2}(3)\approx$ Rs 1207.5. New EOQ = 400 with TC = Rs 1200 ⇒ <b>further saving ≈ Rs 7.5/yr</b>. (The organizer prints Rs 142 = 1342 − 1200, which is the saving compared with the <i>original</i> situation.)</li>
+<li><b>WBUT 2015 E MCQ:</b> EOQ ratio P:Q = $\sqrt{100\cdot50/4}:\sqrt{400\cdot50/1}$ = 35.36 : 141.42 = <b>1 : 4</b>.</li></ul></details>
+<div class="box warn"><span class="t">Common mistakes</span>Using holding cost per <i>month</i> with annual demand · forgetting $C_h=i\times C$ · formula upside down ($\sqrt{2DC_h/C_o}$ is wrong).</div>
+</section>
+
+<!-- ================= Probabilistic ================= -->
+<section class="topic" id="u2-prob">
+<h2>2.9 Probabilistic Inventory Models <span class="tag med">8 marks</span></h2>
+<div class="box obj"><span class="t">Learning objectives</span>Solve single-period (newspaper-boy) problems with discrete or continuous demand using the critical ratio.</div>
+<h3>Concept</h3>
+<p>Demand is random with a known distribution. For a <b>single-period</b> item (newspapers, ice-cream, perishables) we stock $Q$: if demand &gt; Q we lose profit (under-stocking cost $C_u$); if demand &lt; Q unsold units lose money (over-stocking cost $C_o$).</p>
+<div class="box formula"><span class="t">Critical ratio rule</span>
+$$F(Q^*)=P(x\le Q^*)=\frac{C_u}{C_u+C_o}$$
+Continuous demand: solve $\int_0^{Q^*}f(x)\,dx=\frac{C_u}{C_u+C_o}$. Discrete demand: choose smallest $Q$ with cumulative probability $\ge$ the ratio.<br>
+$C_u$ = profit lost per unit short; $C_o$ = loss per unit left over.</div>
+<h3>Worked example — PYQ 2023-24 Q9(b) (8 marks)</h3>
+<p>Profit Rs 3.20 per pound sold on the day; loss Rs 0.50 per unsold pound; daily demand pdf printed as $f(x)=0.2-0.0002x$, $0\le x\le100$.</p>
+<div class="steps">
+<div class="step"><b>Check the pdf:</b> $\int_0^{100}(0.2-0.0002x)dx=20-1=19\ne1$ — not a valid pdf. The intended density is $f(x)=0.02-0.0002x$ ($\int_0^{100}=2-1=1$ ✓). State this assumption in the exam.</div>
+<div class="step">$C_u=3.20$, $C_o=0.50$ ⇒ critical ratio $=\dfrac{3.20}{3.70}=0.8649$.</div>
+<div class="step">$F(Q)=\int_0^Q(0.02-0.0002x)dx=0.02Q-0.0001Q^2=0.8649$ ⇒ $Q^2-200Q+8649=0$.</div>
+<div class="step">$Q=\dfrac{200\pm\sqrt{40000-34596}}{2}=\dfrac{200\pm73.51}{2}$ ⇒ $Q=63.24$ (the other root 136.8 &gt; 100 is outside the range).
+<div class="box answer">Prepare about 63.24 ≈ 63 pounds of ice-cream per day.</div></div></div>
+<details><summary>Discrete-demand illustration (not a PYQ)</summary>
+<p>A baker earns Rs 5 per cake sold and loses Rs 3 per unsold cake. Demand: 10 (0.2), 11 (0.3), 12 (0.3), 13 (0.2). Ratio = 5/8 = 0.625. Cumulative: 0.2, 0.5, 0.8, 1.0 ⇒ smallest Q with F ≥ 0.625 is <b>12 cakes</b>.</p></details>
+</section>
+
+<!-- ================= Safety stock ================= -->
+<section class="topic" id="u2-safety">
+<h2>2.10 Safety Stock &amp; Buffer Stock <span class="tag med">1–5 marks</span></h2>
+<p><b>Safety stock</b> (also called <b>buffer stock</b>; 2024-25 MCQ "Buffer stock is ___") is extra inventory held to protect against stock-outs caused by uncertainty in demand or lead time. It is the stock level expected to remain when a new order arrives.</p>
+<div class="box formula"><span class="t">Formulas</span>
+ROL $=$ (average demand per day × lead time) + safety stock $=dL+SS$.<br>
+With normal demand during lead time: $SS=z\,\sigma_L$ ($z$ from the desired service level, e.g. 95% ⇒ 1.645).<br>
+Simple rule: $SS=(\text{max daily usage}-\text{average daily usage})\times\text{lead time}$.<br>
+Maximum stock $=SS+Q$; minimum stock $=SS$; average stock $=SS+Q/2$.</div>
+<h3>Worked example — WBUT 2006, 2014 O, 2017 O, 2019 E</h3>
+<p>Annual usage 50,000 units at Rs 1.20; order cost Rs 45; carrying cost 15% of average inventory value; 250 working days; procurement time 10 days; safety stock 500 units.</p>
+<div class="steps"><div class="step">$C_h=0.15\times1.20=0.18$; EOQ $=\sqrt{2\times50000\times45/0.18}=\sqrt{25\,000\,000}=5000$ units.</div>
+<div class="step">Daily usage $=50000/250=200$; ROL $=500+200\times10=2500$ units.</div>
+<div class="step"><div class="box answer">EOQ = 5000; ROL = 2500; maximum inventory = SS + EOQ = 5500; minimum = SS = 500; average = 500 + 2500 = 3000 units.</div><p class="muted">The organizer prints max 5000 / min 2000 / average 2500, which ignores the safety stock. The standard definitions above are what examiners expect.</p></div></div>
+<div class="box hint"><span class="t">Exam preparation</span>Short note on safety stock (WBUT 2016 O): definition, why needed (demand and lead-time variability, forecast error), formula ROL = dL + SS, trade-off between service level and carrying cost, and a sketch with the SS line under the saw-tooth.</div>
+</section>
+
+</div></main>
+</body>
+</html>

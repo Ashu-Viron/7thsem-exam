@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unit 3 · Game Theory — OR Study Hub</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<script defer src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<script defer src="assets/js/search-index.js"></script>
+<script defer src="assets/js/app.js"></script>
+</head>
+<body>
+<main><div class="content">
+<h1>Unit 3 · Game Theory</h1>
+<p class="lead">Syllabus (5 hrs): Introduction · 2-Person Zero-sum Game · Saddle Point · Mini-Max and Maxi-Min Theorems (statement only) and problems · Games without Saddle Point · Graphical Method · Principle of Dominance.</p>
+<div class="box pyqbox"><span class="t">Why this unit matters</span>Game Theory is one of the highest-scoring units: short, clean calculations with almost zero chance of algebra blow-up. Expect 2–3 MCQs (1 mark each), a 5-mark Saddle Point / Maximin–Minimax problem, and often a 15-mark Mixed Strategy, Dominance, or Graphical Method problem (e.g. 2023-24 Q3, Q8, Q11 = 35 marks in one paper!).</div>
+
+<!-- ================= 3.1 ================= -->
+<section class="topic" id="u3-intro">
+<h2>3.1 Introduction &amp; 2-Person Zero-Sum Game <span class="tag hot">1–5 marks · frequent</span></h2>
+<div class="box obj"><span class="t">Learning objectives</span>Define game, players, strategy, payoff matrix, two-person zero-sum game, value of the game, and fair game.</div>
+<h3>Concept from zero</h3>
+<p><b>Game Theory</b> (developed by John von Neumann and Oskar Morgenstern) is the mathematical study of <b>competitive decision-making</b> where two or more rational opponents have conflicting interests, and each player's outcome depends on both their own choice and the opponent's choice (e.g. competing companies setting prices, military tactics, sports).</p>
+<div class="tbl-wrap"><table>
+<tr><th>Term</th><th>Definition (Exam-Ready)</th></tr>
+<tr><td><b>Players</b></td><td>The decision-makers competing in the game (denoted Player A and Player B).</td></tr>
+<tr><td><b>Strategy</b></td><td>A complete predetermined plan of action a player can choose.</td></tr>
+<tr><td><b>Pure strategy</b></td><td>A player always chooses one specific course of action with probability 1.</td></tr>
+<tr><td><b>Mixed strategy</b></td><td>A player chooses among several courses of action randomly according to fixed probabilities $(p_1, p_2, \dots, p_m)$ with $\sum p_i = 1$.</td></tr>
+<tr><td><b>Payoff matrix</b></td><td>A table showing the gains and losses resulting from every pair of moves and counter-moves (2023-24 MCQ). By convention, entries $a_{ij}$ are <b>gains to row player A</b> (and therefore losses to column player B).</td></tr>
+<tr><td><b>Two-person zero-sum game</b></td><td>A game with exactly 2 players where one player's gain equals the other player's loss, so the algebraic sum of gains and losses is always zero (2022-23, 2023-24, 2018 ODD MCQs). Also called a <i>rectangular game</i>.</td></tr>
+<tr><td><b>Value of the game ($V$)</b></td><td>The expected payoff per play when both players follow their optimal strategies (2024-25 MCQ).</td></tr>
+<tr><td><b>Fair game</b></td><td>A game whose value is zero ($V = 0$) (2024-25, 2016 E, 2019 E/O MCQs).</td></tr>
+<tr><td><b>Strictly determinable game</b></td><td>A game that has a saddle point (so maximin = minimax = $V$).</td></tr>
+</table></div>
+<div class="box hint"><span class="t">Convention to remember</span>Always check who is maximizing! Standard convention: <b>Row player A maximizes</b> gains; <b>Column player B minimizes</b> losses. If a question explicitly says A is minimizing and B is maximizing (WBUT 2014 ODD, 2017 EVEN MCQ), then A uses minimax and B uses maximin!</div>
+</section>
+
+<!-- ================= 3.2 ================= -->
+<section class="topic" id="u3-saddle">
+<h2>3.2 Saddle Point &amp; Pure Strategy <span class="tag hot">5 marks · very frequent</span></h2>
+<div class="box obj"><span class="t">Learning objectives</span>Compute row minima and column maxima, test for a saddle point, and determine optimal pure strategies and game value.</div>
+<h3>Concept</h3>
+<p>Suppose Player A is cautious: for each row $i$, A looks at the <i>worst</i> (minimum) payoff B could force, and picks the row that <b>maximizes this minimum gain</b> ($\underline{V} = \max_i \min_j a_{ij}$, the <b>maximin</b>). Similarly, Player B looks at the <i>worst</i> (maximum) loss in each column $j$, and picks the column that <b>minimizes this maximum loss</b> ($\overline{V} = \min_j \max_i a_{ij}$, the <b>minimax</b>).</p>
+<div class="box formula"><span class="t">Saddle Point Condition</span>
+$$\underline{V} = \max_i \left(\min_j a_{ij}\right), \qquad \overline{V} = \min_j \left(\max_i a_{ij}\right)$$
+Always: $\underline{V} \le V \le \overline{V}$.<br>
+If $\underline{V} = \overline{V}$, the common cell $(r, s)$ is a <b>saddle point</b> (equilibrium point): it is simultaneously the <b>minimum of its row</b> and the <b>maximum of its column</b>.<br>
+Optimal pure strategies: A plays $A_r$, B plays $B_s$, and Value of the game $V = a_{rs}$.</div>
+<h3>Step-by-step procedure</h3>
+<ol><li>Find the minimum of each row and write it in a "Row Min" column. Circle/box the largest of these (maximin $\underline{V}$).</li><li>Find the maximum of each column and write it in a "Col Max" row. Circle/box the smallest of these (minimax $\overline{V}$).</li><li>If $\underline{V} = \overline{V}$, the cell at their intersection is the saddle point → game is solved by pure strategies!</li><li>If $\underline{V} &lt; \overline{V}$, no saddle point exists → use mixed strategies (3.4), dominance (3.5), or graphical method (3.6).</li></ol>
+<h3>Worked example 1 — PYQ 2023-24 Q3 (5 marks)</h3>
+<p>Apply maximin and minimax principle to solve the game:</p>
+<div class="steps">
+<div class="step"><b>Given payoff matrix</b> with Row Min and Column Max computed:
+<div class="tbl-wrap"><table class="mat">
+<tr><th>A \ B</th><th>B1</th><th>B2</th><th>B3</th><th>B4</th><th>Row Min</th></tr>
+<tr><th>A1</th><td>−5</td><td>2</td><td>1</td><td>6</td><td>−5</td></tr>
+<tr><th>A2</th><td>5</td><td>6</td><td class="hl">4</td><td>8</td><td class="hl">4 (Maximin)</td></tr>
+<tr><th>A3</th><td>4</td><td>0</td><td>1</td><td>−3</td><td>−3</td></tr>
+<tr><th>Col Max</th><td>5</td><td>6</td><td class="hl">4 (Minimax)</td><td>8</td><td></td></tr>
+</table></div></div>
+<div class="step"><b>Compare:</b> Maximin $\underline{V} = \max(-5, 4, -3) = 4$ (row $A_2$). Minimax $\overline{V} = \min(5, 6, 4, 8) = 4$ (col $B_3$).</div>
+<div class="step">Since $\underline{V} = \overline{V} = 4$, cell $(A_2, B_3)$ is a saddle point.
+<div class="box answer">Saddle point at $(A_2, B_3)$. Optimal strategies: Player A plays $A_2$ (pure), Player B plays $B_3$ (pure). Value of the game $V = 4$.</div></div>
+</div>
+<h3>Worked example 2 — PYQ 2024-25 Q4 / 2025-26 Q4 (5 marks)</h3>
+<details class="ans"><summary>Matrix [[10,2,3],[7,6,8],[0,3,1]] — Reveal solution</summary>
+<div class="tbl-wrap"><table class="mat">
+<tr><th>A \ B</th><th>B1</th><th>B2</th><th>B3</th><th>Row Min</th></tr>
+<tr><th>A1</th><td>10</td><td>2</td><td>3</td><td>2</td></tr>
+<tr><th>A2</th><td>7</td><td class="hl">6</td><td>8</td><td class="hl">6 (Maximin)</td></tr>
+<tr><th>A3</th><td>0</td><td>3</td><td>1</td><td>0</td></tr>
+<tr><th>Col Max</th><td>10</td><td class="hl">6 (Minimax)</td><td>8</td><td></td></tr>
+</table></div>
+<div class="box answer">Saddle point at $(A_2, B_2)$. Optimal strategies: $A_2$ and $B_2$; Value $V = 6$.</div></details>
+<h3>Worked example 3 — Parameter range for saddle point (WBUT 2013 E, 2015 E, 2017 E, 2018 E, 2019 E)</h3>
+<p>For what value of $\lambda$ is the game $\begin{pmatrix}\lambda &amp; 6 &amp; 2\\ -1 &amp; \lambda &amp; 0\\ -2 &amp; 4 &amp; \lambda\end{pmatrix}$ strictly determinable?</p>
+<details class="ans"><summary>Reveal reasoning &amp; answer</summary>
+<p>Test cell $(1,1) = \lambda$ or $(2,2)$ or $(3,3)$: look at column 3 (entries $2, 0, \lambda$) and row 1 (entries $\lambda, 6, 2$). Wait: for $\lambda$ in $(1,1)$ to be a saddle point, $\lambda$ must be $\le 2$ (row 1 min) and $\ge -1$ (col 1 max). Let's check row minima and col maxima when $0 \le \lambda \le 2$:<br>
+Row minima: $\min(\lambda,6,2)=\lambda$, $\min(-1,\lambda,0)=-1$, $\min(-2,4,\lambda)=-2$ ⇒ Maximin $= \lambda$.<br>
+Col maxima: $\max(\lambda,-1,-2)=\lambda$, $\max(6,\lambda,4)=6$, $\max(2,0,\lambda)=2$ ⇒ Minimax $= \min(\lambda, 6, 2) = \lambda$.<br>
+Wait: what if $-1 \le \lambda &lt; 0$? Row minima are $\lambda, -1, -2$ (maximin $\lambda$); col maxima are $\lambda, 6, 2$ (minimax $\lambda$)! Even for $-1 \le \lambda \le 2$, $(1,1)=\lambda$ is a saddle point! (In WBUT 2015E/2018E/2019E where entry $(2,3)$ is $-8$ or $-7$, the organizer restricts to $0 \le \lambda \le 2$ by assuming $\lambda \ge 0$, though mathematically $-1 \le \lambda \le 2$ also works.)</p>
+<div class="box answer">Strictly determinable for $-1 \le \lambda \le 2$ (organizer states $0 \le \lambda \le 2$).</div></details>
+</section>
+
+<!-- ================= 3.3 ================= -->
+<section class="topic" id="u3-minimax">
+<h2>3.3 Minimax &amp; Maximin Theorems (Statement Only) <span class="tag med">Theory · 2–5 marks</span></h2>
+<div class="box formula"><span class="t">Fundamental Theorem of Game Theory (von Neumann's Minimax Theorem)</span>
+For every finite two-person zero-sum game with payoff matrix $A = [a_{ij}]_{m\times n}$:
+<ol><li><b>Pure-strategy inequality:</b> $\max_i \min_j a_{ij} \le \min_j \max_i a_{ij}$ (i.e. $\underline{V} \le \overline{V}$).</li>
+<li><b>Minimax–Maximin Theorem (Mixed Strategies):</b> When mixed strategies $p = (p_1,\dots,p_m)$ and $q = (q_1,\dots,q_n)$ are allowed, there always exists a unique real number $V$ (the value of the game) and optimal mixed strategies $p^*, q^*$ such that:
+$$\max_p \min_q E(p, q) = \min_q \max_p E(p, q) = V, \quad \text{where } E(p, q) = \sum_{i=1}^m \sum_{j=1}^n p_i a_{ij} q_j.$$</li></ol></div>
+<p><b>Intuition:</b> Even if a game has no pure saddle point ($\underline{V} &lt; \overline{V}$), allowing randomized (mixed) strategies always closes the gap so that A's maximum guaranteed expected gain equals B's minimum guaranteed expected loss.</p>
+</section>
+
+<!-- ================= 3.4 ================= -->
+<section class="topic" id="u3-mixed">
+<h2>3.4 Games Without Saddle Point — $2 \times 2$ Mixed Strategy <span class="tag hot">5–15 marks · frequent</span></h2>
+<div class="box obj"><span class="t">Learning objectives</span>Derive and apply the algebraic / oddments formulas for a $2\times 2$ game without a saddle point and verify the value.</div>
+<h3>Concept</h3>
+<p>When $\underline{V} &lt; \overline{V}$, any predictable pure strategy can be exploited by the opponent. Each player therefore mixes their strategies so that the opponent gets the <b>same expected payoff</b> regardless of which pure strategy they play.</p>
+<div class="box formula"><span class="t">$2\times 2$ Algebraic &amp; Oddments Formula</span>
+For matrix $\begin{pmatrix}a_{11} &amp; a_{12}\\ a_{21} &amp; a_{22}\end{pmatrix}$ with <b>no saddle point</b>, let $D = (a_{11}+a_{22}) - (a_{12}+a_{21})$:
+$$p_1 = \frac{a_{22}-a_{21}}{D}, \quad p_2 = \frac{a_{11}-a_{12}}{D} = 1-p_1$$
+$$q_1 = \frac{a_{22}-a_{12}}{D}, \quad q_2 = \frac{a_{11}-a_{21}}{D} = 1-q_1$$
+$$V = \frac{a_{11}a_{22} - a_{12}a_{21}}{D}$$
+<b>Oddments shortcut:</b> Row-1 oddment $= |a_{21}-a_{22}|$, Row-2 oddment $= |a_{11}-a_{12}|$ (swap the absolute row differences!). Divide each by their sum to get $p_1, p_2$. Same for columns to get $q_1, q_2$.</div>
+<h3>Worked example — PYQ 2023-24 Q8 (15 marks; also WBUT 2018 ODD)</h3>
+<p>Solve the payoff matrix $A = \begin{pmatrix}5 &amp; 1\\ 3 &amp; 4\end{pmatrix}$; determine optimal strategies and value of the game.</p>
+<div class="steps">
+<div class="step"><b>Step 1 – Check for saddle point.</b> Row minima: 1, 3 ⇒ Maximin = 3. Col maxima: 5, 4 ⇒ Minimax = 4. Since $3 \ne 4$, <b>no saddle point</b> → use mixed strategies.</div>
+<div class="step"><b>Step 2 – Compute $D$.</b> $a_{11}=5, a_{12}=1, a_{21}=3, a_{22}=4$.
+$$D = (5+4)-(1+3) = 9 - 4 = 5.$$</div>
+<div class="step"><b>Step 3 – Optimal strategies.</b>
+$$p_1 = \frac{4-3}{5} = \frac{1}{5}, \quad p_2 = \frac{5-1}{5} = \frac{4}{5}$$
+$$q_1 = \frac{4-1}{5} = \frac{3}{5}, \quad q_2 = \frac{5-3}{5} = \frac{2}{5}$$</div>
+<div class="step"><b>Step 4 – Value of the game &amp; verification.</b>
+$$V = \frac{5(4) - 1(3)}{5} = \frac{20 - 3}{5} = \frac{17}{5} = 3.4$$
+<b>Verify:</b> If A plays $(1/5, 4/5)$: against B1 → $5(\frac15)+3(\frac45)=\frac{17}{5}$ ✓; against B2 → $1(\frac15)+4(\frac45)=\frac{17}{5}$ ✓. Notice $3 &lt; 3.4 &lt; 4$ ($\underline{V} &lt; V &lt; \overline{V}$) ✓.
+<div class="box answer">$S_A = \left(\frac{1}{5},\, \frac{4}{5}\right)$, $S_B = \left(\frac{3}{5},\, \frac{2}{5}\right)$, Value $V = \frac{17}{5} = 3.4$.</div></div>
+</div>
+<div class="box warn"><span class="t">Common mistakes</span>Applying the $2\times 2$ formula when a saddle point already exists (gives negative or $>1$ probabilities!) · swapping $p_1$ and $p_2$ (always verify by plugging back into both columns).</div>
+</section>
+
+<!-- ================= 3.5 ================= -->
+<section class="topic" id="u3-dominance">
+<h2>3.5 Principle of Dominance <span class="tag hot">8–15 marks · frequent</span></h2>
+<div class="box obj"><span class="t">Learning objectives</span>Eliminate inferior rows and columns (pure and convex-combination dominance) to reduce a large game to $2\times 2$ or $1\times 1$.</div>
+<h3>Concept</h3>
+<p>A rational player will never choose a strategy that is always worse than (or equal to) another available strategy. Removing such <b>dominated</b> rows/columns shrinks the matrix without changing the optimal solution.</p>
+<div class="box formula"><span class="t">Dominance Rules</span>
+<ol><li><b>Row rule (Player A maximizes):</b> If every element of row $i \le$ corresponding element of row $k$ ($a_{ij} \le a_{kj}$ for all $j$), then row $i$ is dominated by row $k$ → <b>delete row $i$</b> (the smaller row).</li>
+<li><b>Column rule (Player B minimizes):</b> If every element of column $j \ge$ corresponding element of column $l$ ($a_{ij} \ge a_{il}$ for all $i$), then column $j$ is dominated by column $l$ → <b>delete column $j$</b> (the larger column).</li>
+<li><b>Modified (convex combination) dominance:</b> A row (or column) can also be deleted if it is dominated by a <b>weighted average</b> of two or more other rows (or columns).</li></ol></div>
+<h3>Worked example — WBUT 2008, 2011, 2016 EVEN</h3>
+<p>Solve the $4\times 4$ game by dominance: $\begin{pmatrix}3 &amp; 2 &amp; 4 &amp; 0\\ 3 &amp; 4 &amp; 2 &amp; 4\\ 4 &amp; 2 &amp; 4 &amp; 0\\ 0 &amp; 4 &amp; 0 &amp; 8\end{pmatrix}$ (no saddle point: $\underline{V}=2, \overline{V}=4$).</p>
+<div class="steps">
+<div class="step"><b>Step 1 – Row dominance:</b> Compare Row I $(3,2,4,0)$ and Row III $(4,2,4,0)$. Every entry of Row I $\le$ Row III ⇒ <b>delete Row I</b>. Remaining: II $(3,4,2,4)$, III $(4,2,4,0)$, IV $(0,4,0,8)$.</div>
+<div class="step"><b>Step 2 – Column dominance:</b> Compare Col I $(3,4,0)$ with Col III $(4,2,4)$? Not pure. Check average of Col III and Col IV: $\frac12(2+4, 4+0, 0+8) = (3, 2, 4)$. Compare with Col II $(4,2,4)$: every entry of Col II $\ge (3,2,4)$ ⇒ <b>delete Col II</b>. Compare Col I $(3,4,0)$ with $\frac12$Col III + $\frac12$Col IV? No, $(0 &lt; 4)$. Wait: check Row II $(3,2,4)$ against $\frac12\text{Row III} + \frac12\text{Row IV} = \frac12(4+0, 4+0, 0+8) = (2, 2, 4)$? No, $3 &gt; 2$. Instead compare Col I $(3,4,0)$ vs Col III $(2,4,0)$: every entry of Col I $\ge$ Col III ($3\ge2, 4\ge4, 0\ge0$) ⇒ <b>delete Col I</b>!</div>
+<div class="step"><b>Step 3 – Now remaining (Rows II, III, IV; Cols III, IV):</b> $\begin{pmatrix}2 &amp; 4\\ 4 &amp; 0\\ 0 &amp; 8\end{pmatrix}$. Take average of Row III and Row IV: $\frac12(4+0,\, 0+8) = (2, 4)$ which equals Row II $(2, 4)$ ⇒ <b>delete Row II</b>!</div>
+<div class="step"><b>Step 4 – Reduced $2\times 2$ game</b> (Rows III, IV; Cols III, IV): $\begin{pmatrix}4 &amp; 0\\ 0 &amp; 8\end{pmatrix}$.
+$D = (4+8)-(0+0) = 12$.<br>
+$p_3 = \frac{8-0}{12} = \frac{2}{3}$, $p_4 = \frac{4-0}{12} = \frac{1}{3}$; $q_3 = \frac{8-0}{12} = \frac{2}{3}$, $q_4 = \frac{4-0}{12} = \frac{1}{3}$; $V = \frac{32-0}{12} = \frac{8}{3}$.
+<div class="box answer">$S_A = \left(0,\, 0,\, \frac{2}{3},\, \frac{1}{3}\right)$, $S_B = \left(0,\, 0,\, \frac{2}{3},\, \frac{1}{3}\right)$, Value $V = \frac{8}{3}$.</div>
+<p class="muted">Note: In WBUT 2016 EVEN (same matrix with entry $(1,1)=2,(1,2)=1$), the organizer swaps $\frac13$ and $\frac23$; the verified answer is $\left(0,0,\frac23,\frac13\right)$.</p></div>
+</div>
+<div class="box warn"><span class="t">Common mistakes</span>Deleting the <i>larger</i> row or <i>smaller</i> column (remember: A wants big, B wants small!) · forgetting to put 0s for deleted strategies when writing the final strategy vector.</div>
+</section>
+
+<!-- ================= 3.6 ================= -->
+<section class="topic" id="u3-graph">
+<h2>3.6 Graphical Method ($2 \times n$ and $m \times 2$ Games) <span class="tag hot">15 marks · frequent</span></h2>
+<div class="box obj"><span class="t">Learning objectives</span>Plot payoff lines for a $2\times n$ or $m\times 2$ game, locate the maximin/minimax point on the envelope, reduce to a $2\times 2$ subgame, and solve.</div>
+<h3>Concept</h3>
+<p>When a game has <b>no saddle point</b> and one player has only <b>two strategies</b> ($2\times n$ or $m\times 2$), we can plot expected payoff as a straight line against a single probability $p_1 \in [0,1]$ (for $2\times n$) or $q_1 \in [0,1]$ (for $m\times 2$).</p>
+<div class="box formula"><span class="t">Envelope Rules</span>
+<ul><li><b>$2 \times n$ game (A has 2 rows):</b> Let A play $A_1$ with probability $p$ and $A_2$ with $1-p$. Each column $B_j$ gives a line $E_j(p) = a_{1j}p + a_{2j}(1-p)$ joining $(0, a_{2j})$ to $(1, a_{1j})$. Shade the <b>lower envelope</b> (minimum of all lines); find its <b>highest point</b> (maximin). The two lines intersecting there form the active $2\times 2$ subgame.</li>
+<li><b>$m \times 2$ game (B has 2 columns):</b> Let B play $B_1$ with probability $q$ and $B_2$ with $1-q$. Each row $A_i$ gives a line joining $(0, a_{i2})$ to $(1, a_{i1})$. Shade the <b>upper envelope</b> (maximum of all lines); find its <b>lowest point</b> (minimax).</li></ul></div>
+<h3>Worked example — PYQ 2023-24 Q11 (15 marks; also WBUT 2014 O, 2017 O, 2018 E)</h3>
+<p>Solve the rectangular game by graphical method: $A = \begin{pmatrix}1 &amp; 0 &amp; 4 &amp; 1\\ -1 &amp; 1 &amp; -2 &amp; 5\end{pmatrix}$.</p>
+<div class="steps">
+<div class="step"><b>Step 1 – Saddle point check.</b> Row minima: $0, -2$ ⇒ Maximin = 0. Col maxima: $1, 1, 4, 5$ ⇒ Minimax = 1. No saddle point.</div>
+<div class="step"><b>Step 2 – Write expected payoff equations</b> for A playing $(p, 1-p)$:
+<ul><li>$B_1$: $E_1 = 1\cdot p + (-1)(1-p) = 2p - 1$ (from $-1$ to $1$)</li>
+<li>$B_2$: $E_2 = 0\cdot p + 1(1-p) = 1 - p$ (from $1$ to $0$)</li>
+<li>$B_3$: $E_3 = 4p - 2(1-p) = 6p - 2$ (from $-2$ to $4$)</li>
+<li>$B_4$: $E_4 = p + 5(1-p) = 5 - 4p$ (from $5$ to $1$)</li></ul></div>
+<div class="step"><b>Step 3 – Plot &amp; find highest point of lower envelope.</b>
+<div class="plot game" data-game='{"m":[[1,0,4,1],[-1,1,-2,5]]}'></div>
+Looking at the red lower envelope, its peak is at the intersection of lines <b>$B_1$ and $B_2$</b> (note: $B_3$ and $B_4$ lie above this peak, since at $p=2/3$, $E_3=2 &gt; 1/3$ and $E_4=7/3 &gt; 1/3$).</div>
+<div class="step"><b>Step 4 – Solve the reduced $2\times 2$ game</b> (cols $B_1, B_2$): $\begin{pmatrix}1 &amp; 0\\ -1 &amp; 1\end{pmatrix}$.<br>
+$D = (1+1) - (0-1) = 3$.<br>
+$p_1 = \frac{1-(-1)}{3} = \frac{2}{3}$, $p_2 = \frac{1}{3}$; $q_1 = \frac{1-0}{3} = \frac{1}{3}$, $q_2 = \frac{2}{3}$, $q_3 = q_4 = 0$; $V = \frac{1(1)-0(-1)}{3} = \frac{1}{3}$.
+<div class="box answer">$S_A = \left(\frac{2}{3},\, \frac{1}{3}\right)$, $S_B = \left(\frac{1}{3},\, \frac{2}{3},\, 0,\, 0\right)$, Value $V = \frac{1}{3}$.</div></div>
+</div>
+<h3>Interactive exploration — WBUT 2017 EVEN (catching an organizer error!)</h3>
+<details><summary>Matrix [[3, 4, 1], [-2, -3, 3]] — See why B1 &amp; B3 intersect at the true peak (V = 11/7)</summary>
+<p>The organizer picked lines $B_2$ and $B_3$ and got $V = 15/9 \approx 1.67$, which is <i>above</i> the lower envelope! At $p=6/9$, $B_1$ gives $3(6/9)-2(3/9) = 12/9 = 4/3 &lt; 15/9$, so B can beat A by playing $B_1$. The true highest point of the lower envelope is where <b>$B_1$ and $B_3$</b> meet:</p>
+<div class="plot game" data-game='{"m":[[3,4,1],[-2,-3,3]]}'></div>
+<div class="box answer">True solution: $S_A = \left(\frac57, \frac27\right)$, $S_B = \left(\frac27, 0, \frac57\right)$, $V = \frac{11}{7} \approx 1.571$.</div></details>
+<div class="box hint"><span class="t">Exam preparation — PYQ map</span>Saddle point: 2023-24 Q3, 2024-25 Q4, 2016 O, 2019 E · $2\times 2$ mixed: 2023-24 Q8, 2015 E, 2018 O · Dominance: 2015 E, 2016 E/O, 2017 O, 2018 E/O, 2019 O · Graphical: 2023-24 Q11, 2015 O, 2016 E, 2017 E/O, 2018 E, 2019 E.</div>
+</section>
+
+</div></main>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Master Comparison Tables — MAKAUT Cloud Computing (PEC-IT701C)</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page-title="Comparison Tables">
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main-wrap">
+    <header class="topbar" id="topbar"></header>
+    <main class="content">
+      <div class="page-header">
+        <div class="eyebrow">High-Scoring Exam Comparisons • 5-Mark &amp; 15-Mark Favorites</div>
+        <h1>Master Cloud Computing Comparison Tables</h1>
+        <p class="lead">Every major exam-tested comparison across all 4 units consolidated in one clean reference hub.</p>
+      </div>
+
+      <section class="topic-section">
+        <h2 style="margin-top:0;font-family:var(--font-serif);">1. IaaS vs. PaaS vs. SaaS (SPI Models)</h2>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Parameter</th><th>IaaS</th><th>PaaS</th><th>SaaS</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Provides</strong></td><td>Virtual servers, storage, networks</td><td>OS, runtime, middleware, DB, dev tools</td><td>Ready-to-use browser applications</td></tr>
+            <tr><td><strong>Customer Manages</strong></td><td>OS, middleware, runtime, apps, data</td><td>Apps and data only</td><td>User settings and data only</td></tr>
+            <tr><td><strong>Provider Security</strong></td><td>Lowest built-in (facilities + hypervisor)</td><td>Moderate (up to OS &amp; runtime)</td><td>Highest built-in (full stack)</td></tr>
+            <tr><td><strong>Target User</strong></td><td>System Admins &amp; Cloud Architects</td><td>Software Developers</td><td>Business &amp; End Users</td></tr>
+            <tr><td><strong>Examples</strong></td><td>AWS EC2, S3, Rackspace, GCE</td><td>Google App Engine, Force.com, Heroku, Azure</td><td>Gmail, Salesforce.com, Office 365</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <section class="topic-section">
+        <h2 style="margin-top:0;font-family:var(--font-serif);">2. Public vs. Private vs. Hybrid vs. Community Cloud</h2>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Parameter</th><th>Public</th><th>Private</th><th>Community</th><th>Hybrid</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Ownership</strong></td><td>Third-party CSP</td><td>Single Enterprise</td><td>Group of Organizations</td><td>Enterprise + CSP</td></tr>
+            <tr><td><strong>Security</strong></td><td>Moderate (shared)</td><td>Highest (isolated)</td><td>High (domain-specific)</td><td>High (segmented)</td></tr>
+            <tr><td><strong>Cost</strong></td><td>Lowest (OpEx)</td><td>Highest (CapEx)</td><td>Shared cost</td><td>Optimized TCO</td></tr>
+            <tr><td><strong>Scalability</strong></td><td>Virtually unlimited</td><td>Hardware-limited</td><td>Moderate</td><td>High (Cloud Bursting)</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <section class="topic-section">
+        <h2 style="margin-top:0;font-family:var(--font-serif);">3. Type 1 (Bare-Metal) vs. Type 2 (Hosted) Hypervisors</h2>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Criteria</th><th>Type 1 Hypervisor</th><th>Type 2 Hypervisor</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Runs On</strong></td><td>Directly on physical hardware</td><td>As an app atop a Host OS</td></tr>
+            <tr><td><strong>Performance</strong></td><td>Near-native (enterprise production)</td><td>Lower (Host OS overhead)</td></tr>
+            <tr><td><strong>Security</strong></td><td>Stronger isolation</td><td>Depends on Host OS security</td></tr>
+            <tr><td><strong>Examples</strong></td><td>VMware ESXi, Hyper-V, Xen, KVM</td><td>Oracle VirtualBox, VMware Workstation</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <section class="topic-section">
+        <h2 style="margin-top:0;font-family:var(--font-serif);">4. Horizontal Scaling vs. Vertical Scaling</h2>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Criteria</th><th>Horizontal Scaling (Scale-Out)</th><th>Vertical Scaling (Scale-Up)</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Action</strong></td><td>Add more server instances behind a Load Balancer</td><td>Add more CPU/RAM to one existing server</td></tr>
+            <tr><td><strong>Downtime</strong></td><td>Zero downtime</td><td>Requires reboot/resize downtime</td></tr>
+            <tr><td><strong>Upper Limit</strong></td><td>Virtually unlimited</td><td>Capped by physical motherboard/chassis</td></tr>
+            <tr><td><strong>Fault Tolerance</strong></td><td>High (no single point of failure)</td><td>Low (single server SPOF)</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <section class="topic-section">
+        <h2 style="margin-top:0;font-family:var(--font-serif);">5. Full Virtualization (HVM) vs. Para-Virtualization (PV)</h2>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Criteria</th><th>Full Virtualization (HVM)</th><th>Para-Virtualization (PV)</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Guest OS</strong></td><td>Completely unmodified (Windows/Linux)</td><td>Modified kernel aware of hypervisor</td></tr>
+            <tr><td><strong>Mechanism</strong></td><td>Hardware CPU assist (Intel VT-x / AMD-V) or binary translation</td><td>Direct hypercalls to hypervisor</td></tr>
+            <tr><td><strong>Portability</strong></td><td>High (any standard OS runs)</td><td>Limited to open-source/paravirt kernels</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <section class="topic-section">
+        <h2 style="margin-top:0;font-family:var(--font-serif);">6. Amazon EC2 vs. Amazon S3 vs. Amazon EBS</h2>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Feature</th><th>Amazon EC2</th><th>Amazon S3</th><th>Amazon EBS</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Category</strong></td><td>Compute (Virtual Servers)</td><td>Object Storage (Buckets)</td><td>Block Storage (Virtual Disks)</td></tr>
+            <tr><td><strong>Access</strong></td><td>SSH / RDP / App Ports</td><td>HTTP/HTTPS REST API</td><td>Attached directly to 1 EC2 VM</td></tr>
+            <tr><td><strong>Best For</strong></td><td>Running web/app servers</td><td>Static assets, backups, media</td><td>OS boot volumes, SQL databases</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <section class="topic-section">
+        <h2 style="margin-top:0;font-family:var(--font-serif);">7. Traditional SOA vs. Event-Driven SOA &amp; Managed vs. Unmanaged Storage</h2>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Dimension</th><th>Traditional SOA</th><th>Event-Driven SOA (EDSOA)</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Communication</strong></td><td>Synchronous Request–Response (SOAP/REST)</td><td>Asynchronous Publish–Subscribe events via ESB</td></tr>
+            <tr><td><strong>Coupling</strong></td><td>Consumer knows endpoint/contract</td><td>Producer has zero knowledge of subscribers</td></tr>
+          </tbody>
+        </table></div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Dimension</th><th>Unmanaged Cloud Storage</th><th>Managed Cloud Storage</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Configuration</strong></td><td>Preconfigured by provider; no formatting control</td><td>Raw virtual storage provisioned via APIs for developers</td></tr>
+            <tr><td><strong>Examples</strong></td><td>Dropbox, Box, Google Drive</td><td>Amazon S3, Amazon EBS, EMC Atmos</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <div class="page-nav-footer">
+        <a class="btn" href="pyq.html">← Solved PYQs</a>
+        <a class="btn btn-primary" href="revision.html">Next: Last-Minute Revision →</a>
+      </div>
+    </main>
+  </div>
+</div>
+<script src="js/search-index.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

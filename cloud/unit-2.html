@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unit 2: Use of Platforms in Cloud Computing — MAKAUT PEC-IT701C</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page-title="Unit 2: Platforms & Virtualization">
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main-wrap">
+    <header class="topbar" id="topbar"></header>
+    <main class="content">
+
+      <div class="page-header">
+        <div class="eyebrow">Unit 2 • Prescribed Duration: 12 Hours (Largest Syllabus Unit)</div>
+        <h1>Use of Platforms in Cloud Computing</h1>
+        <p class="lead">Abstraction and virtualization technologies, mobility patterns, load balancing (ADC &amp; ADN), hypervisors, VMware vSphere &amp; OVF, cloud application porting, Force.com PaaS, Google Applications Portfolio, and the Microsoft Windows Azure Platform.</p>
+        <div class="meta-pills">
+          <span class="pill pill-blue">10 Core Syllabus Topics</span>
+          <span class="pill pill-teal">4 Architecture Diagrams</span>
+          <span class="pill pill-warn">Highest Exam Weightage (~35%)</span>
+        </div>
+      </div>
+
+      <div class="toc-box">
+        <h2>Unit 2 Contents</h2>
+        <ul class="toc-grid">
+          <li><a href="#u2-virtualization">2.1 Abstraction &amp; Virtualization Types</a></li>
+          <li><a href="#u2-mobility">2.2 Mobility Patterns (P2V..D2D)</a></li>
+          <li><a href="#u2-load-balancing">2.3 Load Balancing, ADC, ADN &amp; Google Cloud LB</a></li>
+          <li><a href="#u2-hypervisors">2.4 Hypervisors, VMware vSphere &amp; OVF</a></li>
+          <li><a href="#u2-porting">2.5 Porting Apps: Simple Cloud API &amp; AppZero</a></li>
+          <li><a href="#u2-paas-dev">2.6 PaaS: Salesforce.com, Force.com &amp; Drupal</a></li>
+          <li><a href="#u2-google">2.7 Google Applications Portfolio &amp; GAE</a></li>
+          <li><a href="#u2-azure">2.8 Microsoft Windows Azure Platform</a></li>
+          <li><a href="#u2-aws-eucalyptus">2.9 Amazon AWS (EC2, S3, EBS) &amp; Eucalyptus Private Cloud</a></li>
+          <li><a href="#u2-practice">2.10 Interactive Flashcards &amp; Unit 2 Quiz</a></li>
+        </ul>
+      </div>
+
+      <!-- 2.1 -->
+      <section class="topic-section" id="u2-virtualization">
+        <div class="topic-header">
+          <h2>2.1 Concepts of Abstraction &amp; Virtualization Technologies</h2>
+          <div class="topic-tools">
+            <label class="topic-check"><input type="checkbox" data-topic-id="u2-1"> Abstraction</label>
+            <label class="topic-check"><input type="checkbox" data-topic-id="u2-2"> Virt. Types</label>
+            <button class="bookmark-btn" data-bookmark-id="u2-virtualization" data-bookmark-title="2.1 Abstraction & Virtualization Types">☆ Bookmark</button>
+          </div>
+        </div>
+
+        <p><strong>Abstraction</strong> hides the complex physical details of computing resources (disk sectors, server rack locations, network cables) behind clean, simplified logical interfaces. <strong>Virtualization</strong> is the technical engine that implements abstraction by inserting a software layer between physical hardware and operating systems/applications, allowing one physical machine to behave as many isolated virtual machines—or many physical machines to act as one giant unified pool.</p>
+        <div class="callout analogy">
+          <span class="callout-title">💡 Beginner's Analogy: Car Steering Wheel (Abstraction) &amp; Hotel Rooms (Virtualization)</span>
+          <strong>Abstraction</strong> is like driving a car: you only press the accelerator and turn the steering wheel without needing to know how fuel injectors or pistons move inside the engine. <strong>Virtualization</strong> is like dividing one massive building into 20 locked, independent hotel rooms—every guest thinks they have their own private space, even though everyone shares the same building foundation, plumbing, and electricity!
+        </div>
+
+        <h3>Types of Virtualization Prescribed in Syllabus</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Type</th><th>How It Works</th><th>Examples</th><th>Primary Benefit</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Access Virtualization</strong></td>
+                <td>Abstracts how users connect to applications and data regardless of client device, OS, or physical location (often via thin-client protocols or virtual desktops).</td>
+                <td>Citrix XenDesktop, VMware Horizon (VDI), Remote Desktop</td>
+                <td>Device-independent secure access from anywhere.</td>
+              </tr>
+              <tr>
+                <td><strong>2. Application Virtualization</strong></td>
+                <td>Encapsulates an application and its runtime dependencies inside an isolated container so it runs on a host OS without being natively installed or modifying the host registry.</td>
+                <td>Microsoft App-V, VMware ThinApp, AppZero VAA, JVM</td>
+                <td>Eliminates DLL conflicts and simplifies rapid app rollout.</td>
+              </tr>
+              <tr>
+                <td><strong>3. CPU (Server / Hardware) Virtualization</strong></td>
+                <td>A hypervisor partitions a physical server's CPU(s) into multiple virtual CPUs (vCPUs) so several guest OS instances execute concurrently on one host. Includes <strong>Full Virtualization</strong> (unmodified guest OS via binary translation / Intel VT-x, AMD-V) and <strong>Para-virtualization</strong> (modified guest OS makes hypercalls directly to hypervisor).</td>
+                <td>VMware ESXi, Xen, KVM, Hyper-V</td>
+                <td>Server consolidation (boosts CPU utilization from ~15% to 75%+).</td>
+              </tr>
+              <tr>
+                <td><strong>4. Storage Virtualization</strong></td>
+                <td>Pools physical storage from multiple heterogeneous SAN/NAS disk arrays into a single logical storage volume managed centrally (Block-level or File-level).</td>
+                <td>VMware VMFS, IBM SAN Volume Controller, Amazon EBS/S3</td>
+                <td>Non-disruptive scaling, simplified backups, thin provisioning.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout exam">
+          <span class="callout-title">Exam Note: Full (HVM) vs. Para-Virtualization (PV), Process vs. System Virtualization &amp; 4 Core Characteristics</span>
+          <ul style="margin:6px 0 0;">
+            <li><strong>Full Virtualization (HVM) vs. Para-Virtualization (PV) (PYQ 2015):</strong> In <em>Full Virtualization (HVM)</em>, the guest OS is unmodified and unaware it is virtualized (uses Intel VT-x / AMD-V hardware assist; runs Windows &amp; Linux). In <em>Para-Virtualization (PV)</em>, the guest OS kernel is modified to make direct <em>hypercalls</em> to the hypervisor for lower overhead on older CPUs.</li>
+            <li><strong>Process-Level vs. System-Level Virtualization (PYQ 2015):</strong> <em>Process-level</em> virtualizes a single application runtime atop a Host OS (e.g., JVM, .NET CLR, Wine). <em>System-level</em> virtualizes an entire physical machine via a hypervisor (ESXi, KVM, Xen) to run multiple complete guest OSes.</li>
+            <li><strong>4 Characteristics of a Virtualized Environment (PYQ 2017):</strong> (1) <em>Partitioning</em> (multiple VMs on one host), (2) <em>Isolation</em> (fault/security containment between VMs), (3) <em>Encapsulation</em> (entire VM stored as portable files), and (4) <em>Hardware Independence</em> (VMs move across different server hardware seamlessly).</li>
+            <li><strong>Hypervisor Baseline Functions (PYQ 2017):</strong> CPU scheduling, memory isolation &amp; overcommit, virtual I/O device emulation, VM lifecycle operations (create/pause/snapshot/migrate), and security enforcement.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 2.2 -->
+      <section class="topic-section" id="u2-mobility">
+        <div class="topic-header">
+          <h2>2.2 Virtualization Mobility Patterns (P2V, V2V, V2P, P2P, D2C, C2C, C2D, D2D)</h2>
+          <div class="topic-tools">
+            <label class="topic-check"><input type="checkbox" data-topic-id="u2-3"> Studied</label>
+            <button class="bookmark-btn" data-bookmark-id="u2-mobility" data-bookmark-title="2.2 Virtualization Mobility Patterns">☆ Bookmark</button>
+          </div>
+        </div>
+
+        <p>Because virtualized workloads are encapsulated as portable disk images rather than tied to specific silicon, they can be migrated across physical servers, hypervisors, datacenters, and clouds. These migrations are categorized into <strong>8 standard mobility patterns</strong>:</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Pattern</th><th>Full Form</th><th>Source → Destination</th><th>Purpose &amp; Practical Example</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>P2V</strong></td><td>Physical to Virtual</td><td>Physical Server → Virtual Machine</td><td>Consolidating legacy physical servers onto VMware ESXi/KVM hosts to save power and rack space.</td></tr>
+              <tr><td><strong>V2V</strong></td><td>Virtual to Virtual</td><td>Virtual Machine → Virtual Machine</td><td>Moving a VM between different hosts or hypervisors (e.g., Hyper-V to VMware, or live migration via vMotion).</td></tr>
+              <tr><td><strong>V2P</strong></td><td>Virtual to Physical</td><td>Virtual Machine → Physical Server</td><td>Moving a VM back onto bare-metal hardware when an app needs dedicated non-virtualized GPU/hardware performance.</td></tr>
+              <tr><td><strong>P2P</strong></td><td>Physical to Physical</td><td>Physical Server → Physical Server</td><td>Hardware refresh or OS migration from an aging physical server directly to a new physical server.</td></tr>
+              <tr><td><strong>D2C</strong></td><td>Datacenter to Cloud</td><td>On-Premises Datacenter → Public Cloud</td><td>Cloud migration or cloud bursting—moving an enterprise web app from a local datacenter to AWS/Azure.</td></tr>
+              <tr><td><strong>C2C</strong></td><td>Cloud to Cloud</td><td>Cloud Provider A → Cloud Provider B</td><td>Multi-cloud portability or escaping vendor lock-in (e.g., migrating workloads from AWS to Google Cloud).</td></tr>
+              <tr><td><strong>C2D</strong></td><td>Cloud to Datacenter</td><td>Public Cloud → On-Premises Datacenter</td><td>Cloud repatriation—bringing sensitive data/apps back in-house due to regulatory compliance or cost control.</td></tr>
+              <tr><td><strong>D2D</strong></td><td>Datacenter to Datacenter</td><td>Enterprise Datacenter A → Datacenter B</td><td>Disaster recovery replication or relocating enterprise infrastructure to a newer corporate datacenter facility.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 2.3 -->
+      <section class="topic-section" id="u2-load-balancing">
+        <div class="topic-header">
+          <h2>2.3 Load Balancing, ADC, ADN &amp; Google Cloud Load Balancing</h2>
+          <div class="topic-tools">
+            <label class="topic-check"><input type="checkbox" data-topic-id="u2-4"> Studied</label>
+            <button class="bookmark-btn" data-bookmark-id="u2-load-balancing" data-bookmark-title="2.3 Load Balancing, ADC & ADN">☆ Bookmark</button>
+          </div>
+        </div>
+
+        <p><strong>Load Balancing</strong> is the process of distributing incoming client network traffic across multiple backend servers (physical or virtual) so that no single server becomes overwhelmed. It is essential for <strong>High Availability (HA)</strong>, <strong>Horizontal Scalability</strong>, <strong>Fault Tolerance</strong>, and low response latency.</p>
+        <div class="callout analogy">
+          <span class="callout-title">💡 Beginner's Analogy: Bank / Supermarket Queue Manager</span>
+          Imagine a busy supermarket with 5 billing counters. If all 50 shoppers line up at Counter 1 while Counters 2–5 sit empty, Counter 1 crashes! A <strong>Load Balancer</strong> is the floor manager standing at the entrance who sends each shopper to the shortest open counter—and if Counter 3's register breaks (fails a <em>health check</em>), the manager immediately stops sending shoppers there so nobody gets stuck.
+        </div>
+
+        <h3>Core Mechanisms &amp; Network Resources</h3>
+        <ul>
+          <li><strong>Distribution Algorithms:</strong> Round Robin, Weighted Round Robin, Least Connections, IP Hash, and Geographic/Latency-based routing.</li>
+          <li><strong>Health Checks:</strong> The load balancer continuously pings backend servers (HTTP 200 / TCP handshake). If a server fails, traffic is automatically rerouted to healthy nodes without user-visible downtime.</li>
+          <li><strong>Session Persistence (Sticky Sessions):</strong> Routes a user's sequential requests to the same backend server when stateful session data is held in memory.</li>
+        </ul>
+
+        <h3>Advanced Load Balancing: ADC and ADN</h3>
+        <ul>
+          <li><strong>Application Delivery Controller (ADC):</strong> A specialized Layer-4/Layer-7 network appliance (hardware or virtual) positioned in front of server farms. Beyond basic load balancing, an ADC performs <strong>SSL/TLS Offloading</strong> (decrypting HTTPS traffic to save web server CPU), HTTP compression, caching, Web Application Firewall (WAF) inspection, and content-based routing. <em>Vendors:</em> F5 BIG-IP, Citrix NetScaler.</li>
+          <li><strong>Application Delivery Network (ADN):</strong> A broader, geographically distributed WAN optimization layer built from multiple ADCs and edge nodes across the Internet. An ADN optimizes application delivery across wide-area networks using edge caching, traffic prioritization, TCP multiplexing, and global server load balancing (GSLB). <em>Vendors:</em> Akamai, Juniper, Blue Coat, CDNetworks.</li>
+        </ul>
+
+        <h3>Google Cloud as an Example of Load Balancing</h3>
+        <p>Google operates one of the world's largest global software-defined load balancing infrastructures (historically using DNS round-robin + Anycast VIPs + Maglev/GFE front-end servers). When millions of users query <code>google.com</code>, Google's global Anycast routing directs each request to the geographically nearest Point of Presence (PoP), where Layer-4 and Layer-7 load balancers distribute traffic across healthy regional server clusters in milliseconds—absorbing massive spikes without single points of failure.</p>
+
+        <div class="diagram-box">
+          <svg viewBox="0 0 740 215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Load Balancing, ADC and ADN Architecture">
+            <text x="370" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">Cloud Load Balancing Architecture (ADN → ADC / Load Balancer → Server Pool)</text>
+
+            <rect x="20" y="75" width="110" height="65" rx="8" fill="#f1f5f9" stroke="#475569"/>
+            <text x="75" y="103" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Global Clients</text>
+            <text x="75" y="121" text-anchor="middle" font-size="10" fill="#475569">Web / Mobile</text>
+
+            <line x1="130" y1="107" x2="170" y2="107" stroke="#0369a1" stroke-width="2"/>
+
+            <rect x="170" y="60" width="145" height="95" rx="8" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.5"/>
+            <text x="242" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#0c4a6e">ADN (WAN Layer)</text>
+            <text x="242" y="103" text-anchor="middle" font-size="10" fill="#0c4a6e">• Edge Caching</text>
+            <text x="242" y="119" text-anchor="middle" font-size="10" fill="#0c4a6e">• WAN Optimization</text>
+            <text x="242" y="135" text-anchor="middle" font-size="10" fill="#0c4a6e">• Geo Routing</text>
+
+            <line x1="315" y1="107" x2="355" y2="107" stroke="#0369a1" stroke-width="2"/>
+
+            <rect x="355" y="55" width="160" height="105" rx="8" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5"/>
+            <text x="435" y="78" text-anchor="middle" font-size="11" font-weight="700" fill="#134e4a">ADC / Load Balancer</text>
+            <text x="435" y="97" text-anchor="middle" font-size="10" fill="#115e59">• L4/L7 Distribution</text>
+            <text x="435" y="113" text-anchor="middle" font-size="10" fill="#115e59">• SSL Offloading &amp; WAF</text>
+            <text x="435" y="129" text-anchor="middle" font-size="10" fill="#115e59">• Health Checks</text>
+            <text x="435" y="145" text-anchor="middle" font-size="10" fill="#115e59">• Session Persistence</text>
+
+            <!-- Fan out arrows -->
+            <line x1="515" y1="80" x2="570" y2="55" stroke="#0f766e" stroke-width="2"/>
+            <line x1="515" y1="107" x2="570" y2="107" stroke="#0f766e" stroke-width="2"/>
+            <line x1="515" y1="135" x2="570" y2="160" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+            <rect x="570" y="36" width="145" height="40" rx="6" fill="#dcfce7" stroke="#15803d"/>
+            <text x="642" y="60" text-anchor="middle" font-size="11" font-weight="600" fill="#14532d">VM Server 1 (Healthy ✓)</text>
+
+            <rect x="570" y="88" width="145" height="40" rx="6" fill="#dcfce7" stroke="#15803d"/>
+            <text x="642" y="112" text-anchor="middle" font-size="11" font-weight="600" fill="#14532d">VM Server 2 (Healthy ✓)</text>
+
+            <rect x="570" y="142" width="145" height="40" rx="6" fill="#fee2e2" stroke="#b91c1c"/>
+            <text x="642" y="166" text-anchor="middle" font-size="11" font-weight="600" fill="#7f1d1d">VM Server 3 (Failed ✗)</text>
+          </svg>
+          <div class="diagram-caption">Figure 2.1: Advanced Load Balancing showing ADN, ADC, automatic health checks, and failover around a failed node.</div>
+        </div>
+      </section>
+
+      <!-- 2.4 -->
+      <section class="topic-section" id="u2-hypervisors">
+        <div class="topic-header">
+          <h2>2.4 Hypervisors, VMware vSphere &amp; Open Virtualization Format (OVF)</h2>
+          <div class="topic-tools">
+            <label class="topic-check"><input type="checkbox" data-topic-id="u2-5"> Hypervisors</label>
+            <label class="topic-check"><input type="checkbox" data-topic-id="u2-6"> vSphere/OVF</label>
+            <button class="bookmark-btn" data-bookmark-id="u2-hypervisors" data-bookmark-title="2.4 Hypervisors, vSphere & OVF">☆ Bookmark</button>
+          </div>
+        </div>
+
+        <p>A <strong>Hypervisor</strong>—also called a <strong>Virtual Machine Monitor (VMM)</strong>—is a software, firmware, or hardware layer that creates, executes, and isolates multiple Virtual Machines (VMs) on a single physical host computer, dynamically allocating CPU, RAM, disk, and network I/O to each guest OS.</p>
+        <div class="callout analogy">
+          <span class="callout-title">💡 Beginner's Analogy: Type 1 vs. Type 2 Hypervisor in Simple Words</span>
+          <ul>
+            <li><strong>Type 1 (Bare-Metal):</strong> You install the hypervisor <em>directly onto a blank server</em>—no Windows or Linux underneath. Because there is no middleman OS slowing it down, it is super fast and secure (used inside AWS, Azure, and corporate datacenters).</li>
+            <li><strong>Type 2 (Hosted):</strong> You already have Windows or macOS on your laptop, and you install a regular program like <em>VirtualBox</em> to run Ubuntu inside a window. Easy for students and testing, but slower because Windows/macOS sits in between.</li>
+          </ul>
+          <strong>OVF (Open Virtualization Format)</strong> is simply a universal "shipping container" (<code>.ovf</code> / <code>.ova</code>) so a VM packed in VMware can be unpacked cleanly inside VirtualBox or KVM without getting locked to one company.
+        </div>
+
+        <div class="diagram-box">
+          <svg viewBox="0 0 740 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Type 1 vs Type 2 Hypervisor Architecture">
+            <!-- Type 1 -->
+            <text x="185" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#0369a1">Type 1: Bare-Metal Hypervisor</text>
+            <rect x="35" y="40" width="90" height="45" rx="5" fill="#e0f2fe" stroke="#0369a1"/>
+            <text x="80" y="60" text-anchor="middle" font-size="10" font-weight="700" fill="#0c4a6e">App 1</text>
+            <text x="80" y="74" text-anchor="middle" font-size="9" fill="#0c4a6e">Guest OS 1</text>
+
+            <rect x="140" y="40" width="90" height="45" rx="5" fill="#e0f2fe" stroke="#0369a1"/>
+            <text x="185" y="60" text-anchor="middle" font-size="10" font-weight="700" fill="#0c4a6e">App 2</text>
+            <text x="185" y="74" text-anchor="middle" font-size="9" fill="#0c4a6e">Guest OS 2</text>
+
+            <rect x="245" y="40" width="90" height="45" rx="5" fill="#e0f2fe" stroke="#0369a1"/>
+            <text x="290" y="60" text-anchor="middle" font-size="10" font-weight="700" fill="#0c4a6e">App 3</text>
+            <text x="290" y="74" text-anchor="middle" font-size="9" fill="#0c4a6e">Guest OS 3</text>
+
+            <rect x="35" y="98" width="300" height="48" rx="6" fill="#0369a1"/>
+            <text x="185" y="120" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">Type 1 Hypervisor (Bare-Metal)</text>
+            <text x="185" y="136" text-anchor="middle" font-size="10" fill="#e0f2fe">VMware ESXi • Xen • Microsoft Hyper-V • KVM</text>
+
+            <rect x="35" y="158" width="300" height="48" rx="6" fill="#334155"/>
+            <text x="185" y="186" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">Physical Server Hardware (CPU, RAM, NIC, Disk)</text>
+
+            <!-- Type 2 -->
+            <text x="555" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">Type 2: Hosted Hypervisor</text>
+            <rect x="405" y="40" width="140" height="36" rx="5" fill="#ccfbf1" stroke="#0f766e"/>
+            <text x="475" y="62" text-anchor="middle" font-size="10" font-weight="700" fill="#134e4a">App 1 / Guest OS 1</text>
+
+            <rect x="565" y="40" width="140" height="36" rx="5" fill="#ccfbf1" stroke="#0f766e"/>
+            <text x="635" y="62" text-anchor="middle" font-size="10" font-weight="700" fill="#134e4a">App 2 / Guest OS 2</text>
+
+            <rect x="405" y="86" width="300" height="36" rx="6" fill="#0f766e"/>
+            <text x="555" y="109" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">Type 2 Hypervisor (VirtualBox, VMware Workstation)</text>
+
+            <rect x="405" y="130" width="300" height="34" rx="6" fill="#fef3c7" stroke="#b45309"/>
+            <text x="555" y="152" text-anchor="middle" font-size="11" font-weight="700" fill="#78350f">Host Operating System (Windows / macOS / Linux)</text>
+
+            <rect x="405" y="172" width="300" height="34" rx="6" fill="#334155"/>
+            <text x="555" y="194" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">Physical Hardware (Laptop / Desktop)</text>
+          </svg>
+          <div class="diagram-caption">Figure 2.2: Architectural comparison of Type 1 (Bare-Metal) vs. Type 2 (Hosted) Hypervisors.</div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Feature</th><th>Type 1 (Bare-Metal / Native)</th><th>Type 2 (Hosted)</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Installation</strong></td><td>Runs directly on physical server hardware (no Host OS).</td><td>Installed as a software application on top of a Host OS.</td></tr>
+              <tr><td><strong>Performance &amp; Overhead</strong></td><td>Near-native speed; lowest latency and overhead.</td><td>Lower performance due to Host OS scheduling overhead.</td></tr>
+              <tr><td><strong>Security &amp; Isolation</strong></td><td>Superior (no vulnerable Host OS attack surface).</td><td>Dependent on security and stability of the Host OS.</td></tr>
+              <tr><td><strong>Use Case</strong></td><td>Enterprise datacenters, IaaS clouds (AWS, Azure, GCP).</td><td>Personal laptops, software testing, classroom labs.</td></tr>
+              <tr><td><strong>Examples</strong></td><td>VMware ESXi, Citrix XenServer, Microsoft Hyper-V, KVM.</td><td>Oracle VirtualBox, VMware Workstation, Parallels Desktop.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>VMware vSphere &amp; Machine Imaging</h3>
+        <div class="diagram-box">
+          <img class="org-diagram-img" src="images/org_vsphere.png" alt="MAKAUT Organizer Diagram: VMware vSphere Cloud Computing Infrastructure Model" loading="lazy">
+          <div class="diagram-caption">Figure 2.2 (b): Official MAKAUT Organizer Diagram — VMware vSphere Cloud Computing Infrastructure Model (vCompute, vNetwork, vStorage, vCenter &amp; ESXi).</div>
+        </div>
+        <p><strong>VMware vSphere</strong> is an industry-leading enterprise cloud infrastructure platform built around the <strong>ESXi</strong> Type 1 hypervisor and <strong>vCenter Server</strong> management console. Key vSphere components frequently asked in MAKAUT exams include:</p>
+        <ul>
+          <li><strong>vMotion:</strong> Live migration of running virtual machines from one physical ESXi host to another with <em>zero downtime</em> and active memory/network state preserved.</li>
+          <li><strong>Distributed Resource Scheduler (DRS):</strong> Continuously monitors CPU and memory across a cluster and automatically uses vMotion to balance workloads across hosts.</li>
+          <li><strong>vNetwork Distributed Switch (DVS):</strong> Centralized virtual networking switch spanning multiple ESXi hosts for consistent VLANs, policies, and traffic shaping.</li>
+          <li><strong>VMFS (Virtual Machine File System):</strong> High-performance clustered file system allowing multiple ESXi servers to read/write shared SAN storage simultaneously.</li>
+          <li><strong>vSphere Machine Imaging:</strong> Encapsulates a VM's entire state (virtual disks <code>.vmdk</code>, configuration <code>.vmx</code>, BIOS, snapshots) into reusable <strong>VM Templates</strong> for rapid cloning and deployment.</li>
+        </ul>
+
+        <h3>Open Virtualization Format (OVF)</h3>
+        <p><strong>OVF</strong> (standardized by the <strong>DMTF</strong> — Distributed Management Task Force) is an open, vendor-neutral packaging standard for distributing portable virtual machines and virtual appliances across different hypervisors (VMware, VirtualBox, Xen, KVM). An OVF package consists of an XML descriptor file (<code>.ovf</code>) describing CPU/RAM/network metadata, virtual disk images (<code>.vmdk</code>), and optional manifest/digital certificate files (<code>.mf</code>, <code>.cert</code>) for integrity verification. When archived into a single tarball file, it uses the <code>.ova</code> extension. <strong>Why OVF is important:</strong> It prevents hypervisor vendor lock-in, supports digital signing for security, and automates multi-VM deployment.</p>
+      </section>
+
+      <!-- 2.5 -->
+      <section class="topic-section" id="u2-porting">
+        <div class="topic-header">
+          <h2>2.5 Porting Applications in the Cloud: Simple Cloud API &amp; AppZero</h2>
+          <div class="topic-tools">
+            <label class="topic-check"><input type="checkbox" data-topic-id="u2-7"> Studied</label>
+            <button class="bookmark-btn" data-bookmark-id="u2-porting" data-bookmark-title="2.5 Simple Cloud API & AppZero VAA">☆ Bookmark</button>
+          </div>
+        </div>
+
+        <p>Moving an application from one cloud provider to another—or from an on-premises server to the cloud—is challenging because every vendor uses proprietary APIs and OS configurations. Two prescribed technologies solve this portability problem:</p>
+
+        <h3>1. Simple Cloud API</h3>
+        <p>Initiated by <strong>Zend Technologies</strong> with founding support from <strong>IBM, Microsoft, Rackspace, Nirvanix, and GoGrid</strong>, the <strong>Simple Cloud API</strong> is an open-source, vendor-independent PHP interface (integrated as <code>Zend_Cloud</code>) that lets developers write cloud code once and run it across multiple cloud providers without rewriting storage or queue calls. It standardizes three core interfaces:</p>
+        <ul>
+          <li><strong>File Storage Services:</strong> Unified API over Amazon S3, Windows Azure Blob Storage, Nirvanix, and local storage.</li>
+          <li><strong>Document Storage Services:</strong> Unified API over Amazon SimpleDB and Windows Azure Table Storage.</li>
+          <li><strong>Simple Queue Services:</strong> Unified API over Amazon SQS and Windows Azure Queue Storage.</li>
+        </ul>
+
+        <h3>2. AppZero Virtual Application Appliance (VAA)</h3>
+        <p><strong>AppZero</strong> solves OS-level application migration by packaging an application and all its dependencies (DLLs, registries, runtime files, configurations) into a lightweight, OS-independent container called a <strong>Virtual Application Appliance (VAA)</strong>—without needing to bundle a full guest operating system like a heavy VM image.</p>
+        <ul>
+          <li><strong>AppZero Creator:</strong> Wizard that captures an existing server application and builds a portable VAA container.</li>
+          <li><strong>AppZero Admin:</strong> Management tool to inspect, configure, and govern VAA packages.</li>
+          <li><strong>AppZero Director:</strong> Deploys and launches the VAA runtime onto any target cloud or physical server with zero impact on the host OS.</li>
+          <li><strong>AppZero Dissolve:</strong> Optional utility that removes the virtualization wrapper and installs the encapsulated app natively into the destination OS.</li>
+        </ul>
+      </section>
+
+      <!-- 2.6 -->
+      <section class="topic-section" id="u2-paas-dev">
+        <div class="topic-header">
+          <h2>2.6 PaaS Application Development: Salesforce.com, Force.com &amp; Drupal</h2>
+          <div class="topic-tools">
+            <label class="topic-check"><input type="checkbox" data-topic-id="u2-8"> Studied</label>
+            <button class="bookmark-btn" data-bookmark-id="u2-paas-dev" data-bookmark-title="2.6 Salesforce.com, Force.com & Drupal">☆ Bookmark</button>
+          </div>
+        </div>
+
+        <h3>Distinction Between SaaS and PaaS: Salesforce.com vs. Force.com</h3>
+        <p><strong>Salesforce.com</strong> is the world's leading <strong>SaaS</strong> platform for <strong>Customer Relationship Management (CRM)</strong>—providing ready-to-use sales tracking, lead management, marketing automation, and customer service dashboards over a browser. Recognizing that enterprises wanted to build custom business apps on the same scalable multi-tenant architecture, Salesforce exposed its underlying platform as <strong>Force.com</strong>—a full <strong>PaaS</strong> environment.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Parameter</th><th>Salesforce.com (SaaS)</th><th>Force.com (PaaS)</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Service Model</strong></td><td>Software as a Service (ready-to-use CRM).</td><td>Platform as a Service (custom app builder).</td></tr>
+              <tr><td><strong>Primary Users</strong></td><td>Sales teams, marketers, customer support agents.</td><td>Software developers and enterprise architects.</td></tr>
+              <tr><td><strong>Core Technologies</strong></td><td>Pre-built Sales Cloud, Service Cloud, Chatter, AppExchange.</td><td><strong>Apex</strong> (Java-like cloud language), <strong>Visualforce</strong> (UI markup), Metadata-driven multi-tenant DB, REST/SOAP APIs.</td></tr>
+              <tr><td><strong>Customization</strong></td><td>Point-and-click configuration of CRM fields &amp; reports.</td><td>Full custom business logic, workflows, and standalone enterprise apps.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>PaaS Application Frameworks &amp; Drupal CMS</h3>
+        <p><strong>PaaS Application Frameworks</strong> provide unified browser/IDE environments, pre-built database abstractions, and deployment pipelines (e.g., Ruby on Rails on Heroku, Django on GAE, Force.com, and cloud-hosted Content Management Systems). <strong>Drupal</strong> is a widely used open-source PHP-based <strong>Content Management System (CMS)</strong> and web application framework frequently deployed on PaaS clouds. Its key utilities include modular architecture (thousands of community plugins), fine-grained role-based user access, multi-site content publishing, strong security, taxonomy/content organization, and API-first extensibility for large enterprise portals.</p>
+      </section>
+
+      <!-- 2.7 -->
+      <section class="topic-section" id="u2-google">
+        <div class="topic-header">
+          <h2>2.7 Google Applications Portfolio &amp; Google App Engine</h2>
+          <div class="topic-tools">
+            <label class="topic-check"><input type="checkbox" data-topic-id="u2-9"> Studied</label>
+            <button class="bookmark-btn" data-bookmark-id="u2-google" data-bookmark-title="2.7 Google Applications Portfolio & GAE">☆ Bookmark</button>
+          </div>
+        </div>
+
+        <div class="callout modern">
+          <span class="callout-title">Historical Syllabus Context vs. Modern Naming</span>
+          The MAKAUT syllabus prescribes Google's classic cloud portfolio names: <em>AdWords</em> (rebranded to <strong>Google Ads</strong> in 2018), <em>Google Apps / Productivity Services</em> (now <strong>Google Workspace</strong>), and <em>Google Web Toolkit (GWT)</em>. Learn the prescribed syllabus terms for exams while noting their modern equivalents.
+        </div>
+
+        <ul>
+          <li><strong>Indexed Search (Surface Web):</strong> Google's distributed web crawlers (Googlebot) continuously fetch public web pages, parse keywords and hyperlink authority (PageRank), and store massive inverted indexes across Google's cloud datacenters for millisecond query retrieval.</li>
+          <li><strong>Deep Web vs. Dark Web:</strong>
+            <ul>
+              <li><em>Deep Web:</em> All web content <strong>not indexed</strong> by standard search engines—such as password-protected banking portals, private emails, academic databases, and medical records (~90%+ of web data). Completely legal and everyday.</li>
+              <li><em>Dark Web:</em> A small, intentionally hidden subset of the Deep Web hosted on encrypted overlay networks (such as <strong>Tor</strong> <code>.onion</code> or I2P) requiring specialized anonymizing browsers. Used both for privacy/whistleblowing and illicit marketplaces.</li>
+            </ul>
+          </li>
+          <li><strong>Aggregation &amp; Disintermediation:</strong> <em>Aggregation</em> means collecting content, news, or data from thousands of dispersed web sources into one unified cloud portal (e.g., Google News, Google Shopping). <em>Disintermediation</em> means removing traditional middlemen (travel agents, print yellow pages, physical software distributors) by connecting consumers directly to providers via cloud platforms.</li>
+          <li><strong>Productivity Applications &amp; Services:</strong> Browser-based SaaS office tools—Gmail, Google Docs, Google Sheets, Google Calendar, Google Talk/Meet—allowing real-time multi-user cloud collaboration.</li>
+          <li><strong>Google AdWords:</strong> Google's cloud advertising platform where advertisers bid on search keywords to display targeted ads alongside search results. Uses <strong>CPC (Cost-Per-Click)</strong> billing—advertisers pay only when a user clicks their ad—offering measurable ROI, geographic targeting, and instant budget control.</li>
+          <li><strong>Google Analytics:</strong> A free cloud web-analytics SaaS service. Website owners embed a small JavaScript tracking snippet; Google's cloud collects visitor traffic, bounce rates, demographics, referral sources, and conversion funnels into interactive dashboards.</li>
+          <li><strong>Google Translate:</strong> A cloud-hosted SaaS neural/statistical machine translation service accessible via web, mobile app, and Cloud Translation API across 100+ languages.</li>
+          <li><strong>Google Web Toolkit (GWT) &amp; Google APIs:</strong> <em>GWT</em> is an open-source development toolkit allowing developers to write complex AJAX web front-ends in <strong>Java</strong>, which GWT compiles into optimized cross-browser JavaScript. <em>Google APIs</em> expose Google's cloud services (Maps, YouTube, Search, AJAX, Calendar, AdSense) via REST/JSON so developers can embed Google functionality into third-party apps (compatible with Java, Python, PHP, JavaScript, etc.).</li>
+        </ul>
+
+        <h3>Google App Engine (GAE) — PaaS Architecture &amp; Features</h3>
+        <p><strong>Google App Engine (GAE)</strong> is Google's flagship <strong>PaaS</strong> platform for developing and hosting scalable web applications directly on Google's infrastructure. Developers upload code (originally Python and Java; later Go, PHP, Node.js), and GAE automatically handles provisioning, load balancing, OS patching, and horizontal autoscaling.</p>
+        <ul>
+          <li><strong>Key Features &amp; Web Hosting Services:</strong> Automatic scaling &amp; load balancing, sandboxed runtime isolation, built-in <strong>Datastore</strong> (NoSQL) &amp; Memcache, Task Queues &amp; Cron Jobs, integrated Google Account authentication, custom domain mapping, versioning/traffic splitting, and generous free-tier quota billing.</li>
+        </ul>
+
+        <div class="diagram-box">
+          <svg viewBox="0 0 720 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Google App Engine Architecture">
+            <text x="360" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">Google App Engine (GAE) PaaS Architecture</text>
+            <rect x="20" y="65" width="110" height="60" rx="8" fill="#f1f5f9" stroke="#475569"/>
+            <text x="75" y="92" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Web / Mobile</text>
+            <text x="75" y="109" text-anchor="middle" font-size="10" fill="#475569">HTTP Requests</text>
+
+            <line x1="130" y1="95" x2="170" y2="95" stroke="#0369a1" stroke-width="2"/>
+
+            <rect x="170" y="55" width="125" height="80" rx="8" fill="#e0f2fe" stroke="#0369a1"/>
+            <text x="232" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#0c4a6e">Google Front-End</text>
+            <text x="232" y="102" text-anchor="middle" font-size="10" fill="#0c4a6e">Load Balancer &amp;</text>
+            <text x="232" y="117" text-anchor="middle" font-size="10" fill="#0c4a6e">Auto-Scaler</text>
+
+            <line x1="295" y1="95" x2="335" y2="95" stroke="#0369a1" stroke-width="2"/>
+
+            <rect x="335" y="42" width="175" height="108" rx="8" fill="#ccfbf1" stroke="#0f766e"/>
+            <text x="422" y="64" text-anchor="middle" font-size="11" font-weight="700" fill="#134e4a">Sandboxed App Instances</text>
+            <rect x="352" y="75" width="140" height="28" rx="4" fill="#fff" stroke="#0f766e"/>
+            <text x="422" y="93" text-anchor="middle" font-size="10" fill="#0f172a">Python / Java / Go App</text>
+            <rect x="352" y="110" width="140" height="28" rx="4" fill="#fff" stroke="#0f766e"/>
+            <text x="422" y="128" text-anchor="middle" font-size="10" fill="#0f172a">Auto-scaled Replica</text>
+
+            <line x1="510" y1="95" x2="545" y2="95" stroke="#0f766e" stroke-width="2"/>
+
+            <rect x="545" y="38" width="155" height="122" rx="8" fill="#fef3c7" stroke="#b45309"/>
+            <text x="622" y="59" text-anchor="middle" font-size="11" font-weight="700" fill="#78350f">GAE Managed Services</text>
+            <text x="622" y="80" text-anchor="middle" font-size="10" fill="#78350f">• Cloud Datastore</text>
+            <text x="622" y="98" text-anchor="middle" font-size="10" fill="#78350f">• Memcache &amp; Blobstore</text>
+            <text x="622" y="116" text-anchor="middle" font-size="10" fill="#78350f">• Task Queues / Cron</text>
+            <text x="622" y="134" text-anchor="middle" font-size="10" fill="#78350f">• Users / Mail / URL Fetch</text>
+          </svg>
+          <div class="diagram-caption">Figure 2.3: Google App Engine sandboxed runtime, front-end auto-scaler, and managed cloud services.</div>
+        </div>
+      </section>
+
+      <!-- 2.8 -->
+      <section class="topic-section" id="u2-azure">
+        <div class="topic-header">
+          <h2>2.8 Microsoft Windows Azure Platform</h2>
+          <div class="topic-tools">
+            <label class="topic-check"><input type="checkbox" data-topic-id="u2-10"> Studied</label>
+            <button class="bookmark-btn" data-bookmark-id="u2-azure" data-bookmark-title="2.8 Microsoft Windows Azure Platform">☆ Bookmark</button>
+          </div>
+        </div>
+
+        <div class="callout modern">
+          <span class="callout-title">Historical Syllabus Context vs. Modern Naming</span>
+          The syllabus uses Microsoft's original 2010–2013 cloud nomenclature: <strong>Windows Azure</strong> (now <em>Microsoft Azure</em>), <strong>Windows Azure AppFabric</strong> (evolved into <em>Azure Service Bus</em> &amp; <em>Microsoft Entra ID</em>), <strong>SQL Azure</strong> (now <em>Azure SQL Database</em>), and <strong>Windows Live Services</strong> (now <em>Microsoft Account / Outlook.com / OneDrive</em>). Always write the syllabus names in MAKAUT exams!
+        </div>
+
+        <p><strong>Microsoft's Approach:</strong> Microsoft designed the <strong>Windows Azure Platform</strong> as a flexible cloud operating system combining PaaS and IaaS capabilities so enterprise .NET/Visual Studio developers (and Java/PHP developers) could build, host, and scale cloud applications seamlessly alongside on-premises Windows Server datacenters ("Software + Services" strategy).</p>
+        <div class="callout analogy">
+          <span class="callout-title">💡 Beginner's Walkthrough: How Windows Azure Pieces Fit Together</span>
+          Suppose you build an online photo-editing website on Windows Azure: (1) Users upload photos to your <strong>Web Role</strong> (website front-end); (2) The raw photos are saved in <strong>Azure Blob Storage</strong> and a job ticket is dropped into an <strong>Azure Queue</strong>; (3) A background <strong>Worker Role</strong> picks up the ticket, applies filters, and saves user account records in <strong>SQL Azure</strong> (via the TDS protocol); (4) Popular photos are cached globally on <strong>Azure CDN</strong> for instant loading; (5) The <strong>Fabric Controller</strong> quietly watches every server and restarts any crashed VM automatically!
+        </div>
+
+        <h3>Main Elements of Windows Azure Architecture</h3>
+        <ol>
+          <li><strong>Windows Azure Compute:</strong> Runs cloud applications inside virtualized Windows Server instances called <strong>Web Roles</strong> (front-end IIS web servers), <strong>Worker Roles</strong> (background processing jobs), and <strong>VM Roles</strong>.</li>
+          <li><strong>Windows Azure Storage:</strong> Durable, replicated cloud storage offering <strong>Blobs</strong> (unstructured files/videos), <strong>Tables</strong> (NoSQL key-attribute entities), and <strong>Queues</strong> (reliable asynchronous messaging between Web and Worker roles).</li>
+          <li><strong>Windows Azure Fabric Controller:</strong> The "brain" of Azure—an automated datacenter management kernel that monitors every server and VM, deploys applications, balances loads, applies OS patches, and automatically restarts failed instances.</li>
+          <li><strong>Windows Azure AppFabric:</strong> Middleware connecting cloud apps with on-premises enterprise networks through two flagship services:
+            <ul>
+              <li><em>AppFabric Service Bus:</em> Secure message relay allowing cloud applications to communicate safely with on-premises systems behind corporate firewalls/NATs.</li>
+              <li><em>AppFabric Access Control Service (ACS):</em> Claims-based federated identity and access control mechanism supporting standards like SAML, OAuth, and Active Directory—issuing cryptographically signed tokens so apps delegate authentication safely (asked in MAKAUT 2024–25 Q11c!).</li>
+            </ul>
+          </li>
+          <li><strong>Content Delivery Network (CDN):</strong> Globally distributed edge cache nodes that store static Windows Azure Blob assets (images, scripts, videos) close to end-users to slash latency and offload origin servers.</li>
+          <li><strong>SQL Azure:</strong> Microsoft's cloud-based Relational Database Management System (RDBMS) built on SQL Server technology. Provides high availability, automatic replication, T-SQL compatibility, and is accessed over the network using the <strong>Tabular Data Stream (TDS)</strong> protocol (frequently asked 1-mark PYQ: 2024–25 Q1(III)!).</li>
+          <li><strong>Windows Live Services:</strong> Consumer cloud services—Windows Live ID (authentication), Windows Live Hotmail, SkyDrive/OneDrive, Messenger, and Live Mesh—providing personal cloud identity and synchronization.</li>
+        </ol>
+
+        <div class="diagram-box">
+          <svg viewBox="0 0 740 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Windows Azure Platform Architecture">
+            <text x="370" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">Microsoft Windows Azure Platform Architecture</text>
+
+            <!-- Top Layer: User & On-Prem -->
+            <rect x="30" y="34" width="680" height="36" rx="6" fill="#f1f5f9" stroke="#64748b"/>
+            <text x="370" y="57" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">End Users • Browsers • On-Premises Enterprise Apps • Windows Live Services • CDN Edge Nodes</text>
+
+            <!-- Middle Layer: 3 Pillars -->
+            <rect x="30" y="84" width="215" height="86" rx="8" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.5"/>
+            <text x="137" y="106" text-anchor="middle" font-size="12" font-weight="700" fill="#0c4a6e">Windows Azure</text>
+            <text x="137" y="126" text-anchor="middle" font-size="10" fill="#0c4a6e">• Compute (Web/Worker Roles)</text>
+            <text x="137" y="142" text-anchor="middle" font-size="10" fill="#0c4a6e">• Storage (Blobs, Tables, Queues)</text>
+            <text x="137" y="158" text-anchor="middle" font-size="10" fill="#0c4a6e">• Content Delivery Network</text>
+
+            <rect x="262" y="84" width="215" height="86" rx="8" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5"/>
+            <text x="369" y="106" text-anchor="middle" font-size="12" font-weight="700" fill="#134e4a">SQL Azure</text>
+            <text x="369" y="126" text-anchor="middle" font-size="10" fill="#115e59">• Cloud Relational Database</text>
+            <text x="369" y="142" text-anchor="middle" font-size="10" fill="#115e59">• Accessed via TDS Protocol</text>
+            <text x="369" y="158" text-anchor="middle" font-size="10" fill="#115e59">• Auto-Replicated &amp; Managed</text>
+
+            <rect x="495" y="84" width="215" height="86" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+            <text x="602" y="106" text-anchor="middle" font-size="12" font-weight="700" fill="#78350f">Windows Azure AppFabric</text>
+            <text x="602" y="126" text-anchor="middle" font-size="10" fill="#78350f">• Service Bus (Hybrid Relay)</text>
+            <text x="602" y="142" text-anchor="middle" font-size="10" fill="#78350f">• Access Control Service (ACS)</text>
+            <text x="602" y="158" text-anchor="middle" font-size="10" fill="#78350f">• Claims-Based Security</text>
+
+            <!-- Bottom Layer: Fabric Controller -->
+            <rect x="30" y="182" width="680" height="36" rx="6" fill="#0369a1"/>
+            <text x="370" y="205" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">Windows Azure Fabric Controller &amp; Microsoft Global Datacenter Hardware</text>
+          </svg>
+          <div class="diagram-caption">Figure 2.4: Microsoft Windows Azure Platform Architecture showing Compute/Storage, SQL Azure, AppFabric, and Fabric Controller.</div>
+        </div>
+      </section>
+
+      <!-- 2.9 Amazon AWS & Eucalyptus (High-Frequency MAKAUT PYQ & Organizer Topics) -->
+      <section class="topic-section" id="u2-aws-eucalyptus">
+        <div class="topic-header">
+          <h2>2.9 Amazon AWS (EC2, S3, EBS) &amp; Eucalyptus Private Cloud Architecture</h2>
+          <div class="topic-tools">
+            <button class="bookmark-btn" data-bookmark-id="u2-aws-eucalyptus" data-bookmark-title="2.9 Amazon AWS & Eucalyptus Architecture">☆ Bookmark</button>
+          </div>
+        </div>
+
+        <h3>A. Amazon Web Services (AWS) — Core Cloud Components</h3>
+        <p><strong>Amazon Web Services (AWS)</strong> is the world's largest public cloud platform (tested repeatedly in MAKAUT 2014, 2015, 2016, 2017, 2018/19, and 2023–24). Key components include:</p>
+        <ul>
+          <li><strong>Amazon EC2 (Elastic Compute Cloud):</strong> IaaS service providing resizable virtual servers ("instances") launched from <strong>Amazon Machine Images (AMIs)</strong>. <em>Key characteristics:</em> Elastic auto-scaling, complete root control, flexible OS/instance families, reliable (99.95% SLA), secure (VPC + Security Groups), and pay-per-use billing.</li>
+          <li><strong>Step-by-Step Process to Launch an Amazon EC2 Instance (PYQ 2016 Q10a):</strong>
+            <ol>
+              <li>Sign in to AWS Management Console and open the EC2 Dashboard.</li>
+              <li><strong>Choose an AMI</strong> (Amazon Machine Image — e.g., Ubuntu Linux, Amazon Linux, Windows Server).</li>
+              <li><strong>Choose an Instance Type</strong> (vCPU, RAM, network performance — e.g., <code>t2.micro</code>, <code>m5.large</code>).</li>
+              <li><strong>Configure Instance &amp; VPC Network</strong> (subnet, public IP, IAM role).</li>
+              <li><strong>Attach Storage</strong> (Amazon EBS root/data volumes).</li>
+              <li><strong>Configure Security Group</strong> (virtual firewall rules allowing SSH port 22, HTTP 80, HTTPS 443).</li>
+              <li><strong>Create/Select SSH Key Pair</strong> (<code>.pem</code> file for secure login) and click <strong>Launch Instance</strong>.</li>
+            </ol>
+          </li>
+          <li><strong>Amazon S3 (Simple Storage Service):</strong> Highly durable (99.999999999% — 11 nines) <strong>Object Storage</strong> storing unlimited files ("objects") inside globally unique <em>buckets</em> accessed over HTTP/HTTPS REST APIs.</li>
+          <li><strong>Amazon EBS (Elastic Block Store):</strong> Persistent, low-latency <strong>Block Storage</strong> volumes attached directly to a single EC2 instance like a raw virtual hard drive (ideal for OS boot disks and relational databases).</li>
+          <li><strong>Other Core AWS Services:</strong> Amazon VPC (virtual networking), Amazon RDS &amp; DynamoDB (managed SQL/NoSQL databases), Amazon SQS (message queues), Amazon CloudFront (CDN), AWS IAM (security), and Amazon CloudWatch (monitoring).</li>
+          <li><strong>Factors When Choosing a Database on AWS (PYQ 2016 Q7):</strong> Data model (structured Relational RDS vs. unstructured NoSQL DynamoDB/SimpleDB), read/write throughput (IOPS), horizontal scalability, ACID consistency vs. eventual consistency, latency, backup/multi-AZ durability, and licensing cost.</li>
+        </ul>
+
+        <h3>B. Eucalyptus Private Cloud Architecture (15-Mark PYQ: 2018/19 Q10)</h3>
+        <p><strong>Eucalyptus</strong> (<em>Elastic Utility Computing Architecture for Linking Your Programs To Useful Systems</em>) is an open-source IaaS framework for building <strong>AWS-compatible Private and Hybrid Clouds</strong> on enterprise hardware (supporting standard EC2 and S3 APIs).</p>
+
+        <div class="diagram-box">
+          <svg viewBox="0 0 740 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Eucalyptus Private Cloud Architecture">
+            <text x="370" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">Eucalyptus Hierarchical Cloud Architecture (Cloud → Cluster → Node Levels)</text>
+
+            <!-- Cloud Level -->
+            <rect x="30" y="34" width="680" height="58" rx="8" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.5"/>
+            <text x="45" y="51" font-size="10" font-weight="700" fill="#0369a1">CLOUD LEVEL</text>
+            <rect x="145" y="42" width="240" height="42" rx="6" fill="#fff" stroke="#0369a1"/>
+            <text x="265" y="61" text-anchor="middle" font-size="11" font-weight="700" fill="#0c4a6e">Cloud Controller (CLC)</text>
+            <text x="265" y="76" text-anchor="middle" font-size="9" fill="#475569">Entry API, Auth, High-Level Scheduling</text>
+
+            <rect x="425" y="42" width="240" height="42" rx="6" fill="#fff" stroke="#0369a1"/>
+            <text x="545" y="61" text-anchor="middle" font-size="11" font-weight="700" fill="#0c4a6e">Walrus (S3-Compatible)</text>
+            <text x="545" y="76" text-anchor="middle" font-size="9" fill="#475569">Object Storage, VM Images (EMIs), Buckets</text>
+
+            <!-- Cluster Level -->
+            <rect x="30" y="104" width="680" height="58" rx="8" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5"/>
+            <text x="45" y="121" font-size="10" font-weight="700" fill="#0f766e">CLUSTER LEVEL</text>
+            <rect x="145" y="112" width="175" height="42" rx="6" fill="#fff" stroke="#0f766e"/>
+            <text x="232" y="131" text-anchor="middle" font-size="11" font-weight="700" fill="#134e4a">Cluster Controller (CC)</text>
+            <text x="232" y="146" text-anchor="middle" font-size="9" fill="#475569">Cluster VM Scheduling &amp; Net</text>
+
+            <rect x="335" y="112" width="175" height="42" rx="6" fill="#fff" stroke="#0f766e"/>
+            <text x="422" y="131" text-anchor="middle" font-size="11" font-weight="700" fill="#134e4a">Storage Controller (SC)</text>
+            <text x="422" y="146" text-anchor="middle" font-size="9" fill="#475569">EBS-Compatible Block Volumes</text>
+
+            <rect x="525" y="112" width="170" height="42" rx="6" fill="#fff" stroke="#0f766e"/>
+            <text x="610" y="131" text-anchor="middle" font-size="11" font-weight="700" fill="#134e4a">VMware Broker</text>
+            <text x="610" y="146" text-anchor="middle" font-size="9" fill="#475569">Bridges CC to ESXi/vCenter</text>
+
+            <!-- Node Level -->
+            <rect x="30" y="174" width="680" height="54" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+            <text x="45" y="191" font-size="10" font-weight="700" fill="#b45309">NODE LEVEL</text>
+            <rect x="145" y="182" width="170" height="38" rx="6" fill="#fff" stroke="#b45309"/>
+            <text x="230" y="200" text-anchor="middle" font-size="10" font-weight="700" fill="#78350f">Node Controller 1 (NC)</text>
+            <text x="230" y="213" text-anchor="middle" font-size="9" fill="#475569">KVM / Xen Hypervisor + VMs</text>
+
+            <rect x="335" y="182" width="170" height="38" rx="6" fill="#fff" stroke="#b45309"/>
+            <text x="420" y="200" text-anchor="middle" font-size="10" font-weight="700" fill="#78350f">Node Controller 2 (NC)</text>
+            <text x="420" y="213" text-anchor="middle" font-size="9" fill="#475569">KVM / Xen Hypervisor + VMs</text>
+
+            <rect x="525" y="182" width="170" height="38" rx="6" fill="#fff" stroke="#b45309"/>
+            <text x="610" y="200" text-anchor="middle" font-size="10" font-weight="700" fill="#78350f">VMware ESXi Host</text>
+            <text x="610" y="213" text-anchor="middle" font-size="9" fill="#475569">Managed via VMware Broker</text>
+          </svg>
+          <div class="diagram-caption">Figure 2.5: Eucalyptus 3-Level Architecture showing CLC, Walrus, CC, SC, VMware Broker, and Node Controllers.</div>
+        </div>
+        <div class="diagram-box">
+          <img class="org-diagram-img" src="images/org_eucalyptus.png" alt="MAKAUT Organizer Diagram: Eucalyptus Based Cloud Architecture" loading="lazy">
+          <div class="diagram-caption">Figure 2.5 (b): Official MAKAUT Organizer Diagram — Eucalyptus Based Cloud Architecture (Cloud Controller, Walrus, Cluster Controller, Storage Controller &amp; Node Controllers).</div>
+        </div>
+      </section>
+
+      <!-- 2.10 Practice -->
+      <section class="topic-section" id="u2-practice">
+        <div class="topic-header">
+          <h2>2.10 Unit 2 Interactive Flashcards &amp; Self-Assessment Quiz</h2>
+        </div>
+        <div class="flashcard-widget" id="u2Flashcards"></div>
+        <div class="quiz-widget" id="u2Quiz"></div>
+      </section>
+
+      <div class="page-nav-footer">
+        <a class="btn" href="unit-1.html">← Unit 1: Cloud Basics</a>
+        <a class="btn btn-primary" href="unit-3.html">Next: Unit 3 — Cloud Infrastructure →</a>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<script src="js/search-index.js"></script>
+<script src="js/app.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    initFlashcards('u2Flashcards', [
+      { q: 'Expand all 8 virtualization mobility patterns: P2V, V2V, V2P, P2P, D2C, C2C, C2D, D2D.', a: 'Physical-to-Virtual, Virtual-to-Virtual, Virtual-to-Physical, Physical-to-Physical, Datacenter-to-Cloud, Cloud-to-Cloud, Cloud-to-Datacenter, Datacenter-to-Datacenter.' },
+      { q: 'What is the difference between ADC and ADN?', a: 'An ADC (Application Delivery Controller) is a Layer-4/7 appliance doing load balancing, SSL offloading, and WAF in front of servers. An ADN (Application Delivery Network) is a distributed WAN layer of ADCs adding global edge caching and WAN optimization.' },
+      { q: 'What is OVF and why is it important?', a: 'Open Virtualization Format (DMTF standard) — a vendor-neutral package (.ovf/.ova) for distributing VMs across different hypervisors, preventing vendor lock-in and ensuring integrity via digital signatures.' },
+      { q: 'Which protocol is used to access data stored in an SQL Azure database?', a: 'TDS (Tabular Data Stream) protocol — asked directly in MAKAUT 2024–25 Group A!' },
+      { q: 'How do Salesforce.com and Force.com differ?', a: 'Salesforce.com is a SaaS CRM application for end-users; Force.com is the underlying PaaS platform used by developers (with Apex & Visualforce) to build custom cloud apps.' },
+      { q: 'What are the four tools in AppZero Virtual Application Appliance (VAA)?', a: 'AppZero Creator (packages app), AppZero Admin (manages VAA), AppZero Director (deploys/runs VAA), and AppZero Dissolve (unwraps VAA to install directly into OS).' }
+    ]);
+
+    initQuiz('u2Quiz', [
+      {
+        q: 'Which of the following is a Type 1 (Bare-Metal) Hypervisor?',
+        opts: ['Oracle VirtualBox', 'VMware Workstation', 'VMware ESXi', 'Parallels Desktop'],
+        ans: 2,
+        exp: 'VMware ESXi runs directly on physical server hardware without a host OS, making it a Type 1 hypervisor.'
+      },
+      {
+        q: 'Data stored in an SQL Azure database is accessed using which protocol?',
+        opts: ['SMTP', 'TDS (Tabular Data Stream)', 'SNMP', 'FTP'],
+        ans: 1,
+        exp: 'SQL Azure uses Microsoft SQL Server’s Tabular Data Stream (TDS) protocol over TCP/IP (MAKAUT 2024–25 PYQ).'
+      },
+      {
+        q: 'Which VMware vSphere feature enables zero-downtime live migration of running VMs between physical hosts?',
+        opts: ['VMFS', 'vMotion', 'OVF', 'AppZero Dissolve'],
+        ans: 1,
+        exp: 'VMware vMotion migrates live running VMs with active memory state across ESXi hosts without downtime.'
+      },
+      {
+        q: 'Which mobility pattern describes moving a workload from an on-premises enterprise datacenter to a public cloud?',
+        opts: ['P2P', 'V2P', 'D2C', 'C2D'],
+        ans: 2,
+        exp: 'D2C stands for Datacenter-to-Cloud migration.'
+      },
+      {
+        q: 'Which two core services are provided by Windows Azure AppFabric?',
+        opts: ['EC2 and S3', 'Service Bus and Access Control Service (ACS)', 'AdWords and Analytics', 'vMotion and DRS'],
+        ans: 1,
+        exp: 'Windows Azure AppFabric provides the Service Bus (hybrid messaging relay) and Access Control Service (federated claims-based security).'
+      }
+    ]);
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Glossary &amp; Formulas — MAKAUT Cloud Computing (PEC-IT701C)</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page-title="Glossary & Formulas">
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main-wrap">
+    <header class="topbar" id="topbar"></header>
+    <main class="content">
+      <div class="page-header">
+        <div class="eyebrow">Quick Definitions &amp; Quantitative Formulas</div>
+        <h1>Cloud Computing Glossary &amp; Formulas</h1>
+        <p class="lead">Concise, exam-ready 1-mark and 2-mark definitions plus availability/downtime formulas. Type below to filter instantly.</p>
+      </div>
+
+      <section class="topic-section">
+        <h2 style="margin-top:0;font-family:var(--font-serif);">Key Quantitative Formulas</h2>
+        <div class="formula-box">
+          <strong>1. System Availability:</strong>
+          <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+            <mrow><mi>A</mi><mo>=</mo><mfrac><mtext>MTBF</mtext><mrow><mtext>MTBF</mtext><mo>+</mo><mtext>MTTR</mtext></mrow></mfrac><mo>×</mo><mn>100</mn><mo>%</mo></mrow>
+          </math>
+        </div>
+        <div class="formula-box">
+          <strong>2. Annual Allowed Downtime (minutes):</strong>
+          <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+            <mrow><msub><mi>D</mi><mtext>year</mtext></msub><mo>=</mo><mo>(</mo><mn>1</mn><mo>−</mo><msub><mi>A</mi><mtext>decimal</mtext></msub><mo>)</mo><mo>×</mo><mn>525,600</mn></mrow>
+          </math>
+          <p style="margin:6px 0 0;font-size:0.86rem;">99% = 3.65 days | 99.9% = 8.76 hrs | 99.99% = 52.56 mins | 99.999% = 5.26 mins.</p>
+        </div>
+        <div class="formula-box">
+          <strong>3. ESB Connection Reduction:</strong> Point-to-point links for <em>N</em> services = <code>N(N − 1) / 2</code> vs. ESB links = <code>N</code>.
+        </div>
+      </section>
+
+      <section class="topic-section">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
+          <h2 style="margin:0;font-family:var(--font-serif);">A–Z Terminology Dictionary</h2>
+          <input type="search" id="glossaryFilter" class="search-input" placeholder="Filter terms..." style="width:240px;">
+        </div>
+        <div class="table-wrap">
+          <table id="glossaryTable">
+            <thead><tr><th style="width:28%;">Term</th><th>Exam-Ready Definition</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Abstraction</strong></td><td>Hiding low-level physical hardware/storage complexity behind clean logical interfaces.</td></tr>
+              <tr><td><strong>ADC</strong></td><td>Application Delivery Controller — L4/L7 appliance performing load balancing, SSL offloading, caching, and WAF.</td></tr>
+              <tr><td><strong>ADN</strong></td><td>Application Delivery Network — WAN-wide distributed layer of ADCs optimizing global traffic and edge caching.</td></tr>
+              <tr><td><strong>AppFabric (Windows Azure)</strong></td><td>Microsoft cloud middleware providing Service Bus (hybrid messaging relay) and Access Control Service (claims-based security).</td></tr>
+              <tr><td><strong>AppZero VAA</strong></td><td>Virtual Application Appliance encapsulating an app and dependencies without a guest OS (Creator, Admin, Director, Dissolve).</td></tr>
+              <tr><td><strong>Brokered Cloud Storage</strong></td><td>Placing a trusted proxy/broker between clients and cloud storage to manage temporary credentials, encryption, and auditing.</td></tr>
+              <tr><td><strong>CaaS</strong></td><td>Compliance as a Service — cloud-delivered automated regulatory auditing and compliance reporting (HIPAA, PCI-DSS, GDPR).</td></tr>
+              <tr><td><strong>Cloud Bursting</strong></td><td>Hybrid cloud pattern running baseline load privately and overflowing sudden traffic spikes into a public cloud.</td></tr>
+              <tr><td><strong>Cloud Cube Model</strong></td><td>Jericho Forum 4-dimensional security classification: Internal/External, Proprietary/Open, Perimeterised/De-perimeterised, Insourced/Outsourced.</td></tr>
+              <tr><td><strong>Composability</strong></td><td>Building larger cloud apps by combining modular, stateless, loosely coupled service components.</td></tr>
+              <tr><td><strong>CDN</strong></td><td>Content Delivery Network — globally distributed edge caches delivering static assets from nodes closest to end-users.</td></tr>
+              <tr><td><strong>Dark Web vs. Deep Web</strong></td><td>Deep Web = unindexed private web (banking, email); Dark Web = encrypted overlay subset (Tor <code>.onion</code>) requiring special software.</td></tr>
+              <tr><td><strong>Disintermediation</strong></td><td>Eliminating traditional middlemen by connecting service producers directly to consumers via cloud platforms.</td></tr>
+              <tr><td><strong>DRS (VMware)</strong></td><td>Distributed Resource Scheduler — automatically balances cluster CPU/RAM workloads across ESXi hosts using vMotion.</td></tr>
+              <tr><td><strong>ESB</strong></td><td>Enterprise Service Bus — centralized SOA middleware handling routing, protocol conversion, transformation, and security.</td></tr>
+              <tr><td><strong>Eucalyptus</strong></td><td>Open-source AWS-compatible private/hybrid IaaS platform (CLC, Walrus, CC, SC, NC, VMware Broker).</td></tr>
+              <tr><td><strong>Force.com</strong></td><td>Salesforce's PaaS platform for building custom cloud apps using Apex and Visualforce.</td></tr>
+              <tr><td><strong>Hypervisor (VMM)</strong></td><td>Virtual Machine Monitor partitioning one physical host into multiple isolated VMs (Type 1 Bare-Metal vs. Type 2 Hosted).</td></tr>
+              <tr><td><strong>IDaaS</strong></td><td>Identity as a Service — cloud-hosted IAM providing SSO, MFA, provisioning, governance, and risk monitoring.</td></tr>
+              <tr><td><strong>Multi-Tenancy</strong></td><td>Single software/hardware instance serving multiple isolated customer organizations ("tenants") concurrently.</td></tr>
+              <tr><td><strong>NIST SP 800-145</strong></td><td>Master cloud model: 5 Essential Characteristics, 3 Service Models (IaaS/PaaS/SaaS), 4 Deployment Models.</td></tr>
+              <tr><td><strong>OVF</strong></td><td>Open Virtualization Format (DMTF) — vendor-neutral XML + disk package (<code>.ovf/.ova</code>) for portable VM distribution.</td></tr>
+              <tr><td><strong>Pod / Aggregation / Silo</strong></td><td>IaaS units: Pod = group of VPS instances; Aggregation = pooled cluster of Pods; Silo = isolated non-shared resource pool.</td></tr>
+              <tr><td><strong>RSS / Atom</strong></td><td>XML-based Web Syndication feed formats consumed by feed aggregators to deliver updated headlines/content.</td></tr>
+              <tr><td><strong>SAML / OAuth / OpenID</strong></td><td>Identity standards: SAML = XML federated SSO; OAuth 2.0 = delegated API authorization; OpenID Connect = authentication over OAuth.</td></tr>
+              <tr><td><strong>SLA</strong></td><td>Service Level Agreement — binding contract specifying cloud uptime, latency, security duties, and penalty credits.</td></tr>
+              <tr><td><strong>SOA</strong></td><td>Service-Oriented Architecture — loosely coupled services using Publish–Find–Bind (WSDL, UDDI, SOAP/REST).</td></tr>
+              <tr><td><strong>SQL Azure / TDS</strong></td><td>Microsoft's cloud relational DB service accessed via the Tabular Data Stream (TDS) protocol.</td></tr>
+              <tr><td><strong>vMotion</strong></td><td>VMware feature enabling zero-downtime live migration of running VMs between physical ESXi servers.</td></tr>
+              <tr><td><strong>WSDL</strong></td><td>Web Services Description Language — XML contract specifying a web service's operations, types, and endpoint.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="page-nav-footer">
+        <a class="btn" href="revision.html">← Last-Minute Revision</a>
+        <a class="btn btn-primary" href="references.html">Next: Sources &amp; Bibliography →</a>
+      </div>
+    </main>
+  </div>
+</div>
+<script src="js/search-index.js"></script>
+<script src="js/app.js"></script>
+<script>
+  document.getElementById('glossaryFilter').addEventListener('input', function () {
+    const q = this.value.trim().toLowerCase();
+    document.querySelectorAll('#glossaryTable tbody tr').forEach(row => {
+      row.style.display = row.textContent.toLowerCase().includes(q) ? '' : 'none';
+    });
+  });
+</script>
+</body>
+</html>

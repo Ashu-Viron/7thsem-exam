@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Last-Minute Exam Revision — OR Study Hub</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<script defer src="assets/js/search-index.js"></script>
+<script defer src="assets/js/app.js"></script>
+</head>
+<body>
+<main><div class="content">
+<h1>Last-Minute Exam Revision Sheet</h1>
+<p class="lead">Print-friendly night-before-exam crib sheet: quick comparison tables, algorithm checklists, top exam traps, and your final readiness checklist.</p>
+<p><button class="btn primary" onclick="window.print()">🖨️ Print / Save as PDF</button></p>
+
+<h2>1. Quick Comparison Tables</h2>
+<div class="tbl-wrap"><table>
+<tr><th>Feature</th><th>PERT</th><th>CPM</th></tr>
+<tr><td>Nature</td><td>Probabilistic (3 estimates: $t_o, t_m, t_p$)</td><td>Deterministic (1 estimate: $t$)</td></tr>
+<tr><td>Orientation</td><td>Event-oriented (R&amp;D projects)</td><td>Activity-oriented (construction / repetitive)</td></tr>
+<tr><td>Focus</td><td>Time control &amp; probability of completion</td><td>Time–cost trade-off &amp; crashing</td></tr>
+</table></div>
+
+<div class="tbl-wrap"><table>
+<tr><th>Method</th><th>Transportation IBFS Quality</th><th>Key Idea</th></tr>
+<tr><td><b>NWCM</b></td><td>Weakest (ignores costs)</td><td>Start top-left, exhaust supply/demand moving right or down</td></tr>
+<tr><td><b>LCM</b></td><td>Better</td><td>Repeatedly allocate to the cheapest remaining cell</td></tr>
+<tr><td><b>VAM</b></td><td>Best (often already optimal)</td><td>Penalty = (2nd smallest − smallest) cost per row/col; allocate to max penalty</td></tr>
+</table></div>
+
+<div class="tbl-wrap"><table>
+<tr><th>Feature</th><th>$(M/M/1):(\infty/\text{FIFO})$</th><th>$(M/M/1):(N/\text{FIFO})$</th></tr>
+<tr><td>Stability</td><td>Requires $\rho = \lambda/\mu &lt; 1$</td><td>Steady state ALWAYS exists (even if $\rho \ge 1$)</td></tr>
+<tr><td>$P_0$</td><td>$1 - \rho$</td><td>$(1-\rho)/(1-\rho^{N+1})$ or $1/(N+1)$ if $\rho=1$</td></tr>
+<tr><td>Little's Law Rate</td><td>Uses $\lambda$</td><td>Uses $\lambda_{\text{eff}} = \lambda(1-P_N)$</td></tr>
+</table></div>
+
+<h2>2. Standard Algorithm Checklists (Zero-Mistake Order)</h2>
+<div class="grid">
+  <div class="card"><h3>Simplex / Big-M</h3><p>1. Make all $b_i \ge 0$.<br>2. Min → Max$(-Z)$.<br>3. $\le:+s$, $\ge:-s+A$, $=:+A$ (cost $-M$).<br>4. Enter most positive $C_j-Z_j$; leave min positive ratio.<br>5. Optimal when all $C_j-Z_j \le 0$ and no $A_i &gt; 0$.</p></div>
+  <div class="card"><h3>VAM + MODI</h3><p>1. Check $\sum a_i = \sum b_j$ (add dummy if not).<br>2. VAM penalties = 2nd min − min.<br>3. Check allocations $= m+n-1$ (add $\varepsilon$ if less).<br>4. $u_1=0$, $u_i+v_j=c_{ij}$; compute $d_{ij}=c_{ij}-u_i-v_j$.<br>5. If any $d_{ij}&lt;0$, draw $\pm$ loop &amp; shift $\theta$.</p></div>
+  <div class="card"><h3>Hungarian Assignment</h3><p>1. Square the matrix (dummy 0s if needed).<br>2. Max? Subtract all from max entry.<br>3. Row reduce → Col reduce.<br>4. Assign single zeros; if $&lt;n$, cover with min lines.<br>5. Subtract min uncovered $k$, add $k$ at intersections.</p></div>
+  <div class="card"><h3>PERT Probability</h3><p>1. $t_e=(t_o+4t_m+t_p)/6$, $\sigma^2=((t_p-t_o)/6)^2$.<br>2. Forward pass (max) &amp; Backward pass (min).<br>3. Critical path: $TF=0$.<br>4. Sum variances ONLY on critical path.<br>5. $Z=(T_s-T_e)/\sqrt{\sum \sigma^2}$ → normal table.</p></div>
+</div>
+
+<h2>3. Top 10 Common Exam Mistakes to Avoid</h2>
+<ol>
+  <li><b>Simplex ratio test:</b> Never divide by 0 or a negative number in the key column.</li>
+  <li><b>Big-M negative RHS:</b> Always multiply a constraint with negative RHS by $-1$ (flipping $\le \leftrightarrow \ge$) <i>before</i> adding slack/artificials.</li>
+  <li><b>Transportation balance:</b> Always verify $\sum a_i = \sum b_j$ first (2022-23 Q7b was unbalanced!).</li>
+  <li><b>Hungarian lines:</b> Add $k$ ONLY at <i>intersections</i> of two lines, not on single-covered cells.</li>
+  <li><b>PERT variance:</b> Sum <i>variances</i> ($\sigma^2$), NEVER standard deviations ($\sigma$), and ONLY along the critical path.</li>
+  <li><b>EOQ units:</b> Match $D$ and $C_h$ to the same period (both annual), and remember $C_h = i \times \text{unit price}$.</li>
+  <li><b>Game Theory dominance:</b> Delete the <i>smaller</i> row (A maximizes) and the <i>larger</i> column (B minimizes).</li>
+  <li><b>Game Theory 2×2 formula:</b> Check for a saddle point first! Applying the mixed formula when a saddle point exists yields invalid probabilities.</li>
+  <li><b>Queuing units:</b> Convert $\lambda$ and $\mu$ to the exact same time unit; "10 min between arrivals" means $\lambda = 1/10$/min.</li>
+  <li><b>Finite vs infinite queue:</b> Never use $1-\rho$ or $\rho/(1-\rho)$ when system capacity $N$ is finite.</li>
+</ol>
+
+<h2>4. Final Exam Readiness Checklist (Saved Automatically)</h2>
+<div class="box obj" id="chkBox">
+  <label style="display:block;margin:6px 0"><input type="checkbox" data-ck="c1"> Practiced 2 Graphical LPPs (incl. infeasible &amp; multiple optima)</label>
+  <label style="display:block;margin:6px 0"><input type="checkbox" data-ck="c2"> Solved 1 Simplex (Max) and 1 Big-M (Min) end-to-end</label>
+  <label style="display:block;margin:6px 0"><input type="checkbox" data-ck="c3"> Solved 1 Transportation (VAM + MODI + unbalanced/degeneracy check)</label>
+  <label style="display:block;margin:6px 0"><input type="checkbox" data-ck="c4"> Solved 2 Hungarian Assignment problems (4×4 and 5×5)</label>
+  <label style="display:block;margin:6px 0"><input type="checkbox" data-ck="c5"> Solved 1 CPM float table + 1 full PERT probability problem</label>
+  <label style="display:block;margin:6px 0"><input type="checkbox" data-ck="c6"> Reviewed Floyd's triple operation &amp; Ford-Fulkerson min-cut check</label>
+  <label style="display:block;margin:6px 0"><input type="checkbox" data-ck="c7"> Memorized EOQ, TC*, ROL, Safety Stock &amp; Newsvendor critical ratio</label>
+  <label style="display:block;margin:6px 0"><input type="checkbox" data-ck="c8"> Solved Saddle Point, 2×2 Mixed, Dominance, and 2×n Graphical Game</label>
+  <label style="display:block;margin:6px 0"><input type="checkbox" data-ck="c9"> Memorized all M/M/1/∞, M/M/1/N, and M/M/c formulas + Poisson derivation</label>
+  <label style="display:block;margin:6px 0"><input type="checkbox" data-ck="c10"> Reviewed 2022–2026 Group-A MCQs &amp; flagged organizer corrections</label>
+</div>
+</div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+ const LS=window.ORHub.LS;
+ document.querySelectorAll("[data-ck]").forEach(cb=>{
+  cb.checked=!!LS.get("ck:"+cb.dataset.ck,false);
+  cb.onchange=()=>LS.set("ck:"+cb.dataset.ck,cb.checked);
+ });
+});
+</script>
+</body>
+</html>

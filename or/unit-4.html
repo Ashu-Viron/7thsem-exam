@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unit 4 · Queuing Theory — OR Study Hub</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<script defer src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<script defer src="assets/js/search-index.js"></script>
+<script defer src="assets/js/app.js"></script>
+</head>
+<body>
+<main><div class="content">
+<h1>Unit 4 · Queuing Theory</h1>
+<p class="lead">Syllabus (5 hrs): Introduction · Basic Definitions and Notations · Axiomatic Derivation of Arrival &amp; Departure (Poisson Queue) · Poisson Queue Models: (M/M/1):(∞/FIFO) and (M/M/1):(N/FIFO) and problems.</p>
+<div class="box pyqbox"><span class="t">Why this unit matters</span>Queuing Theory contributes 2–3 MCQs every year (definitions, Kendall notation, $\rho$, $W_q$), a classic 5-mark M/M/1 numerical (e.g. 2023-24 Q4 telephone booth), and the frequently repeated derivation of $P_n, L_s, L_q$ (WBUT 2014 E, 2015 E, 2017 E, 2018 E, 2019 E).</div>
+
+<!-- ================= 4.1 ================= -->
+<section class="topic" id="u4-intro">
+<h2>4.1 Introduction, Basic Definitions &amp; Kendall's Notation <span class="tag hot">1–5 marks · every year</span></h2>
+<div class="box obj"><span class="t">Learning objectives</span>Describe the elements of a queuing system, write Kendall's notation, and distinguish arrival/service rates, traffic intensity, and queue disciplines.</div>
+<h3>Concept from zero</h3>
+<p>A <b>queue</b> (waiting line) forms whenever the <b>demand for a service exceeds the capacity</b> to provide it at that moment (2023-24 MCQ). Those waiting or receiving service are called <b>customers</b> (2023-24 MCQ). Queuing theory balances two competing costs: the cost of providing extra servers vs. the cost of customer waiting time.</p>
+<svg viewBox="0 0 600 120" style="max-width:600px;display:block;margin:10px auto" class="fig">
+<g stroke="currentColor" fill="none" stroke-width="1.6">
+  <rect x="10" y="35" width="110" height="50" rx="8" fill="var(--panel2)"/>
+  <line x1="120" y1="60" x2="175" y2="60"/>
+  <polygon points="175,55 185,60 175,65" fill="currentColor"/>
+  <rect x="185" y="35" width="135" height="50" rx="6" stroke-dasharray="4 3"/>
+  <circle cx="215" cy="60" r="10" fill="var(--formula)"/><circle cx="245" cy="60" r="10" fill="var(--formula)"/><circle cx="275" cy="60" r="10" fill="var(--formula)"/><circle cx="302" cy="60" r="10" fill="var(--formula)"/>
+  <line x1="320" y1="60" x2="375" y2="60"/><polygon points="375,55 385,60 375,65" fill="currentColor"/>
+  <circle cx="420" cy="60" r="30" fill="var(--example)"/>
+  <line x1="450" y1="60" x2="505" y2="60"/><polygon points="505,55 515,60 505,65" fill="currentColor"/>
+  <rect x="515" y="35" width="75" height="50" rx="8" fill="var(--panel2)"/>
+</g>
+<g font-size="12" text-anchor="middle" fill="currentColor">
+  <text x="65" y="57" font-weight="600">Arrivals</text><text x="65" y="74">Rate λ (Poisson)</text>
+  <text x="252" y="25" font-weight="600">Queue (L_q, W_q)</text>
+  <text x="420" y="57" font-weight="600">Server</text><text x="420" y="74">Rate μ</text>
+  <text x="552" y="64" font-weight="600">Departures</text>
+  <text x="340" y="108" font-size="11.5" fill="var(--accent)">←————— System (Queue + Server: L_s, W_s) —————→</text>
+</svg>
+<h3>Kendall's Notation: $(a / b / c) : (d / e)$</h3>
+<p>Standard shorthand to specify any queuing model (WBUT 2016 O, 2017 E MCQs):</p>
+<div class="tbl-wrap"><table>
+<tr><th>Symbol</th><th>Meaning</th><th>Common values</th></tr>
+<tr><td>$a$</td><td>Arrival distribution (inter-arrival times)</td><td><b>M</b> = Markovian (Poisson arrivals / Exponential inter-arrival), D = Deterministic, $E_k$ = Erlang</td></tr>
+<tr><td>$b$</td><td>Service time distribution</td><td><b>M</b> = Exponential service time (Markovian), D = Constant</td></tr>
+<tr><td>$c$</td><td>Number of parallel service channels (servers)</td><td>$1, 2, \dots, c$</td></tr>
+<tr><td>$d$</td><td>System capacity (max customers allowed in queue + service)</td><td>$\infty$ (unlimited) or $N$ (finite)</td></tr>
+<tr><td>$e$</td><td>Queue discipline (order of service)</td><td><b>FIFO / FCFS</b> (First In First Out), LIFO, SIRO (random), PRI (priority)</td></tr>
+</table></div>
+<div class="box formula"><span class="t">Core Notations &amp; Little's Law</span>
+$\lambda$ = mean arrival rate (customers/unit time) · $\mu$ = mean service rate per server (customers/unit time).<br>
+<b>Traffic intensity / utilization factor</b> (2024-25 MCQ): $\rho = \dfrac{\lambda}{\mu}$ (for $c$ servers: $\rho = \dfrac{\lambda}{c\mu}$).<br>
+<b>Queue length ($L_q$)</b> = avg. customers waiting in queue · <b>System length ($L_s$)</b> = avg. customers in system (waiting + being served).<br>
+<b>Little's Laws</b> (valid for almost all steady-state queues):
+$$L_s = \lambda W_s, \qquad L_q = \lambda W_q, \qquad W_s = W_q + \frac{1}{\mu}, \qquad L_s = L_q + \rho$$
+(In finite capacity $N$, replace $\lambda$ by effective arrival rate $\lambda_{\text{eff}} = \lambda(1-P_N)$.)</div>
+<p><b>Customer behaviour:</b> <i>Balking</i> (refuses to join because queue is too long), <i>Reneging</i> (joins then leaves before service), <i>Jockeying</i> (switches between parallel queues).<br>
+<b>System states:</b> <i>Transient</i> (probabilities depend on time $t$), <i>Steady state</i> (independent of $t$; exists for infinite queue iff $\rho &lt; 1$, i.e. $\lambda &lt; \mu$), <i>Explosive</i> ($\rho &gt; 1$, queue grows without bound — WBUT 2015 O MCQ).</p>
+</section>
+
+<!-- ================= 4.2 ================= -->
+<section class="topic" id="u4-poisson">
+<h2>4.2 Axiomatic Derivation of Arrival &amp; Departure (Poisson Queue) <span class="tag hot">10–15 marks · frequent</span></h2>
+<div class="box obj"><span class="t">Learning objectives</span>State the Poisson axioms, derive the Poisson arrival distribution $P_n(t)$, and derive the steady-state birth–death equations for $M/M/1$.</div>
+<h3>1. Axioms of a Poisson Arrival Process</h3>
+<p>Consider a very small time interval $\Delta t$:</p>
+<ol><li><b>Stationarity / rate:</b> Probability of 1 arrival in $\Delta t$ is $\lambda \Delta t + o(\Delta t)$.</li>
+<li><b>Orderliness:</b> Probability of 2 or more arrivals in $\Delta t$ is negligible, $o(\Delta t)$.</li>
+<li><b>Zero arrivals:</b> Probability of 0 arrivals in $\Delta t$ is $1 - \lambda \Delta t + o(\Delta t)$.</li>
+<li><b>Independence:</b> Arrivals in non-overlapping time intervals are independent.</li></ol>
+<div class="steps">
+<div class="step"><b>Differential-difference equations for arrivals ($P_n(t)$ = prob. of $n$ arrivals in time $t$):</b>
+$$P_0(t+\Delta t) = P_0(t)(1-\lambda\Delta t) \implies \frac{dP_0}{dt} = -\lambda P_0(t)$$
+$$P_n(t+\Delta t) = P_n(t)(1-\lambda\Delta t) + P_{n-1}(t)\lambda\Delta t \implies \frac{dP_n}{dt} = -\lambda P_n(t) + \lambda P_{n-1}(t)\quad (n\ge 1)$$</div>
+<div class="step"><b>Solve recursively</b> with $P_0(0)=1$, $P_n(0)=0$ ($n\ge1$):<br>
+$P_0(t) = e^{-\lambda t}$. Substituting for $n=1$: $P_1(t) = \lambda t\, e^{-\lambda t}$. By induction:
+<div class="box formula"><span class="t">Poisson Arrival Distribution</span>$$P_n(t) = \frac{(\lambda t)^n e^{-\lambda t}}{n!}, \qquad n = 0, 1, 2, \dots$$
+Equivalently, time between consecutive arrivals follows an <b>Exponential distribution</b>: $f(t) = \lambda e^{-\lambda t}$ with mean $1/\lambda$.</div></div>
+<div class="step"><b>Departure (Service) Process:</b> By identical axioms with rate $\mu$ (when the server is busy), service times are exponentially distributed: $g(t) = \mu e^{-\mu t}$ with mean $1/\mu$.</div>
+</div>
+<h3>2. Steady-State Birth–Death Equations &amp; Derivation of $P_n, L_s, L_q$ (WBUT 2014 E, 2015 E, 2018 E, 2019 E)</h3>
+<div class="steps">
+<div class="step"><b>Transition equations</b> in $(t, t+\Delta t)$ (ignoring $(\Delta t)^2$ terms):<br>
+For $n=0$: $P_0(t+\Delta t) = P_0(t)(1-\lambda\Delta t) + P_1(t)\mu\Delta t \implies P_0'(t) = -\lambda P_0(t) + \mu P_1(t)$.<br>
+For $n\ge 1$: $P_n(t+\Delta t) = P_n(t)(1-(\lambda+\mu)\Delta t) + P_{n-1}(t)\lambda\Delta t + P_{n+1}(t)\mu\Delta t \implies P_n'(t) = -(\lambda+\mu)P_n + \lambda P_{n-1} + \mu P_{n+1}$.</div>
+<div class="step"><b>Steady state</b> ($P_n'(t) = 0$):
+$$\mu P_1 = \lambda P_0 \implies P_1 = \frac{\lambda}{\mu}P_0 = \rho P_0$$
+$$\mu P_{n+1} = (\lambda+\mu)P_n - \lambda P_{n-1} \implies P_2 = \rho^2 P_0, \dots, P_n = \rho^n P_0.$$</div>
+<div class="step"><b>Normalize</b> using $\sum_{n=0}^{\infty} P_n = 1$ (requires $\rho &lt; 1$ for geometric series to converge):
+$$P_0 \sum_{n=0}^{\infty}\rho^n = P_0 \cdot \frac{1}{1-\rho} = 1 \implies P_0 = 1-\rho, \qquad P_n = \rho^n(1-\rho).$$</div>
+<div class="step"><b>Expected system length $L_s$:</b>
+$$L_s = \sum_{n=0}^{\infty} n P_n = (1-\rho)\sum_{n=1}^{\infty} n\rho^n = (1-\rho)\frac{\rho}{(1-\rho)^2} = \frac{\rho}{1-\rho} = \frac{\lambda}{\mu-\lambda}.$$</div>
+<div class="step"><b>Expected queue length $L_q$:</b>
+$$L_q = \sum_{n=1}^{\infty}(n-1)P_n = \sum_{n=1}^{\infty} n P_n - \sum_{n=1}^{\infty} P_n = L_s - (1-P_0) = \frac{\rho}{1-\rho} - \rho = \frac{\rho^2}{1-\rho} = \frac{\lambda^2}{\mu(\mu-\lambda)}.$$</div>
+</div>
+</section>
+
+<!-- ================= 4.3 ================= -->
+<section class="topic" id="u4-mm1">
+<h2>4.3 Model I: $(M/M/1):(\infty/\text{FIFO})$ <span class="tag hot">5–15 marks · very frequent</span></h2>
+<div class="box obj"><span class="t">Learning objectives</span>Select and apply every formula of the infinite-capacity single-server queue, convert time units cleanly, and solve waiting-time probability questions.</div>
+<div class="box formula"><span class="t">Complete Formula Table — $(M/M/1):(\infty/\text{FIFO})$ (Valid ONLY when $\rho = \lambda/\mu &lt; 1$)</span>
+<div class="tbl-wrap"><table>
+<tr><th>Measure</th><th>In terms of $\rho$</th><th>In terms of $\lambda, \mu$</th></tr>
+<tr><td>Traffic intensity / prob. server busy</td><td>$\rho = \lambda/\mu$</td><td>$\lambda/\mu$</td></tr>
+<tr><td>Prob. system idle ($n=0$)</td><td>$P_0 = 1-\rho$</td><td>$1 - \lambda/\mu$</td></tr>
+<tr><td>Prob. of exactly $n$ in system</td><td>$P_n = \rho^n(1-\rho)$</td><td>$(\lambda/\mu)^n(1-\lambda/\mu)$</td></tr>
+<tr><td>Prob. of $\ge k$ in system</td><td>$P(n\ge k) = \rho^k$</td><td>$(\lambda/\mu)^k$</td></tr>
+<tr><td>Avg. customers in system ($L_s$)</td><td>$\dfrac{\rho}{1-\rho}$</td><td>$\dfrac{\lambda}{\mu-\lambda}$</td></tr>
+<tr><td>Avg. customers in queue ($L_q$)</td><td>$\dfrac{\rho^2}{1-\rho}$</td><td>$\dfrac{\lambda^2}{\mu(\mu-\lambda)}$</td></tr>
+<tr><td>Avg. length of <b>non-empty</b> queue ($L_{q|q&gt;0}$)</td><td>$\dfrac{1}{1-\rho}$</td><td>$\dfrac{\mu}{\mu-\lambda}$</td></tr>
+<tr><td>Avg. time in system ($W_s$)</td><td>$\dfrac{1}{\mu(1-\rho)}$</td><td>$\dfrac{1}{\mu-\lambda}$</td></tr>
+<tr><td>Avg. waiting time in queue ($W_q$)</td><td>$\dfrac{\rho}{\mu(1-\rho)}$</td><td>$\dfrac{\lambda}{\mu(\mu-\lambda)}$</td></tr>
+<tr><td>Prob. waiting time in system $&gt; t$</td><td colspan="2">$P(W_s &gt; t) = e^{-(\mu-\lambda)t}$</td></tr>
+<tr><td>Prob. waiting time in queue $&gt; t$</td><td colspan="2">$P(W_q &gt; t) = \rho\, e^{-(\mu-\lambda)t}$</td></tr>
+</table></div></div>
+<div class="box warn"><span class="t">Watch out!</span>Always convert $\lambda$ and $\mu$ to the <b>exact same time unit</b> (both per minute, or both per hour) before plugging in! Also note: "average time <i>between</i> arrivals is 9 min" means $\lambda = 1/9$ per min (NOT $\lambda = 9$).</div>
+
+<h3>Worked example 1 — PYQ 2023-24 Q4 (5 marks)</h3>
+<p>In a public telephone booth the arrivals are on average 15 per hour. A call on the average takes 3 minutes. If there is just one phone, find the proportion of the time the booth is expected to be idle.</p>
+<div class="steps">
+<div class="step"><b>Step 1 – Same time unit (per hour):</b> $\lambda = 15$/hr. Mean service time = 3 min = $3/60$ hr ⇒ $\mu = 60/3 = 20$/hr.</div>
+<div class="step"><b>Step 2 – Check stability:</b> $\rho = \lambda/\mu = 15/20 = 0.75 &lt; 1$ ✓ (steady state exists).</div>
+<div class="step"><b>Step 3 – Idle proportion:</b> $P_0 = 1 - \rho = 1 - 0.75 = 0.25$.
+<div class="box answer">The booth is expected to be idle <b>25% of the time</b> ($P_0 = 0.25$).</div></div>
+</div>
+
+<h3>Worked example 2 — Classic Telephone Booth (WBUT 2014 O, 2016 E, 2017 O)</h3>
+<p>Calls arrive at a booth with average 9 minutes between arrivals (Poisson); call length is exponential with mean 3 minutes. Find: (i) prob. an arrival has to wait, (ii) avg. queue length $L_q$ (and non-empty queue length), (iii) increase in arrival flow to justify a 2nd booth when $W_q \ge 4$ min, (iv) prob. an arrival waits more than 10 min before the phone is free.</p>
+<div class="steps">
+<div class="step"><b>Parameters (per min):</b> $\lambda = 1/9$, $\mu = 1/3$, $\rho = \frac{1/9}{1/3} = \frac{1}{3}$.</div>
+<div class="step"><b>(i) Prob. arrival has to wait:</b> $P(\text{wait}) = 1 - P_0 = \rho = \mathbf{1/3 \approx 0.333}$.</div>
+<div class="step"><b>(ii) Average queue length:</b> $L_q = \frac{\rho^2}{1-\rho} = \frac{1/9}{2/3} = \mathbf{1/6 \approx 0.167}$ persons. (Average length of a <i>non-empty</i> queue that forms from time to time: $\frac{\mu}{\mu-\lambda} = \frac{1/3}{2/9} = 1.5$; system length $L_s = \frac{\rho}{1-\rho} = 0.5$.)</div>
+<div class="step"><b>(iii) Justify 2nd booth ($W_q = 4$ min):</b>
+$$W_q = \frac{\lambda'}{\mu(\mu-\lambda')} = 4 \implies \frac{\lambda'}{\frac13(\frac13-\lambda')} = 4 \implies \lambda' = \frac{4}{9} - \frac{4}{3}\lambda' \implies \frac{7}{3}\lambda' = \frac{4}{9} \implies \lambda' = \frac{4}{21}\text{ /min} \approx 11.43\text{ /hr}.$$
+Current arrival rate $= \frac19\text{ /min} \approx 6.67\text{ /hr}$ ⇒ required increase $\approx \mathbf{4.76\text{ arrivals/hr}}$ (or $5/63$ per min).
+<p class="muted">Note: The organizer mistakenly puts $W_q = 3$ instead of 4 in this step and then writes "6 per min" instead of "1 per 6 min" (10/hr).</p></div>
+<div class="step"><b>(iv) Prob. waiting in queue $&gt; 10$ min:</b>
+$$P(W_q &gt; 10) = \rho\, e^{-(\mu-\lambda)\cdot 10} = \frac{1}{3}e^{-(1/3 - 1/9)\cdot 10} = \frac{1}{3}e^{-20/9} \approx \mathbf{0.0361}\ (3.61\%).$$</div>
+</div>
+
+<h3>Interactive M/M/1 Explorer</h3>
+<div class="box example" id="mm1calc">
+<label>$\lambda$ <input id="q_l" type="number" value="15" step="0.5" style="width:75px"></label>
+<label>$\mu$ <input id="q_m" type="number" value="20" step="0.5" style="width:75px"></label>
+<label>Capacity $N$ (0 = $\infty$) <input id="q_n" type="number" value="0" min="0" max="50" style="width:75px"></label>
+<button class="btn primary" id="q_go">Calculate</button>
+<div id="q_out" style="margin-top:8px"></div></div>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+ function go(){
+  var l=+q_l.value, m=+q_m.value, N=parseInt(q_n.value,10)||0, out=document.getElementById("q_out");
+  if(l<=0||m<=0){out.innerHTML="Enter positive λ and μ.";return;}
+  var r=l/m;
+  if(N===0){
+   if(r>=1){out.innerHTML='<span style="color:var(--crit)"><b>Unstable!</b> ρ = '+r.toFixed(3)+' ≥ 1 (queue grows indefinitely for infinite capacity).</span>';return;}
+   var p0=1-r, ls=r/(1-r), lq=r*r/(1-r), ws=1/(m-l), wq=l/(m*(m-l));
+   out.innerHTML="<b>(M/M/1):(∞/FIFO)</b> · ρ = "+r.toFixed(4)+" · P₀ = "+p0.toFixed(4)+" · L<sub>s</sub> = "+ls.toFixed(4)+" · L<sub>q</sub> = "+lq.toFixed(4)+" · W<sub>s</sub> = "+ws.toFixed(4)+" · W<sub>q</sub> = "+wq.toFixed(4);
+  } else {
+   var p0, pn, ls;
+   if(Math.abs(r-1)<1e-9){p0=1/(N+1); pn=p0; ls=N/2;}
+   else {p0=(1-r)/(1-Math.pow(r,N+1)); pn=p0*Math.pow(r,N); ls=r/(1-r) - (N+1)*Math.pow(r,N+1)/(1-Math.pow(r,N+1));}
+   var leff=l*(1-pn), lq=ls-(1-p0), ws=ls/leff, wq=lq/leff;
+   out.innerHTML="<b>(M/M/1):("+N+"/FIFO)</b> · ρ = "+r.toFixed(4)+" · P₀ = "+p0.toFixed(4)+" · P<sub>N</sub> (loss) = "+pn.toFixed(4)+" · λ<sub>eff</sub> = "+leff.toFixed(4)+" · L<sub>s</sub> = "+ls.toFixed(4)+" · L<sub>q</sub> = "+lq.toFixed(4)+" · W<sub>s</sub> = "+ws.toFixed(4)+" · W<sub>q</sub> = "+wq.toFixed(4);
+  }
+ }
+ document.getElementById("q_go").onclick=go; go();
+});
+</script>
+</section>
+
+<!-- ================= 4.4 ================= -->
+<section class="topic" id="u4-mm1n">
+<h2>4.4 Model II: $(M/M/1):(N/\text{FIFO})$ — Finite Capacity <span class="tag med">5–10 marks</span></h2>
+<div class="box obj"><span class="t">Learning objectives</span>Apply finite-capacity formulas (including $\rho = 1$ and $\rho &gt; 1$ cases) and compute effective arrival rate and blocking probability $P_N$.</div>
+<h3>Concept</h3>
+<p>At most $N$ customers can be in the system at once (e.g. a barber shop with 1 chair and $N-1$ waiting seats, or a finite buffer of size $N$). Customers arriving when $n=N$ are turned away (<b>lost / blocked</b>). Because the queue cannot exceed $N$, a <b>steady state always exists — even if $\lambda \ge \mu$</b>! (Note: the organizer's MCQ key for WBUT 2006/2015E wrongly says False; mathematically it is <b>True</b>.)</p>
+<div class="box formula"><span class="t">Formulas — $(M/M/1):(N/\text{FIFO})$ (NEVER use infinite-capacity formulas here!)</span>
+<b>Case 1 ($\rho \ne 1$):</b>
+$$P_0 = \frac{1-\rho}{1-\rho^{N+1}}, \qquad P_n = \rho^n P_0\ \ (0 \le n \le N)$$
+$$L_s = \frac{\rho}{1-\rho} - \frac{(N+1)\rho^{N+1}}{1-\rho^{N+1}}$$
+<b>Case 2 ($\rho = 1$, i.e. $\lambda = \mu$):</b>
+$$P_0 = P_n = \frac{1}{N+1}, \qquad L_s = \frac{N}{2}$$
+<b>For both cases:</b>
+$$\lambda_{\text{eff}} = \lambda(1 - P_N), \qquad L_q = L_s - (1 - P_0) = L_s - \frac{\lambda_{\text{eff}}}{\mu}, \qquad W_s = \frac{L_s}{\lambda_{\text{eff}}}, \qquad W_q = \frac{L_q}{\lambda_{\text{eff}}} = W_s - \frac{1}{\mu}.$$</div>
+<h3>Illustrative worked example (not a PYQ)</h3>
+<p>A small barbershop has 1 barber and space for at most $N=4$ customers in total (1 in chair + 3 waiting). Customers arrive at $\lambda = 6$/hr and service rate is $\mu = 6$/hr (so $\rho = 1$). Find $P_0, P_4$, effective arrival rate, $L_s, L_q, W_s$.</p>
+<div class="steps">
+<div class="step">Since $\rho = \lambda/\mu = 1$ and $N = 4$: use the $\rho = 1$ formulas!</div>
+<div class="step">$P_0 = P_4 = \frac{1}{4+1} = 0.20$ (20% of arrivals are lost when the shop is full).</div>
+<div class="step">$\lambda_{\text{eff}} = 6(1 - 0.20) = 4.8$/hr. $L_s = N/2 = 2$ customers. $L_q = L_s - (1-P_0) = 2 - 0.8 = 1.2$ customers.</div>
+<div class="step"><div class="box answer">$W_s = L_s / \lambda_{\text{eff}} = 2 / 4.8 = 0.4167\text{ hr} = 25\text{ min}$; $W_q = 25 - 10 = 15\text{ min}$.</div></div>
+</div>
+</section>
+
+<!-- ================= 4.5 ================= -->
+<section class="topic" id="u4-mmc">
+<h2>4.5 Multi-Server Model $(M/M/c):(\infty/\text{FIFO})$ <span class="tag supp">Supplementary · asked 2023-24 Q9a</span></h2>
+<div class="box supp"><span class="t">Syllabus note</span>Not explicitly listed in the syllabus, but asked directly in 2023-24 Q9(a) (7 marks). Learn these two formulas!</div>
+<div class="box formula"><span class="t">Multi-Server Formulas ($c$ identical servers, stability $\frac{\lambda}{c\mu} &lt; 1$, let $r = \lambda/\mu$, $\rho = r/c$)</span>
+$$P_0 = \left[\sum_{n=0}^{c-1}\frac{r^n}{n!} + \frac{r^c}{c!\,(1-\rho)}\right]^{-1}, \qquad P(\text{arrival must wait}) = P(n \ge c) = \frac{r^c}{c!\,(1-\rho)}\,P_0$$
+$$L_q = \frac{\rho}{1-\rho}\,P(n\ge c), \qquad L_s = L_q + r, \qquad W_q = \frac{L_q}{\lambda}, \qquad W_s = W_q + \frac{1}{\mu}.$$</div>
+<h3>Worked example — PYQ 2023-24 Q9(a) (7 marks)</h3>
+<p>A two-channel waiting line with Poisson arrival has mean arrival rate 50/hr and exponential service with mean service rate 75/hr for each channel. Find the probability that an arrival in the system will have to wait.</p>
+<div class="steps">
+<div class="step"><b>Given:</b> $c = 2$, $\lambda = 50$/hr, $\mu = 75$/hr. So $r = \lambda/\mu = 50/75 = 2/3$, and $\rho = r/c = 1/3 &lt; 1$ ✓.</div>
+<div class="step"><b>Compute $P_0$:</b>
+$$P_0^{-1} = 1 + r + \frac{r^2}{2!(1-\rho)} = 1 + \frac{2}{3} + \frac{4/9}{2(2/3)} = \frac{5}{3} + \frac{4/9}{4/3} = \frac{5}{3} + \frac{1}{3} = 2 \implies P_0 = \frac{1}{2} = 0.5.$$</div>
+<div class="step"><b>Probability of waiting ($n \ge 2$):</b>
+$$P(n\ge 2) = \frac{r^2}{2!(1-\rho)}P_0 = \frac{1}{3} \times \frac{1}{2} = \frac{1}{6} \approx 0.1667.$$
+<div class="box answer">Probability that an arrival has to wait $= \dfrac{1}{6} \approx 0.1667$ (16.67%).</div></div>
+</div>
+<div class="box hint"><span class="t">Organizer MCQ corrections (Unit 4)</span>Check these 5 organizer print errors before memorizing MCQs: (1) M/M/1/N steady state exists even if $\lambda\ge\mu$ → <b>True</b>; (2) Traffic intensity $\rho = \lambda/\mu$ (arrival/service); (3) Infinite-queue steady state exists if $\lambda &lt; \mu$; (4) $L_s = L_q + 1/\lambda$ is <b>false</b> (correct: $L_s = L_q + \rho$); (5) Service time distribution in M/M/1 is <b>Exponential</b> (not Poisson).</div>
+</section>
+
+</div></main>
+</body>
+</html>

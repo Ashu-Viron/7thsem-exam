@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>References &amp; Source Notes — OR Study Hub</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<script defer src="assets/js/search-index.js"></script>
+<script defer src="assets/js/app.js"></script>
+</head>
+<body>
+<main><div class="content">
+<h1>References, Source Priority &amp; Verification Notes</h1>
+<p class="lead">Every concept, formula, and PYQ solution on this site follows the strict academic source hierarchy below.</p>
+
+<h2>1. Source Priority Hierarchy</h2>
+<ol>
+  <li><b>Official MAKAUT Syllabus</b> — B.Tech IT Semester VII, <i>Operation Research (OEC-IT701A)</i>, applicable from 2018–19 (authoritative structure and unit ordering).</li>
+  <li><b>MAKAUT / WBUT Exam Organizer</b> — <i>Operation Research Organizer</i> (Popular Publications, 89 scanned spreads / OR-1 to OR-175).</li>
+  <li><b>University Previous-Year Question Papers (2015–2026)</b>:
+    <ul>
+      <li>2015 EVEN through 2019 ODD (10 full papers in <code>pyq2015-19.pdf</code>).</li>
+      <li>2022–23 (<code>btech-oec-it-7-sem-operations-research-oec-it-701a-2023.pdf</code>).</li>
+      <li>2023–24 (<code>btech-cse-7-sem-operations-research-oec-it701a-2024.pdf</code>).</li>
+      <li>2024–25 (<code>btech-cse-it-7-sem-operations-research-oec-it701a-2025.pdf</code>) &amp; 2025–26 (<code>Operations Research_2026.pdf</code>, identical paper + exam analysis).</li>
+    </ul>
+  </li>
+  <li><b>Supplied College Notes &amp; Recommended Lectures</b> — <code>Notes/</code> folder (OR01–OR12, Assignment, Transportation, Network Analysis, Inventory Control, Game Theory) and YouTube channels noted in <code>Notes/README.md</code>: <i>Sandeep Kumar Gaur</i> (core syllabus) and <i>Dr. Gajendra Purohit</i> (Principle of Dominance).</li>
+  <li><b>Standard Textbooks (Reference &amp; Cross-Checking)</b>:
+    <ul>
+      <li>Hamdy A. Taha — <i>Operations Research: An Introduction</i> (8th Edition, Pearson).</li>
+      <li>A. Ravindran, Don T. Phillips &amp; James J. Solberg — <i>Operations Research: Principles and Practice</i> (Wiley).</li>
+      <li>Kanti Swarup, P. K. Gupta &amp; Man Mohan — <i>Operations Research</i> (Sultan Chand &amp; Sons).</li>
+      <li>Frederick S. Hillier &amp; Gerald J. Lieberman — <i>Introduction to Operations Research</i> (McGraw-Hill).</li>
+      <li>P. M. Karak — <i>Linear Programming</i>; Paul R. Thie &amp; G. E. Keough — <i>An Introduction to Linear Programming and Game Theory</i>.</li>
+    </ul>
+  </li>
+</ol>
+
+<h2>2. Independent Verification &amp; Discrepancy Notes</h2>
+<p>All numerical solutions in Units 1–4 and recent PYQs (2022–2026) were independently verified using exact rational arithmetic and optimization scripts in Python (<code>_extract/verify_unit1.py</code>, <code>verify_unit2.py</code>, <code>verify_unit34.py</code>). Where the printed organizer or question paper contained arithmetic or typographical errors (e.g., Ford-Fulkerson max flows, WBUT 2017E graphical game, M/M/1/N MCQ key, 2023-24 Q9b ice-cream pdf constant, 2024-25 Q7 job label 2-9), both the printed value and the mathematically verified correction are explicitly documented.</p>
+
+<h2>3. External Dependencies (Offline Usage)</h2>
+<p>The site works directly by opening <code>index.html</code> from your local disk — no backend or server is required. Two lightweight CDN libraries are loaded for rich rendering:</p>
+<ul>
+  <li><b>MathJax 3</b> (<code>cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js</code>) — renders LaTeX equations.</li>
+  <li><b>Plotly.js</b> (<code>cdn.plot.ly/plotly-2.35.2.min.js</code>) — renders interactive LPP feasible regions, EOQ curves, game envelopes, and PYQ charts.</li>
+</ul>
+<p>SVG network diagrams, tables, step-by-step solvers, search, dark/light mode, and localStorage progress tracking work <b>100% offline</b> even without internet access.</p>
+</div></main>
+</body>
+</html>

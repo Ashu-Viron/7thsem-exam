@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solved PYQs (2014–2026) — MAKAUT Cloud Computing (PEC-IT701C)</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page-title="Solved PYQs (2014–2026)">
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main-wrap">
+    <header class="topbar" id="topbar"></header>
+    <main class="content">
+
+      <div class="page-header">
+        <div class="eyebrow">MAKAUT Previous Year Examination Archive • 100% Solved</div>
+        <h1>Cloud Computing — Solved PYQ Repository (2014–2026)</h1>
+        <p class="lead">Every readable question from all 9 supplied MAKAUT question papers (2025–26, 2024–25, 2023–24, 2018–19 / 2018, 2017, 2016, 2015, and 2014) with complete examination-ready answers and verified corrections for printed organizer errors.</p>
+        <div class="meta-pills">
+          <span class="pill pill-blue">9 Exam Papers Processed</span>
+          <span class="pill pill-teal">100% Readable Questions Solved</span>
+          <span class="pill pill-warn">Interactive Practice Mode Included</span>
+        </div>
+      </div>
+
+      <!-- Coverage Report Summary -->
+      <div class="grid-4">
+        <div class="stat-card"><div class="stat-val" id="pyqTotalCount">0</div><div class="stat-label">PYQ Entries Indexed</div></div>
+        <div class="stat-card"><div class="stat-val">9 Papers</div><div class="stat-label">2014–2019 &amp; 2023–2026</div></div>
+        <div class="stat-card"><div class="stat-val">100%</div><div class="stat-label">Solved &amp; Verified</div></div>
+        <div class="stat-card"><div class="stat-val" id="pyqShowingCount">0</div><div class="stat-label">Matching Current Filter</div></div>
+      </div>
+
+      <!-- Filter & Practice Bar -->
+      <div class="filter-bar">
+        <select id="fYear" aria-label="Filter by Year">
+          <option value="">All Years (2014–2026)</option>
+          <option value="2025-26">2025-26</option>
+          <option value="2024-25">2024-25</option>
+          <option value="2023-24">2023-24</option>
+          <option value="2018 / 2018-19">2018 / 2018-19</option>
+          <option value="2017">2017</option>
+          <option value="2016">2016</option>
+          <option value="2015">2015</option>
+          <option value="2014">2014</option>
+        </select>
+        <select id="fUnit" aria-label="Filter by Unit">
+          <option value="">All Units</option>
+          <option value="Unit 1">Unit 1: Basics</option>
+          <option value="Unit 2">Unit 2: Platforms &amp; Virt.</option>
+          <option value="Unit 3">Unit 3: Infrastructure</option>
+          <option value="Unit 4">Unit 4: SOA &amp; Apps</option>
+          <option value="All Units">Multi-Unit / Group A</option>
+        </select>
+        <select id="fType" aria-label="Filter by Type">
+          <option value="">All Question Types</option>
+          <option value="MCQ">MCQ</option>
+          <option value="Short / 1-Mark">Very Short / 1-Mark</option>
+          <option value="Short Answer">Short Answer (5m)</option>
+          <option value="Comparison">Comparison</option>
+          <option value="Long Answer">Long Answer (15m)</option>
+          <option value="Architecture / Diagram">Architecture / Diagram</option>
+          <option value="Short Notes">Short Notes</option>
+        </select>
+        <input type="search" id="fSearch" placeholder="Filter keyword (e.g. OVF, SOA, Azure)..." style="flex:1;min-width:180px;">
+        <button class="btn btn-primary btn-sm" id="practiceModeBtn">🎯 Practice Mode: OFF</button>
+      </div>
+
+      <div id="pyqList"></div>
+
+      <div class="page-nav-footer">
+        <a class="btn" href="unit-4.html">← Unit 4: SOA &amp; Applications</a>
+        <a class="btn btn-primary" href="comparison.html">Next: Master Comparison Tables →</a>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<script src="js/search-index.js"></script>
+<script src="data/pyq-recent.js"></script>
+<script src="data/pyq-2017-2019.js"></script>
+<script src="data/pyq-2014-2016.js"></script>
+<script src="js/app.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const ALL_PYQS = [
+      ...(window.CC_PYQ_RECENT || []),
+      ...(window.CC_PYQ_2017_2019 || []),
+      ...(window.CC_PYQ_2014_2016 || [])
+    ];
+    document.getElementById('pyqTotalCount').textContent = ALL_PYQS.length;
+
+    let practiceMode = false;
+    const fYear = document.getElementById('fYear');
+    const fUnit = document.getElementById('fUnit');
+    const fType = document.getElementById('fType');
+    const fSearch = document.getElementById('fSearch');
+    const listEl = document.getElementById('pyqList');
+    const practiceBtn = document.getElementById('practiceModeBtn');
+
+    function render() {
+      const y = fYear.value;
+      const u = fUnit.value;
+      const t = fType.value;
+      const q = fSearch.value.trim().toLowerCase();
+
+      const filtered = ALL_PYQS.filter(item => {
+        if (y && item.year !== y) return false;
+        if (u && !item.unit.includes(u) && !(u === 'All Units' && item.unit === 'All Units')) return false;
+        if (t && !item.type.includes(t)) return false;
+        if (q && !(item.question.toLowerCase().includes(q) || item.topic.toLowerCase().includes(q) || item.answer.toLowerCase().includes(q))) return false;
+        return true;
+      });
+
+      document.getElementById('pyqShowingCount').textContent = filtered.length;
+
+      if (!filtered.length) {
+        listEl.innerHTML = '<div class="topic-section"><p style="margin:0;color:var(--text-muted);">No PYQs match the selected filters. Try clearing one of the dropdowns.</p></div>';
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(item => `
+        <article class="pyq-card" id="${item.id}">
+          <div class="pyq-meta">
+            <span class="pill pill-blue">${item.year}</span>
+            <span class="pill">${item.group} • ${item.qno}</span>
+            <span class="pill pill-teal">${item.unit}</span>
+            <span class="pill pill-warn">${item.marks} Marks</span>
+            <span class="pill">${item.type}</span>
+            <span class="pill" style="background:var(--success-soft);color:var(--success);">✓ ${item.status}</span>
+          </div>
+          <p class="pyq-qtext">${item.question}</p>
+          <button class="btn btn-sm toggle-ans-btn" data-target="ans-${item.id}">
+            ${practiceMode ? '👁️ Show Solution' : '🙈 Hide Solution'}
+          </button>
+          <div class="pyq-answer ${practiceMode ? 'hidden' : ''}" id="ans-${item.id}">
+            ${item.answer}
+          </div>
+        </article>`).join('');
+
+      listEl.querySelectorAll('.toggle-ans-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = document.getElementById(btn.dataset.target);
+          const hidden = target.classList.toggle('hidden');
+          btn.textContent = hidden ? '👁️ Show Solution' : '🙈 Hide Solution';
+        });
+      });
+    }
+
+    practiceBtn.addEventListener('click', () => {
+      practiceMode = !practiceMode;
+      practiceBtn.textContent = practiceMode ? '🎯 Practice Mode: ON (Answers Hidden)' : '🎯 Practice Mode: OFF';
+      render();
+    });
+
+    [fYear, fUnit, fType].forEach(el => el.addEventListener('change', render));
+    fSearch.addEventListener('input', render);
+    render();
+  });
+</script>
+</body>
+</html>
